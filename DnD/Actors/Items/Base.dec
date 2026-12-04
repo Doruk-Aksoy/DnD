@@ -594,6 +594,9 @@ Actor DontAttackRemove : DnD_Activator {
 
 Actor MonsterKilledByPlayer : DnD_Boolean { }
 
+// Percent of player, pet and DoT damage a monster takes; map-pack patches give it for a pack's DamageFactor "Normal".
+Actor DnD_DamageTakenPct : DnD_Info { }
+
 Actor DnD_TauntCooldown : PowerProtection {
 	damagefactor "normal", 1.0
 	powerup.duration 85

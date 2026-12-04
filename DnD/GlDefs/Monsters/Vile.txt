@@ -74,14 +74,14 @@ Offset 0 80 0
 
 Object DFire
 {
-Frame FIREA { Light DiabloistFire1 }
-Frame FIREB { Light DiabloistFire2 }
-Frame FIREC { Light DiabloistFire3 }
-Frame FIRED { Light DiabloistFire4 }
-Frame FIREE { Light DiabloistFire5 }
-Frame FIREF { Light DiabloistFire6 }
-Frame FIREG { Light DiabloistFire7 }
-Frame FIREH { Light DiabloistFire8 }
+Frame Q0CHA { Light DiabloistFire1 }
+Frame Q0CHB { Light DiabloistFire2 }
+Frame Q0CHC { Light DiabloistFire3 }
+Frame Q0CHD { Light DiabloistFire4 }
+Frame Q0CHE { Light DiabloistFire5 }
+Frame Q0CHF { Light DiabloistFire6 }
+Frame Q0CHG { Light DiabloistFire7 }
+Frame Q0CHH { Light DiabloistFire8 }
 }
 
 Object DFlare
@@ -1547,16 +1547,16 @@ Pointlight DKSwordBlue
 
 Object DKSword2
 {
-	Frame SWRDK { Light DKSwordBlue }
-	Frame SWRDL { Light DKSwordBlue }
-	Frame SWRDM { Light DKSwordBlue }
-	Frame SWRDN { Light DKSwordBlue }
-	Frame SWRDO { Light DKSwordBlue }
-	Frame SWRDP { Light DKSwordBlue }
-	Frame SWRDQ { Light DKSwordBlue }
-	Frame SWRDR { Light DKSwordBlue }
-	Frame SWRDS { Light DKSwordBlue }
-	Frame SWRDT { Light DKSwordBlue }
+	Frame Q0F7K { Light DKSwordBlue }
+	Frame Q0F7L { Light DKSwordBlue }
+	Frame Q0F7M { Light DKSwordBlue }
+	Frame Q0F7N { Light DKSwordBlue }
+	Frame Q0F7O { Light DKSwordBlue }
+	Frame Q0F7P { Light DKSwordBlue }
+	Frame Q0F7Q { Light DKSwordBlue }
+	Frame Q0F7R { Light DKSwordBlue }
+	Frame Q0F7S { Light DKSwordBlue }
+	Frame Q0F7T { Light DKSwordBlue }
 }
 
 pointlight DKDartBlue
@@ -1765,12 +1765,12 @@ Object HadesBoltZealot
 }
 
 object FleshWizardMissile {
-	Frame ANFBA { Light SatyrLordRedMissile1 }
-	Frame ANFBB { Light SatyrLordRedMissile1 }
-	Frame ANFBC { Light SatyrLordRedMissile1 }
+	Frame Q0AEA { Light SatyrLordRedMissile1 }
+	Frame Q0AEB { Light SatyrLordRedMissile1 }
+	Frame Q0AEC { Light SatyrLordRedMissile1 }
 	
-	Frame ANFBD { Light SatyrLordRedMissile2 }
-	Frame ANFBE { Light SatyrLordRedMissile3 }
-	Frame ANFBF { Light SatyrLordRedMissile8 }
-	Frame ANFBG { Light SatyrLordRedMissile9 }
+	Frame Q0AED { Light SatyrLordRedMissile2 }
+	Frame Q0AEE { Light SatyrLordRedMissile3 }
+	Frame Q0AEF { Light SatyrLordRedMissile8 }
+	Frame Q0AEG { Light SatyrLordRedMissile9 }
 }

@@ -343,7 +343,7 @@ flickerlight2 FIREBARREL
 
 object BurningBarrel2
 {
-    frame BURB { light FIREBARREL }
+    frame Q0A7 { light FIREBARREL }
 }
 
 flickerlight2 SKULLSNCANDLES
@@ -392,17 +392,17 @@ flickerlight2 SMALLREDTORCH
 
 object ShortBlueTorch2
 {
-    frame STRB { light SMALLBLUETORCH }
+    frame Q0F4 { light SMALLBLUETORCH }
 }
 
 object ShortGreenTorch2
 {
-    frame STRB { light SMALLGREENTORCH }
+    frame Q0F2 { light SMALLGREENTORCH }
 }
 
 object ShortRedTorch2
 {
-    frame STRB { light SMALLREDTORCH }
+    frame Q0F3 { light SMALLREDTORCH }
 }
 
 // Tall blue torch
@@ -442,12 +442,12 @@ object BlueTorch2
 
 object RedTorch2
 {
-    frame TTRB { light BIGREDTORCH }
+    frame Q0GB { light BIGREDTORCH }
 }
 
 object GreenTorch2
 {
-    frame TTRB { light BIGGREENTORCH }
+    frame Q0GA { light BIGGREENTORCH }
 }
 
 flickerlight2 CANDELABRA

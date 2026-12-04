@@ -3,11 +3,10 @@ Actor Spell_HolyLight_Mote : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.85
 	Scale 0.3
-	Translation "0:255=%[0.00,0.00,0.00]:[2.00,1.70,0.60]"
 	States {
 		Spawn:
 			TNT1 A 0
-			SPFX A 1 Bright A_FadeOut(0.06)
+			Q0E9 A 1 Bright A_FadeOut(0.06)
 		Wait
 	}
 }
@@ -17,11 +16,10 @@ Actor Spell_HolyLight_Burst : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 0.6
-	Translation "0:255=%[0.00,0.00,0.00]:[2.00,1.70,0.60]"
 	States {
 		Spawn:
 			TNT1 A 0
-			FXPR ABCDEFGHI 2 Bright
+			Q0CN ABCDEFGHI 2 Bright
 		Stop
 	}
 }

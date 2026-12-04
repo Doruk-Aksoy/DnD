@@ -1682,13 +1682,13 @@ Size 24
 
 Object SatyrLordMissile1
 {
-Frame ANFBA { Light SatyrLordMissile11 }
-Frame ANFBB { Light SatyrLordMissile11 }
-Frame ANFBC { Light SatyrLordMissile11 }
-Frame ANFBD { Light SatyrLordMissile12 }
-Frame ANFBE { Light SatyrLordMissile13 }
-Frame ANFBF { Light SatyrLordMissile14 }
-Frame ANFBG { Light SatyrLordMissile15 }
+Frame Q0AFA { Light SatyrLordMissile11 }
+Frame Q0AFB { Light SatyrLordMissile11 }
+Frame Q0AFC { Light SatyrLordMissile11 }
+Frame Q0AFD { Light SatyrLordMissile12 }
+Frame Q0AFE { Light SatyrLordMissile13 }
+Frame Q0AFF { Light SatyrLordMissile14 }
+Frame Q0AFG { Light SatyrLordMissile15 }
 }
 
 Pointlight SatyrLordMissile21
@@ -1811,11 +1811,11 @@ Size 24
 
 Object SatyrLordMissileDual2Real
 {
-Frame CSSFD { Light SatyrLordWhiteMissile1 }
-Frame CSSFE { Light SatyrLordWhiteMissile1 }
-Frame CSSFG { Light SatyrLordWhiteMissile2 }
-Frame CSSFH { Light SatyrLordWhiteMissile3 }
-Frame CSSFI { Light SatyrLordWhiteMissile4 }
+Frame Q0BCD { Light SatyrLordWhiteMissile1 }
+Frame Q0BCE { Light SatyrLordWhiteMissile1 }
+Frame Q0BCG { Light SatyrLordWhiteMissile2 }
+Frame Q0BCH { Light SatyrLordWhiteMissile3 }
+Frame Q0BCI { Light SatyrLordWhiteMissile4 }
 }
 
 Pointlight SatyrLordRedMissile1
@@ -2731,7 +2731,19 @@ Map "graphics/brightmaps/BMANNIA1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAA1C1
+{
+Map "graphics/brightmaps/BMANNIA1.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIA2C8
+{
+Map "graphics/brightmaps/BMANNIA2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAA2C8
 {
 Map "graphics/brightmaps/BMANNIA2.png"
 DisableFullBright
@@ -2743,7 +2755,19 @@ Map "graphics/brightmaps/BMANNIA3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAA3C7
+{
+Map "graphics/brightmaps/BMANNIA3.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIA4C6
+{
+Map "graphics/brightmaps/BMANNIA4.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAA4C6
 {
 Map "graphics/brightmaps/BMANNIA4.png"
 DisableFullBright
@@ -2755,7 +2779,19 @@ Map "graphics/brightmaps/BMANNIA7.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAA7C3
+{
+Map "graphics/brightmaps/BMANNIA7.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIA8C2
+{
+Map "graphics/brightmaps/BMANNIA8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAA8C2
 {
 Map "graphics/brightmaps/BMANNIA8.png"
 DisableFullBright
@@ -2767,7 +2803,19 @@ Map "graphics/brightmaps/BMANNIB1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAB1D1
+{
+Map "graphics/brightmaps/BMANNIB1.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIB2D8
+{
+Map "graphics/brightmaps/BMANNIB2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAB2D8
 {
 Map "graphics/brightmaps/BMANNIB2.png"
 DisableFullBright
@@ -2779,7 +2827,19 @@ Map "graphics/brightmaps/BMANNIB3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAB3D7
+{
+Map "graphics/brightmaps/BMANNIB3.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIB5D5
+{
+Map "graphics/brightmaps/BMANNIB5.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAB5D5
 {
 Map "graphics/brightmaps/BMANNIB5.png"
 DisableFullBright
@@ -2791,7 +2851,19 @@ Map "graphics/brightmaps/BMANNIB7.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAB7D3
+{
+Map "graphics/brightmaps/BMANNIB7.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIB8D2
+{
+Map "graphics/brightmaps/BMANNIB8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAB8D2
 {
 Map "graphics/brightmaps/BMANNIB8.png"
 DisableFullBright
@@ -2803,7 +2875,19 @@ Map "graphics/brightmaps/BMANNIE1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAE1
+{
+Map "graphics/brightmaps/BMANNIE1.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIE2E8
+{
+Map "graphics/brightmaps/BMANNIE2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAE2E8
 {
 Map "graphics/brightmaps/BMANNIE2.png"
 DisableFullBright
@@ -2815,7 +2899,19 @@ Map "graphics/brightmaps/BMANNIE3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAE3E7
+{
+Map "graphics/brightmaps/BMANNIE3.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIF1
+{
+Map "graphics/brightmaps/BMANNIF1.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAF1
 {
 Map "graphics/brightmaps/BMANNIF1.png"
 DisableFullBright
@@ -2827,7 +2923,19 @@ Map "graphics/brightmaps/BMANNIF2.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAF2F8
+{
+Map "graphics/brightmaps/BMANNIF2.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIF3F7
+{
+Map "graphics/brightmaps/BMANNIF3.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAF3F7
 {
 Map "graphics/brightmaps/BMANNIF3.png"
 DisableFullBright
@@ -2839,7 +2947,19 @@ Map "graphics/brightmaps/BMANNIF4.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAF4F6
+{
+Map "graphics/brightmaps/BMANNIF4.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIF5
+{
+Map "graphics/brightmaps/BMANNIF5.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAF5
 {
 Map "graphics/brightmaps/BMANNIF5.png"
 DisableFullBright
@@ -2851,7 +2971,19 @@ Map "graphics/brightmaps/BMANNIG1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAG1
+{
+Map "graphics/brightmaps/BMANNIG1.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIG2G8
+{
+Map "graphics/brightmaps/BMANNIG2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAG2G8
 {
 Map "graphics/brightmaps/BMANNIG2.png"
 DisableFullBright
@@ -2863,7 +2995,19 @@ Map "graphics/brightmaps/BMANNIH0.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAH0
+{
+Map "graphics/brightmaps/BMANNIH0.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNII0
+{
+Map "graphics/brightmaps/BMANNII0.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAI0
 {
 Map "graphics/brightmaps/BMANNII0.png"
 DisableFullBright
@@ -2875,7 +3019,19 @@ Map "graphics/brightmaps/BMANNIJ0.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAJ0
+{
+Map "graphics/brightmaps/BMANNIJ0.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIK0
+{
+Map "graphics/brightmaps/BMANNIK0.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAK0
 {
 Map "graphics/brightmaps/BMANNIK0.png"
 DisableFullBright
@@ -2887,7 +3043,19 @@ Map "graphics/brightmaps/BMANNIL0.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAL0
+{
+Map "graphics/brightmaps/BMANNIL0.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIM0
+{
+Map "graphics/brightmaps/BMANNIM0.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAM0
 {
 Map "graphics/brightmaps/BMANNIM0.png"
 DisableFullBright
@@ -2899,7 +3067,19 @@ Map "graphics/brightmaps/BMANNIN0.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0AAN0
+{
+Map "graphics/brightmaps/BMANNIN0.png"
+DisableFullBright
+}
+
 BrightMap Sprite 4NNIO0
+{
+Map "graphics/brightmaps/BMANNIO0.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0AAO0
 {
 Map "graphics/brightmaps/BMANNIO0.png"
 DisableFullBright

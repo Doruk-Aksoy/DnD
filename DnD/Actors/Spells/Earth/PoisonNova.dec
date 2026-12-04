@@ -38,11 +38,10 @@ Actor Spell_PoisonNova : DnD_Spell {
 Actor Spell_PoisonNova_Ember : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 1.0
-	Translation "0:255=%[0.05,0.2,0.0]:[1.0,2.0,0.4]"
 	States {
 		Spawn:
-			ACFX A 0 Bright NoDelay A_SetScale(frandom(0.6, 1.0))
-			ACFX ABCDE 3 Bright
+			Q0AB A 0 Bright NoDelay A_SetScale(frandom(0.6, 1.0))
+			Q0AB ABCDE 3 Bright
 		Stop
 	}
 }

@@ -34,5 +34,13 @@ Actor Spell_BlizzardIce : DnD_SpellExplosive {
 
 // The storm's ring: Rain of Fire's marker under the Ice translation.
 Actor Spell_BlizzardMarkerFX : Spell_RainOfFireMarkerFX {
-	Translation Ice
+	States {
+        Spawn:
+            TNT1 A 0
+            TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+            Q0EH FFFFGGGG 1 Bright A_FadeIn(0.0875)
+            Q0EH FGFGFGFG 4 Bright
+            Q0EH FFFFGGGG 1 Bright A_Fadeout(0.0875)
+        Stop
+	}
 }

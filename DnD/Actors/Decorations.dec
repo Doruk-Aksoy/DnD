@@ -109,28 +109,35 @@ Actor BlueTorch2 : BlueTorch replaces BlueTorch
 
 Actor GreenTorch2 : BlueTorch2 replaces GreenTorch
 {
-	translation "192:207=112:127","240:247=11:12"
 	Species "ThruDecor"
+	States {
+		Spawn:
+			Q0GA ABCDEFGHIJKLM 2 Bright
+		loop
+	}
 }
 
 // Red torch ---------------------------------------------------------------
 
 Actor RedTorch2 : BlueTorch2 replaces RedTorch
 {
-	translation "192:207=168:184","240:247=185:191"
 	Species "ThruDecor"
+	States {
+		Spawn:
+			Q0GB ABCDEFGHIJKLM 2 Bright
+		loop
+	}
 }
 
 // Short blue torch --------------------------------------------------------
 
 Actor ShortBlueTorch2 : ShortBlueTorch replaces ShortBlueTorch
 {
-	translation "96:111=192:207","5:8=240:247"
 	Species "ThruDecor"
 	Scale 0.5
 	States {
 		Spawn:
-			STRB ABCDEFGHIJKLM 2 bright
+			Q0F4 ABCDEFGHIJKLM 2 bright
 		Loop
 	}
 }
@@ -139,16 +146,24 @@ Actor ShortBlueTorch2 : ShortBlueTorch replaces ShortBlueTorch
 
 Actor ShortGreenTorch2 : ShortBlueTorch2 replaces ShortGreenTorch
 {
-	translation "192:207=112:127","240:247=11:12"
 	Species "ThruDecor"
+	States {
+		Spawn:
+			Q0F2 ABCDEFGHIJKLM 2 bright
+		Loop
+	}
 }
 
 // Short red torch ---------------------------------------------------------
 
 Actor ShortRedTorch2 : ShortBlueTorch2 replaces ShortRedTorch
 {
-	translation "192:207=168:184","240:247=185:191"
 	Species "ThruDecor"
+	States {
+		Spawn:
+			Q0F3 ABCDEFGHIJKLM 2 bright
+		Loop
+	}
 }
 
 // Stalagtite --------------------------------------------------------------
@@ -344,10 +359,9 @@ Actor BigTree3 : BigTree replaces BigTree
 Actor BurningBarrel2 : BurningBarrel replaces BurningBarrel {
 	Species "ThruDecor"
 	Scale 0.5
-	translation "112:125=96:109"
 	states {
 		Spawn:
-			BURB ABCDEFGHIJKLM 2 bright
+			Q0A7 ABCDEFGHIJKLM 2 bright
 		Loop
 	}
 }

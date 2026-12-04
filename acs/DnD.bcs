@@ -231,6 +231,7 @@ Script "DnD Player HUD" ENTER CLIENTSIDE {
 			DrawEnchantGlow(tick);
 			DrawAscensionVignette();
 			DrawEtherealVignette();
+			DrawRiftVignette();
 			DrawSpellBuffStrip();
 			drawn = true;
 		}
@@ -310,6 +311,12 @@ Script "DnD On Map Load" OPEN {
 	//SetupUndo(SETUP_STATE1, SETUP_CLEANINGMONSTERTIDS);
 	GlobalItemStorage.PointerIndexTable[PTR_FREEITEMWORLD] = MAX_INVENTORIES_ON_FIELD;
 
+	// A fresh game zeroes the globals, which reads as a level 0 dungeon: clear it before anything waits.
+	if(!IsSetupComplete(SETUP_STATE1, SETUP_DUNGEONDATAFIRSTTIMECLEAR)) {
+		ResetCurrentDungeonData();
+		SetupComplete(SETUP_STATE1, SETUP_DUNGEONDATAFIRSTTIMECLEAR);
+	}
+
 	// First, so the map's first kills read this map's values.
 	SetupCVarTracking();
 
@@ -333,6 +340,10 @@ Script "DnD On Map Load" OPEN {
 
 	ResetUsedTIDs();
 
+	// A round restart skips UNLOADING, and the dying round can hand out ids after its wipe reset them.
+	// None of this map's monsters holds one yet: they wait for PlayerLevelInfoReady, set further down.
+	ResetMonsterTIDCounts();
+
 	Delay(const:1);
 
 	//Log(d:DND_TEMP_PROJTID);
@@ -340,8 +351,8 @@ Script "DnD On Map Load" OPEN {
 	
 	// empty translation
 	CreateTranslation(DND_NO_TRANSLATION);
-	CreateTranslation(DND_CRIT_TRANSLATION, 160:160=175:175);
-	CreateTranslation(DND_RESIST_TRANSLATION, 160:160=82:82);
+	CreateTranslation(DND_CRIT_TRANSLATION, 0:255=%[0.00,0.00,0.00]:[1.27,0.15,0.15]);
+	CreateTranslation(DND_RESIST_TRANSLATION, 0:255=%[0.00,0.00,0.00]:[1.11,1.11,1.11]);
 	CreateTranslation(DND_EXECUTE_TRANSLATION, 0:255=%[0.00,0.00,0.00]:[1.62,1.12,0.43]);
 	
 	// init vars
@@ -360,8 +371,6 @@ Script "DnD On Map Load" OPEN {
 
 	// reset used TIDs
 	Delay(const:5);
-
-	CreateMonsterTranslationTables();
 
 	if(!IsSetupComplete(SETUP_STATE1, SETUP_GLOBALCONSTANTSETUPS)) {
 		Build_Constants();
@@ -389,12 +398,6 @@ Script "DnD On Map Load" OPEN {
 		Delay(const:TICRATE);
 
 	Delay(const:TICRATE);
-
-	// this is needed as a one time thing on server launch
-	if(!IsSetupComplete(SETUP_STATE1, SETUP_DUNGEONDATAFIRSTTIMECLEAR)) {
-		ResetCurrentDungeonData();
-		SetupComplete(SETUP_STATE1, SETUP_DUNGEONDATAFIRSTTIMECLEAR);
-	}
 
 	while(!IsSetupComplete(SETUP_STATE1, SETUP_PLAYERINFO_MINMAXLEVELS))
 		Delay(const:TICRATE);
@@ -500,10 +503,7 @@ Script "DnD On Death" DEATH {
 			PlayerDatabaseState[pnum][PLAYER_SAVESTATE] = false;
 			PlayerDatabaseState[pnum][PLAYER_TRANSFERSTATE] = false;
 			PlayerCanLoad[pnum] = 0;
-			
-			// no more lives left reset this array completely
-			ResetPlayerModList(pnum);
-				
+
 			// no lives left, make sure the boss bar script keeps running for them (if there's a boss)
 			ACS_NamedExecuteWithResult("DnD Unique Boss Bar Draw SpecOnly", DungeonBossData[BOSSDATA_TID], 1);
 		}
@@ -1197,7 +1197,7 @@ Script "DND On Kill" KILL {
 	Delay(const:1);
 	
 	// if this isn't a dungeon boss --- we have special parameters that they themselves should call that can't be done from here!
-	if(!isUniqueBossMonster(m_id))
+	if(!isUniqueBossMonster(m_id) && !HasMonsterTrait(m_id, DND_NODROPS))
 		HandleLootDrops(this, target);
 	
 	// check zombie summon
@@ -1875,7 +1875,7 @@ Script "DnD Setup Shootable" (void) {
 Script "DnD Monster Scale" (int monsterid, int isSummoned, int toughOrElite, int hp_mult) {
 	// GLOBALCONSTANTSETUPS too: on a fresh launch the elite trait tables are built a few tics after the TIDs
 	// reset, and an elite rolled before then read a null alias table.
-	while(!IsSetupComplete(SETUP_STATE1, SETUP_CLEANINGMONSTERTIDS) || !IsSetupComplete(SETUP_STATE1, SETUP_PLAYERINFO_MINMAXLEVELS) ||
+	while(!IsSetupComplete(SETUP_STATE1, SETUP_CLEANINGMONSTERTIDS) || !PlayerLevelInfoReady() ||
 		!IsSetupComplete(SETUP_STATE1, SETUP_GLOBALCONSTANTSETUPS))
 		Delay(const:5);
 
@@ -2063,13 +2063,11 @@ Script "DnD Monster Scale" (int monsterid, int isSummoned, int toughOrElite, int
 	SetResultValue(0);
 }
 
-// properties holds the monster id in first 9 bits (512 custom monsters... more than enough)
-// next 5 bits holds monster class (shotgunner, baron etc)
-// next 6 bits holds monster type powers (demon, undead, zombie, robot etc.)
+// properties: id bits 0-8, MONSTERCLASS 9-13, type powers 14-20, own pain chance 21-29 (0 keeps the id's table value)
 Script "DnD Custom Monster Scale" (int properties, int traits, int traits2, int traits3) {
 	// GLOBALCONSTANTSETUPS too: on a fresh launch the elite trait tables are built a few tics after the TIDs
 	// reset, and an elite rolled before then read a null alias table.
-	while(!IsSetupComplete(SETUP_STATE1, SETUP_CLEANINGMONSTERTIDS) || !IsSetupComplete(SETUP_STATE1, SETUP_PLAYERINFO_MINMAXLEVELS) ||
+	while(!IsSetupComplete(SETUP_STATE1, SETUP_CLEANINGMONSTERTIDS) || !PlayerLevelInfoReady() ||
 		!IsSetupComplete(SETUP_STATE1, SETUP_GLOBALCONSTANTSETUPS))
 		Delay(const:5);
 
@@ -2088,14 +2086,19 @@ Script "DnD Custom Monster Scale" (int properties, int traits, int traits2, int 
 	MonsterProperties[m_id].class = (properties >> 9) & 0x1F;
 
 	// per instance so modifiers can move it without touching the type
-	MonsterProperties[m_id].painchance = MonsterData[MonsterProperties[m_id].id].painchance;
+	MonsterProperties[m_id].painchance = (properties >> 21) & 0x1FF;
+	if(!MonsterProperties[m_id].painchance)
+		MonsterProperties[m_id].painchance = MonsterData[MonsterProperties[m_id].id].painchance;
 	MonsterProperties[m_id].pain_cd = 0;
-	properties >>= 14;
+	properties = (properties >> 14) & 0x7F;
 
 	// prevent divide by 0 error in monster scaler due to rarity not being setup yet
 	while(!isSetupComplete(SETUP_STATE1, SETUP_MONSTERS) || !IsSetupComplete(SETUP_STATE1, SETUP_MAPEVENTS))
 		Delay(const:HALF_TICRATE);
-		
+
+	// before the scaler, as the regular path does: it reads DND_SUMMONED, which held the slot's previous monster
+	LoadCustomMonsterTraits(m_id, properties, traits, traits2, traits3);
+
 	if(GetCVar("dnd_monsterscale")) {
 		// scaling code -- delay is because monsters are initialized before enter scripts are executed
 		while(DnD_StateChecker[DND_STATECHECK_PLAYERJOIN] < PlayerCount())
@@ -2110,9 +2113,7 @@ Script "DnD Custom Monster Scale" (int properties, int traits, int traits2, int 
 		MonsterProperties[m_id].maxhp = maxhp;
 		MonsterProperties[m_id].level = 1;
 	}
-	
-	LoadCustomMonsterTraits(m_id, properties, traits, traits2, traits3);
-	
+
 	GiveInventory("MonsterTypeToken", properties);
 	ACS_NamedExecuteWithResult("DnD Sync Custom Monster Type", properties);
 
@@ -2221,7 +2222,9 @@ Script "DnD Custom Monster Scale" (int properties, int traits, int traits2, int 
 	SetResultValue(0);
 }
 
+// sets rather than adds: offline this runs on the server's own copy, which already holds the token
 Script "DnD Sync Custom Monster Type" (int token) CLIENTSIDE {
+	TakeInventory("MonsterTypeToken", 0x7FFFFFFF);
 	GiveInventory("MonsterTypeToken", token);
 	SetResultValue(0);
 }
@@ -2261,7 +2264,7 @@ Script "DnD Monster Spawner" (int category) {
 		int temp = random(0, 1.0);
 		if
 		(
-			InformationInLevel[LEVELINFO_PLAYERLEVEL] / InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART] >= GetCVar("dnd_incursion_level") &&
+			InformationInLevel[LEVELINFO_PLAYERLEVEL] / Max(InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART], 1) >= GetCVar("dnd_incursion_level") &&
 			temp <= DND_INCURSION_CHANCE && !InformationInLevel[LEVELINFO_ISDUNGEON]
 		)
 		{
@@ -4886,9 +4889,6 @@ Script "DnD Dashed Recently Timer" (void) {
 //
 // One loop per wearer, started by the equip case and ended by the flag going away, rather than a
 // permanent per player ticker: a player without the boots runs nothing at all.
-// Which segment of the ring each player writes next. Map scoped and zeroed, which is the right
-// empty state -- a new map starts the ring over.
-int trail_slot[MAXPLAYERS];
 
 // Map scoped, so a map change can never leave a stale "running" behind the way a carried token did.
 int[] module& GetEmberTrailRunning() {
@@ -4910,6 +4910,8 @@ Script "DnD Ember Trail" (int pnum) {
 	// while running. Reset on any movement, counted down only while genuinely still.
 	int ptid = pnum + P_TIDSTART;
 	int dmg, spd, burn_wait = DND_EMBERTRAIL_BURNRATE;
+	// which segment of this player's ring is written next
+	int slot = 0;
 
 	while(PlayerModData[pnum].vals[PSTAT_EX_IGNITETRAIL] > 0 && IsAlive()) {
 		spd = GetPVelocity();
@@ -4930,8 +4932,8 @@ Script "DnD Ember Trail" (int pnum) {
 				dmg += (dmg * over) / span;
 			}
 
-			int ttid = DND_EMBERTRAIL_TID + pnum * DND_EMBERTRAIL_PERPLAYER + trail_slot[pnum];
-			trail_slot[pnum] = (trail_slot[pnum] + 1) % DND_EMBERTRAIL_PERPLAYER;
+			int ttid = DND_EMBERTRAIL_TID + pnum * DND_EMBERTRAIL_PERPLAYER + slot;
+			slot = (slot + 1) % DND_EMBERTRAIL_PERPLAYER;
 
 			// The slot is reused, so whatever is standing in it goes first -- the ring is what bounds
 			// how many segments one player can have alive at once.
@@ -6034,7 +6036,7 @@ Script "DnD Research Fancy Message" (int res_id) CLIENTSIDE {
 
 	// On screen as well as in the console. A research is granted outright now rather than bought,
 	// so the console line was the only notice a player got that anything had happened at all.
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	HudMessage(s:"\cc", l:"DND_PICKUP_RESEARCH", s:":\c[Y5] ", l:GetResearchLabel(res_id), s:"!";
 		HUDMSG_FADEOUT | HUDMSG_LOG, DND_RESEARCHNOTIFY_ID, CR_UNTRANSLATED,
 		0.5, 0.75, DND_RESEARCHNOTIFY_HOLD, DND_RESEARCHNOTIFY_FADE);
@@ -6048,7 +6050,7 @@ Script "DnD Spell Point Found" (int found) CLIENTSIDE {
 	// No activator: the HudMessage and the local sound are dropped unless it is nobody or this player, and a kill's is the monster.
 	SetActivator(0, AAPTR_NULL);
 	Log(s:"\cc", l:"DND_PICKUP_SPELLPOINT", s:":\c[Y5] ", l:"DND_PICKUP_SPELLPOINTGAIN", s:" (", d:found, s:"/", d:DND_SPELLPOINT_MAXFROMTOKEN, s:")");
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	HudMessage(s:"\cc", l:"DND_PICKUP_SPELLPOINT", s:":\c[Y5] ", l:"DND_PICKUP_SPELLPOINTGAIN", s:"!";
 		HUDMSG_FADEOUT, DND_SPELLPOINTNOTIFY_ID, CR_UNTRANSLATED,
 		0.5, 0.78, DND_RESEARCHNOTIFY_HOLD, DND_RESEARCHNOTIFY_FADE);
@@ -6979,7 +6981,7 @@ Script "DnD Doomguy Soul Pickup" (int val) {
 Script "DnD Init Shared Translation" (void) {
 	Thing_SetTranslation(0, TRANSLATION_ICE);
 	Delay(const:17);
-	Thing_SetTranslation(0, DND_NO_TRANSLATION);
+	Thing_SetTranslation(0, 0);
 }
 
 Script "DnD Disable Pickup" (int tid) {
@@ -6988,7 +6990,7 @@ Script "DnD Disable Pickup" (int tid) {
 	Delay(const:SHARED_ITEM_ACTIVITY_DELAY);
 	// these are hardcoded into the engine, won't ever change prob.
 	Thing_SetSpecial(tid, 226, DND_SHARED_ITEM_SCRIPT, 0, tid);
-	Thing_SetTranslation(tid, DND_NO_TRANSLATION);
+	Thing_SetTranslation(tid, 0);
 }
 
 Script "DnD Budget Giver" (int amt) {

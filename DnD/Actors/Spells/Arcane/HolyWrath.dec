@@ -1,3 +1,6 @@
+// On a monster: the Holy Wrath cast that last struck it in a glide, so each glide strikes it once.
+Actor DnD_HolyWrathSwept : DnD_Info {}
+
 // Holy Wrath's image of the caster in their class's form (HWI1..HWI8, DnD_Character 1..8, set by its state), flying to
 // the spot facing its way. HolyImage.fp reads the alpha "DnD Holy Wrath FX" sets: 0.5..1 the build-up, under 0.5 the fade.
 Actor Spell_HolyWrath_Image {

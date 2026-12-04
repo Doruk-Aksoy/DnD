@@ -168,7 +168,8 @@ void NPC_Setup() {
 	if(IsLobbyMap(StrParam(n:PRINTNAME_LEVEL)) || !MapData[DND_MAPDATA_MONSTERTOTAL] || InformationInLevel[LEVELINFO_ISDUNGEON])
 		return;
 
-	int pcount = InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART];
+	// 0 once the last player out of lives dies: survival recounts only the living
+	int pcount = Max(InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART], 1);
 	bool NPCOK = random(0, 1.0) <= NPC_APPEAR_CHANCE;
 
 	// check averages -- later on if there are more random npcs added, consider checking which npc to place instead of assuming its dark wanderer
@@ -462,7 +463,7 @@ void DrawPromptButtonPlate(int plate_id, int x, int y, int w) {
 
 // one prompt button, same shape the accept/decline pair uses. state: 0 idle, 1 hover, 2 picked
 void DrawPromptButton(str lump, int state, int label_id, int plate_id, int x, int y) {
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	if(state == 2) {
 		HudMessage(l:lump; HUDMSG_PLAIN, label_id, CR_GREEN, x, y, 0.0, 0.0);
 		SetFont("TRADBTNC");
@@ -568,7 +569,7 @@ void BuildUltimatumOfferPane(menu_pane_T module& p, int offer_id, int yOff, bool
 // the offer text and the bank share the body area, so showing one clears the other
 void DrawUltimatumBody(str body, bool showbank) {
 	SetHudSize(HUDMAX_X_PROMPT, HUDMAX_Y_PROMPT, 1);
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	SetHudClipRect(160, 128, 532, 600, 532);
 
 	if(!showbank)
@@ -1031,7 +1032,7 @@ Script "DnD Prompt Dark Wanderer" (int first_time, int offer_id, int n_state) CL
 	HudMessage(s:"A"; HUDMSG_PLAIN, RPGMENUBACKGROUNDID, -1, 480.0, 320.0, 0.0, 0.0);
 
 	// draw greetings text
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 
 	HudMessage(
 		s:"\c[L7]", l:"CLASS_PRESS", s:" \ci", s:BindKeysText("+use", "\ci", "\c[L7]"), s: " \c[L7]", l:"CLASS_TOCLOSE", s:"!";
@@ -1232,7 +1233,7 @@ Script "DnD Prompt Dark Wanderer" (int first_time, int offer_id, int n_state) CL
 				);
 
 				// who sits under which button
-				SetFont("SMALLFONT");
+				SetFont("DNDSMALL");
 				for(k = 0; k < DND_ULTBTN_COUNT; ++k)
 					ult_col[k] = 0;
 
@@ -1293,7 +1294,7 @@ Script "DnD Prompt Dark Wanderer" (int first_time, int offer_id, int n_state) CL
 				ResetCursorHoverData();
 		}
 		else if(voting_ongoing) {
-			SetFont("SMALLFONT");
+			SetFont("DNDSMALL");
 			if(CheckInventory("NPC_Offer_Accepted")) {
 				HudMessage(l:"DND_ACCEPT"; HUDMSG_PLAIN, RPGMENUITEMID - 3, CR_GREEN, 320.4, yOff, 0.0, 0.0);
 				SetFont("TRADBTNC");
@@ -1309,7 +1310,7 @@ Script "DnD Prompt Dark Wanderer" (int first_time, int offer_id, int n_state) CL
 			HudMessage(s:"A"; HUDMSG_PLAIN, RPGMENUITEMID - 1, CR_WHITE, 320.4, yOff, 0.0, 0.0);
 			
 			// decline
-			SetFont("SMALLFONT");
+			SetFont("DNDSMALL");
 			if(CheckInventory("NPC_Offer_Declined")) {
 				HudMessage(l:"DND_DECLINE"; HUDMSG_PLAIN, RPGMENUITEMID - 4, CR_GREEN, 480.4, yOff, 0.0, 0.0);
 				SetFont("TRADBTNC");
@@ -1327,7 +1328,7 @@ Script "DnD Prompt Dark Wanderer" (int first_time, int offer_id, int n_state) CL
 			// draw people voting yes and no here
 			j = 0;
 			k = 0;
-			SetFont("SMALLFONT");
+			SetFont("DNDSMALL");
 			for(i = 0; i < MAXPLAYERS; ++i) {
 				if(NPC_States[DND_NPC_DARKWANDERER].voters[i] == 1) {
 					HudMessage(n:i + 1; HUDMSG_PLAIN, RPGMENUITEMID - 6 - j - k, CR_UNTRANSLATED, 320.4, yOff + 16.0 * (j + 1), 0.0, 0.0);

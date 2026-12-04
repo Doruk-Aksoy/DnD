@@ -52,7 +52,7 @@ void DrawSkillWheelSlot(int slot, int count, int cx, int cy) {
 	else
 		DeleteText(SKILLWHEEL_ICON_ID - slot);
 
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	HudMessage(s:spell >= 0 ? "\c[Y5]" : "\c[B1]", d:slot + 1; HUDMSG_PLAIN, SKILLWHEEL_LABEL_ID - slot, -1,
 		cx + GetIntegerBits(DND_SKILLWHEEL_LABELRADIUS * cos(ang)), cy + GetIntegerBits(DND_SKILLWHEEL_LABELRADIUS * sin(ang)), 0.0, 0.0);
 }
@@ -124,7 +124,7 @@ Script "DnD Create Skill Wheel" (int pnum, int cleanup, int wantCast) CLIENTSIDE
 		// The name redraws every tic a spell is hovered, so its cooldown counts down under it.
 		if(spell >= 0) {
 			j = CheckInventory(GetHotbarCdItem(w.slot)) - ServerTimer();
-			SetFont("SMALLFONT");
+			SetFont("DNDSMALL");
 			if(j > 0)
 				HudMessage(s:"\c[H9]", l:GetSpellNameLump(spell), s:"\n\c[B1]", s:TicsToSeconds(j), s:"s"; HUDMSG_PLAIN, RPGMENUINVENTORYID, -1, cx, cy + 40.1, 0.0);
 			else
@@ -149,7 +149,7 @@ Script "DnD Create Skill Wheel" (int pnum, int cleanup, int wantCast) CLIENTSIDE
 				HudMessage(s:"A"; HUDMSG_PLAIN, WHEEL_RING_ID, -1, cx, cy, 0.0);
 				DeleteText(WHEEL_CENTRE_ID);
 				if(w.slot != -1) {
-					SetFont("SMALLFONT");
+					SetFont("DNDSMALL");
 					HudMessage(s:"\c[B1]", l:"DND_SKILLWHEEL_EMPTY"; HUDMSG_PLAIN, RPGMENUINVENTORYID, -1, cx, cy + 40.1, 0.0);
 				}
 				else

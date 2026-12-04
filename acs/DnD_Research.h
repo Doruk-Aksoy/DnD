@@ -161,75 +161,87 @@ str ResearchTrackers[MAX_RESEARCH_TRACKERS] = {
 	//"Research_Body_Im_1_Tracker"
 };
 
+// 1 if a droppable research is still unknown to some living player, else 0; m1..m3 are their unknown bits per set.
+int IsResearchMissing(int res_id, int m1, int m2, int m3) {
+	if(ResearchFlags[res_id].res_flags & RESF_NODROP)
+		return 0;
+	int bit = res_id % DND_RESEARCH_BITMOD;
+	switch(res_id / DND_RESEARCH_BITMOD) {
+		case 0:
+		return (m1 >> bit) & 1;
+		case 1:
+		return (m2 >> bit) & 1;
+	}
+	return (m3 >> bit) & 1;
+}
+
+// Percent (16.16) of a discovery roll that lands on res_id for the activator: its investment, else an even share of what it lacks.
+int GetResearchDiscoveryChance(int pnum, int res_id) {
+	if(ResearchInvestments[pnum][res_id])
+		return GetResearchDropRate(pnum, res_id) * 1.0;
+	int m1 = ~GetResearchKnownBits(0), m2 = ~GetResearchKnownBits(1), m3 = 0, n = 0;
+	if(RESEARCH_BITSETS > 2)
+		m3 = ~GetResearchKnownBits(2);
+	for(int i = 0; i < MAX_RESEARCHES; ++i)
+		n += IsResearchMissing(i, m1, m2, m3);
+	if(!n)
+		return 0;
+	return 100.0 / n;
+}
+
+// Picks only among researches a living player has not found, and gives it to every one of them who lacks it.
 void SpawnResearch(int pnum, bool noRepeat = false) {
-	// spawn copies of this research
+	int i, tid, m1 = 0, m2 = 0, m3 = 0;
+	for(i = 0; i < MAXPLAYERS; ++i) {
+		tid = i + P_TIDSTART;
+		if(PlayerInGame(i) && IsActorAlive(tid)) {
+			m1 |= ~GetActorResearchKnownBits(tid, 0);
+			m2 |= ~GetActorResearchKnownBits(tid, 1);
+			if(RESEARCH_BITSETS > 2)
+				m3 |= ~GetActorResearchKnownBits(tid, 2);
+		}
+	}
+
+	// invested researches first: each owns a per-mille window of one roll
 	int temp = -1;
-	int i;
-	
-	// first determine if we have some weight attached to any research
-	// idea: generate a random roll from 1 to 100. Assume the following is true for 4 researches: 10% - 10% - 40% - 30%.
-	// Case 1: Roll 15. Check 10% => Roll is 25. Check 20% (2nd res) => Roll is 35. Check 3rd, 35 < 40, we pick this one.
-	// Case 2: Roll 45. Check 10% => Roll is 55. Check 20%, roll is 65. Check 60, Roll is 105. Check 90. Failed all, because we aren't in any of their percentage ranges.
-	// This works with the percentages acting as their individual weights. It's not 100% fair, because if we roll 9, it'll pick leftmost id research.
-	// Most fair method would be putting equal chance researches into their bins. However putting multiple investments into different researches is a bad strategy.
-	// Therefore it's not important to worry about that kind of solution here.
 	int weight_acc = random(1, 1000);
 	int invest_acc = 0;
 	int drop_rate = 0;
 	for(i = 0; i < MAX_RESEARCHES; ++i) {
-		if(ResearchInvestments[pnum][i]) {
+		if(ResearchInvestments[pnum][i] && IsResearchMissing(i, m1, m2, m3)) {
 			drop_rate = GetResearchDropRate(pnum, i) * 10;
 			invest_acc += drop_rate;
 			if(weight_acc <= invest_acc) {
 				temp = i;
-				// important! we must reset this now so as to not make this affect results again
 				ResearchInvestments[pnum][i] = 0;
 				ACS_NamedExecuteWithResult("DnD Menu Investment Sync", pnum, i, 0);
 				break;
 			}
-			else
-				weight_acc += drop_rate;
+			weight_acc += drop_rate;
 		}
 	}
-	
-	// roll another if this has nodrop flag on it
-	// only attempt if we had no weights attached (temp would be -1)
+
 	if(temp == -1) {
-		do {
-			temp = random(0, MAX_RESEARCHES - 1);
-		} while(ResearchFlags[temp].res_flags & RESF_NODROP);
+		int count = 0;
+		for(i = 0; i < MAX_RESEARCHES; ++i)
+			count += IsResearchMissing(i, m1, m2, m3);
+		if(!count)
+			return;
+		count = random(1, count);
+		for(i = 0; count; ++i)
+			count -= IsResearchMissing(i, m1, m2, m3);
+		temp = i - 1;
 	}
-	
-	// Handed over rather than dropped. The ResearchModule_MP pickup is gone: the roll above already
-	// decided who found what, and making the player walk to an item to collect a result that was
-	// settled the moment the monster died only ever lost researches to pickups left behind.
-	//
-	// DISCOVERY only. The research still has to be bought with budget in the menu -- this replaces
-	// the pickup, not the purchase.
-	//
-	// GiveResearch writes to the ACTIVATOR and reads PlayerNumber() for its message, so each
-	// player is made the activator in turn. The old activator is whatever died here, which may
-	// have no tid at all, so it is restored only if there was one.
+
+	// GiveResearch writes to the activator, so each receiver is made the activator in turn
 	int prev = ActivatorTID();
-
-	if(GameType() != GAME_SINGLE_PLAYER) {
-		for(i = 0; i < MAXPLAYERS; ++i) {
-			drop_rate = i + P_TIDSTART;
-			// only if this isn't already found by the player
-			if(PlayerInGame(i) && IsActorAlive(drop_rate) && !CheckActorResearchStatus(drop_rate, temp) &&
-				SetActivator(drop_rate))
-				GiveResearch(temp, true);
-		}
+	for(i = 0; i < MAXPLAYERS; ++i) {
+		tid = i + P_TIDSTART;
+		if(PlayerInGame(i) && IsActorAlive(tid) && !CheckActorResearchStatus(tid, temp) && SetActivator(tid))
+			GiveResearch(temp, true);
 	}
-	else if(!CheckResearchStatus(temp) && SetActivator(P_TIDSTART))
-		GiveResearch(temp, true);
-
 	if(prev)
 		SetActivator(prev);
-	
-	// input "noRepeat" as true so we don't call this again
-	//if(!noRepeat && HasActorMasteredPerk(pnum + P_TIDSTART, X) && random(0, 1.0) <= DND_MASTERY_LUCKCHANCE)
-	//	SpawnResearch(pnum, true);
 }
 
 // This place handles researches that depend on others being researched

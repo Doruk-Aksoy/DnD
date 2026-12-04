@@ -17,5 +17,11 @@ Actor RemoveResistFXMarker : DnD_AttachedFXBase {
 
 // The ring drawn round the target from rank 5, in amber sparks.
 Actor RemoveResistAreaMarkerFX : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[1.70,1.10,0.30]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FO A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }

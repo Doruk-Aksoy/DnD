@@ -108,7 +108,6 @@ Actor MeleeSmoke : DnD_SpecialFX {
 
 Actor IceSmoke : MeleeSmoke {
     RenderStyle Add
-	Translation "0:255=%[0, 0, 0]:[0.3671875, 0.3671875, 2.0]"
 	Scale 0.75
 	Alpha 0.75
 	Speed 6
@@ -116,7 +115,7 @@ Actor IceSmoke : MeleeSmoke {
 		Spawn:
 			TNT1 A 0
 			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
-			SMOK ABCDEFGHIJKLNOPQ 2
+			Q0EV ABCDEFGHIJKLNOPQ 2
 		Stop
 	}
 }
@@ -1240,7 +1239,6 @@ Actor ExplosionFXMagicYellow : ExplosionFXMagic
 
 Actor ExplosionFXMagicOrange : ExplosionFXMagic
 {
-	Translation "0:255=%[0.00,0.00,0.00]:[1.94,0.51,0.05]"
    States
    {
    Spawn:
@@ -1248,9 +1246,9 @@ Actor ExplosionFXMagicOrange : ExplosionFXMagic
 		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
 		TNT1 A 1
 		TNT1 A 0 A_PlaySound("MagicExplosion")
-	   D5FX GHI 4
-	   D5FX JK 3
-	   D5FX L 2
+	   Q0BW GHI 4
+	   Q0BW JK 3
+	   Q0BW L 2
    Stop
    }
 }
@@ -1325,6 +1323,90 @@ Actor BaseSparkle : DnD_SpecialFX
  }
 }
 
+Actor BaseSparkle_Q0GQ : BaseSparkle {
+	States {
+  Spawn:
+	TNT1 A 0
+	TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+	TNT1 A 1
+   Q0GQ A 0 Bright
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright 
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright 
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright  
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright 
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright  
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 1 Bright 
+   Q0GQ A 1 Bright A_FadeOut(0.1)   
+   Q0GQ A 10 Bright 
+   Stop
+	}
+}
+
+
+Actor BaseSparkle_Q0GR : BaseSparkle {
+	States {
+  Spawn:
+	TNT1 A 0
+	TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+	TNT1 A 1
+   Q0GR A 0 Bright
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright 
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright 
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright  
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright 
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright  
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 1 Bright 
+   Q0GR A 1 Bright A_FadeOut(0.1)   
+   Q0GR A 10 Bright 
+   Stop
+	}
+}
+
+
+Actor BaseSparkle_Q0GS : BaseSparkle {
+	States {
+  Spawn:
+	TNT1 A 0
+	TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+	TNT1 A 1
+   Q0GS A 0 Bright
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright 
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright 
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright  
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright 
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright  
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 1 Bright 
+   Q0GS A 1 Bright A_FadeOut(0.1)   
+   Q0GS A 10 Bright 
+   Stop
+	}
+}
+
+
 Actor SalvationEffectGiver : CustomInventory
 {
 	inventory.maxamount 1
@@ -1340,7 +1422,6 @@ Actor SalvationEffectGiver : CustomInventory
 
 actor SalvationEffectSpawner
 {
-	translation "112:127=196:207"
 	+NoBlockMap +NoGravity +NoSector +NoInteraction +NoClip -Solid +CLIENTSIDEONLY
         states
         {
@@ -1354,7 +1435,6 @@ actor SalvationEffectSpawner
 
 actor AccessoryEffectSpawner : SalvationEffectSpawner
 {
-	translation "120:127=160:167", "112:119=224:231"  
 }
 
 Actor WaterParticleX : DnD_SpecialFX
@@ -1570,7 +1650,6 @@ ACTOR LevelUpEffectSpawner : DnD_Activator {
 Actor LevelUpEffect : DnD_SpecialFX {
   RenderStyle "Add"
   +NOGRAVITY
-  Translation "112:119=224:231", "120:127=160:167"
   var int user_fadeout;
   States
   {
@@ -1579,7 +1658,7 @@ Actor LevelUpEffect : DnD_SpecialFX {
     TNT1 A 0 A_SetScale(frandom(0.25, 0.75))
     TNT1 A 0 A_SetUserVar("user_fadeout", random(15, 35))
     SpawnLoop:
-    FORJ A 1 Bright A_FadeOut(user_fadeout * 0.001)
+    Q0CJ A 1 Bright A_FadeOut(user_fadeout * 0.001)
     Loop
   }
 }
@@ -1756,38 +1835,167 @@ Actor SoulUseEffect : DnD_SpecialFX
 	}
 }
 
+Actor SoulUseEffect_Q0GT : SoulUseEffect {
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0GT AAAAA 1 Bright A_FadeIn(0.2)
+		Q0GT AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
+}
+
+
+Actor SoulUseEffect_Q0GU : SoulUseEffect {
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0GU AAAAA 1 Bright A_FadeIn(0.2)
+		Q0GU AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
+}
+
+
+Actor SoulUseEffect_Q0FG : SoulUseEffect {
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FG AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FG AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
+}
+
+
+Actor SoulUseEffect_Q0GV : SoulUseEffect {
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0GV AAAAA 1 Bright A_FadeIn(0.2)
+		Q0GV AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
+}
+
+
+Actor SoulUseEffect_Q0FU : SoulUseEffect {
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FU AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FU AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
+}
+
+
 Actor SoulSphereFX : SoulUseEffect {
-	Translation "80:111=192:207"
 	Scale 0.45
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FT AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FT AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor MegaSphereFX : SoulSphereFX {
-	Translation "80:111=128:143", "5:5=143:143"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FR AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FR AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor UberSphereFX : SoulSphereFX {
-	Translation "80:111=32:47", "5:5=47:47"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FU AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FU AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor EvilSphereFX : SoulSphereFX {
-	Translation "80:111=160:166", "5:5=167:167"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FS AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FS AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor InvulnerabilitySphereFX : SoulSphereFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[1.17,1.35,0.70]"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FH AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FH AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor AllMapFX : SoulSphereFX {
-	Translation "0:255=%[0.00,0.00,0.00]:[0.72,1.82,1.76]"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0E4 AAAAA 1 Bright A_FadeIn(0.2)
+		Q0E4 AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor ResearchFX : SoulSphereFX {
-	Translation "0:255=%[0.28,0.25,0.12]:[1.61,1.38,0.90]"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0FA AAAAA 1 Bright A_FadeIn(0.2)
+		Q0FA AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor TalentCapsuleFX : SoulUseEffect {
-	Translation "0:255=%[0.00,0.00,0.00]:[0.02,1.68,1.72]"
 	Scale 0.45
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0E3 AAAAA 1 Bright A_FadeIn(0.2)
+		Q0E3 AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor SoulEffectSpawner : DnD_SpecialFX
@@ -1824,19 +2032,15 @@ Actor SoulEffectSpawner : DnD_SpecialFX
 }
 
 Actor RegenEffectSpawner : SoulEffectSpawner {
-	Translation "80:111=112:127"
 }
 
 Actor CyberneticEffectSpawner : SoulEffectSpawner {
-	Translation "0:255=%[0.00,0.00,0.00]:[0.72,1.22,1.76]"
 }
 
 Actor DarkHealEffectSpawner : SoulEffectSpawner {
-	Translation "80:111=32:47", "5:5=47:47"
 }
 
 actor PurpleSparkSpawner : SoulEffectSpawner {
-	translation "80:111=%[0.00,0.00,0.00]:[1.17,0.10,1.87]"
 }
 
 Actor SoulEffectSpawnerLarge : SoulEffectSpawner
@@ -1966,7 +2170,6 @@ Actor ItemRespawnFX replaces ItemFog {
 }
 
 Actor ElectDrSpark : DnD_SpecialFX {
-	Translation "0:255=%[0,0,0]:[0.75,0.75,2.0]"
 	+NOINTERACTION
 	Scale 0.08
 	RenderStyle Add
@@ -1977,39 +2180,121 @@ Actor ElectDrSpark : DnD_SpecialFX {
 			TNT1 A 0 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
 			TNT1 A 0 A_Jump(256, "1", "2", "3", "4", "5", "6", "7", "8")
 		1:
-			x079 A 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL A 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		2:
-			x079 B 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL B 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		3:
-			x079 C 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL C 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		4:
-			x079 D 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL D 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		5:
-			x079 E 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL E 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		6:
-			x079 F 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL F 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		7:
-			x079 G 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL G 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 		8:
-			x079 H 1 Bright A_SetScale(ScaleX+0.0025)
+			Q0GL H 1 Bright A_SetScale(ScaleX+0.0025)
 			TNT1 A 0 A_FadeOut(0.07)
 		Loop
 	}
 }
+
+Actor ElectDrSpark_Q0GW : ElectDrSpark {
+	States {
+		Spawn:
+			TNT1 A 0 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
+			TNT1 A 0 A_Jump(256, "1", "2", "3", "4", "5", "6", "7", "8")
+		1:
+			Q0GW A 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		2:
+			Q0GW B 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		3:
+			Q0GW C 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		4:
+			Q0GW D 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		5:
+			Q0GW E 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		6:
+			Q0GW F 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		7:
+			Q0GW G 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		8:
+			Q0GW H 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+	}
+}
+
+
+Actor ElectDrSpark_Q0GX : ElectDrSpark {
+	States {
+		Spawn:
+			TNT1 A 0 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
+			TNT1 A 0 A_Jump(256, "1", "2", "3", "4", "5", "6", "7", "8")
+		1:
+			Q0GX A 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		2:
+			Q0GX B 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		3:
+			Q0GX C 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		4:
+			Q0GX D 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		5:
+			Q0GX E 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		6:
+			Q0GX F 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		7:
+			Q0GX G 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+		8:
+			Q0GX H 1 Bright A_SetScale(ScaleX+0.0025)
+			TNT1 A 0 A_FadeOut(0.07)
+		Loop
+	}
+}
+
 
 Actor GolemSoul : DnD_SpecialFX {
 	Renderstyle Add
@@ -2416,7 +2701,6 @@ Actor FrozenFX : DnD_SpecialFX {
 
 Actor IgniteFX : DnD_SpecialFX {
 	RenderStyle Add
-	Translation "160:160=231:231", "161:162=215:215", "163:163=217:217", "164:167=176:188"
 	ALPHA 1.00
 	Scale 0.5
 	States {
@@ -2424,19 +2708,19 @@ Actor IgniteFX : DnD_SpecialFX {
 			TNT1 A 0 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
 			TNT1 A 0 A_Jump(256, "Anim1", "Anim2", "Anim3", "Anim4", "Anim5")
 		Anim1:
-			FIRE ABABABCDEFGH 2 Bright
+			Q0CH ABABABCDEFGH 2 Bright
 		Stop
 		Anim2:
-			FIRE ABCDEFGH 2 Bright
+			Q0CH ABCDEFGH 2 Bright
 		Stop
 		Anim3:
-			FIRE ABCDEDEFGH 2 Bright
+			Q0CH ABCDEDEFGH 2 Bright
 		Stop
 		Anim4:
-			FIRE ABCDEDEFGHGHGH 2 Bright
+			Q0CH ABCDEDEFGHGHGH 2 Bright
 		Stop
 		Anim5:
-			FIRE ABABCDEDEDEDFGH 2 Bright
+			Q0CH ABABCDEDEDEDFGH 2 Bright
 		Stop
 	}
 }
@@ -2915,12 +3199,11 @@ Actor DnD_DeepCutFX : DnD_SpecialFX {
 Actor DnD_CrushingBlowFX : DnD_SpecialFX {
 	Renderstyle Translucent
 	Alpha 1.0
-	Translation "0:255=%[0.00,0.00,0.00]:[1.50,1.50,1.50]"
 	States {
 		Spawn:
 			TNT1 A 1 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
 			TNT1 A 0 A_PlaySound("CrushingBlowSFX")
-			REBP GHIJKLMNO 1 Bright A_FadeOut(0.075)
+			Q0ED GHIJKLMNO 1 Bright A_FadeOut(0.075)
 		Stop
 	}
 }
@@ -2940,12 +3223,11 @@ Actor DnD_OpenWoundsFX : DnD_SpecialFX {
 Actor DnD_DeadlyStrikeFX : DnD_SpecialFX {
 	Renderstyle Translucent
 	Alpha 1.0
-	Translation "0:255=%[0.00,0.00,0.00]:[1.50,1.50,1.50]"
 	States {
 		Spawn:
 			TNT1 A 1 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
 			TNT1 A 0 A_PlaySound("DeadlyStrikeSFX")
-			X037 ABCDEFGHIJKLMNOPQR 1 Bright A_FadeOut(0.025)
+			Q0GJ ABCDEFGHIJKLMNOPQR 1 Bright A_FadeOut(0.025)
 		Stop
 	}
 }
@@ -2953,12 +3235,11 @@ Actor DnD_DeadlyStrikeFX : DnD_SpecialFX {
 Actor DnD_ReapingCleaveFX : DnD_SpecialFX {
 	Renderstyle Translucent
 	Alpha 0.85
-	Translation "0:255=%[0.00,0.00,0.00]:[1.50,1.50,1.50]"
 	States {
 		Spawn:
 			TNT1 A 1 NoDelay Thing_ChangeTID(0, SPECIAL_FX_TID)
 			TNT1 A 0 A_PlaySound("ParrySuccess")
-			X037 ABCDEFGHIJKLMNOPQR 1 Bright A_FadeOut(0.025)
+			Q0GJ ABCDEFGHIJKLMNOPQR 1 Bright A_FadeOut(0.025)
 		Stop
 	}
 }

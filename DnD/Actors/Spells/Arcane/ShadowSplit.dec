@@ -1,0 +1,563 @@
+// Shadow Split: a smoky grey-lavender image of its caster on a pool of shadow (Spell_ShadowSplit<DnD_Character>, its
+// class's sprite). It only wanders; "DnD Shadow Split Taunt" turns enemies on it and calls its ripple.
+ACTOR Spell_ShadowSplit : PetMonsterBase {
+	Health 100
+	GibHealth -1000
+	Radius 16
+	Height 56
+	Speed 8
+	PainChance 0
+	Mass 100
+	Stamina 1
+	RenderStyle Translucent
+	Alpha 0.46
+	Tag "Shadow Image"
+	var int user_life;
+	+NOPAIN
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0DO A 2 A_SetTranslucent(0.09)
+			Q0DO A 2 A_SetTranslucent(0.18)
+			Q0DO A 2 A_SetTranslucent(0.28)
+			Q0DO A 2 A_SetTranslucent(0.37)
+		See:
+			Q0DO A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DO B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DO C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DO D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+		Death:
+			"####" "#" 0 ACS_NamedExecuteWithResult("DnD Shadow Split Burst")
+			"####" "#" 0 ACS_NamedExecuteAlways("DnD On Summon Death Check", 0, DND_PET_SHADOWSPLITID)
+			"####" "#" 0 A_Scream
+			"####" "#" 0 A_NoBlocking
+		Sink:
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SetScale(scalex, scaley * 0.94)
+			"####" "#" 1 A_FadeOut(0.02)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit1 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0B8 A 2 A_SetTranslucent(0.09)
+			Q0B8 A 2 A_SetTranslucent(0.18)
+			Q0B8 A 2 A_SetTranslucent(0.28)
+			Q0B8 A 2 A_SetTranslucent(0.37)
+		See:
+			Q0B8 A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0B8 B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0B8 C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0B8 D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit2 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0DO A 2 A_SetTranslucent(0.09)
+			Q0DO A 2 A_SetTranslucent(0.18)
+			Q0DO A 2 A_SetTranslucent(0.28)
+			Q0DO A 2 A_SetTranslucent(0.37)
+		See:
+			Q0DO A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DO B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DO C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DO D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit3 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0DY A 2 A_SetTranslucent(0.09)
+			Q0DY A 2 A_SetTranslucent(0.18)
+			Q0DY A 2 A_SetTranslucent(0.28)
+			Q0DY A 2 A_SetTranslucent(0.37)
+		See:
+			Q0DY A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DY B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DY C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DY D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit4 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0AX A 2 A_SetTranslucent(0.09)
+			Q0AX A 2 A_SetTranslucent(0.18)
+			Q0AX A 2 A_SetTranslucent(0.28)
+			Q0AX A 2 A_SetTranslucent(0.37)
+		See:
+			Q0AX A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0AX B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0AX C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0AX D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit5 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0DE A 2 A_SetTranslucent(0.09)
+			Q0DE A 2 A_SetTranslucent(0.18)
+			Q0DE A 2 A_SetTranslucent(0.28)
+			Q0DE A 2 A_SetTranslucent(0.37)
+		See:
+			Q0DE A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DE B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DE C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DE D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit6 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0DU A 2 A_SetTranslucent(0.09)
+			Q0DU A 2 A_SetTranslucent(0.18)
+			Q0DU A 2 A_SetTranslucent(0.28)
+			Q0DU A 2 A_SetTranslucent(0.37)
+		See:
+			Q0DU A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DU B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DU C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0DU D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit7 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0AS A 2 A_SetTranslucent(0.09)
+			Q0AS A 2 A_SetTranslucent(0.18)
+			Q0AS A 2 A_SetTranslucent(0.28)
+			Q0AS A 2 A_SetTranslucent(0.37)
+		See:
+			Q0AS A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0AS B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0AS C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0AS D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit8 : Spell_ShadowSplit {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_SHADOWSPLITID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_SHADOWSPLITID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Pool", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			Q0CD A 2 A_SetTranslucent(0.09)
+			Q0CD A 2 A_SetTranslucent(0.18)
+			Q0CD A 2 A_SetTranslucent(0.28)
+			Q0CD A 2 A_SetTranslucent(0.37)
+		See:
+			Q0CD A 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0CD B 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0CD C 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+			Q0CD D 4 A_Wander
+			"####" "#" 0 A_SetTranslucent(frandom(0.40, 0.52))
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
+			"####" "#" 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 50), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 96)
+		Loop
+	}
+}
+
+// The cast: afterimages of the caster sliding off it to where the Split stands (Spell_ShadowSplit_Peel<DnD_Character>).
+Actor Spell_ShadowSplit_Peel : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Translucent
+	Alpha 0.42
+}
+
+Actor Spell_ShadowSplit_Peel1 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0B8 A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0B8 A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0B8 A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0B8 A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0B8 A 0 A_Stop
+		Fade:
+			Q0B8 A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel2 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0DO A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DO A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DO A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DO A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DO A 0 A_Stop
+		Fade:
+			Q0DO A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel3 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0DY A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DY A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DY A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DY A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DY A 0 A_Stop
+		Fade:
+			Q0DY A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel4 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0AX A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AX A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AX A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AX A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AX A 0 A_Stop
+		Fade:
+			Q0AX A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel5 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0DE A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DE A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DE A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DE A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DE A 0 A_Stop
+		Fade:
+			Q0DE A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel6 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0DU A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DU A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DU A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DU A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0DU A 0 A_Stop
+		Fade:
+			Q0DU A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel7 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0AS A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AS A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AS A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AS A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0AS A 0 A_Stop
+		Fade:
+			Q0AS A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Peel8 : Spell_ShadowSplit_Peel {
+	States {
+		Spawn:
+			Q0CD A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0CD A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0CD A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0CD A 2 A_SpawnItemEx("Spell_ShadowSplit_Smoke", frandom(-12, 12), frandom(-12, 12), frandom(4, 40), frandom(-0.4, 0.4), frandom(-0.4, 0.4), frandom(0.5, 1.1), 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 128)
+			Q0CD A 0 A_Stop
+		Fade:
+			Q0CD A 1 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+// Grey-lavender smoke rolling off it, spreading and thinning.
+Actor Spell_ShadowSplit_Smoke : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Translucent
+	Alpha 0.0
+	Scale 0.46
+	States {
+		Spawn:
+			SDSG A 1 A_FadeIn(0.11)
+			SDSG A 1 A_FadeIn(0.11)
+			SDSG A 1 A_FadeIn(0.11)
+			SDSG A 1 A_FadeIn(0.11)
+		Rise:
+			SDSG A 1 A_FadeOut(0.012)
+			TNT1 A 0 A_SetScale(scalex * 1.018)
+		Loop
+	}
+}
+
+// The pool under its feet (flat2 under SDPOOL, ShadowPool.fp): it keeps to its spawner (a spawned item's target) and
+// fades once the spawner is gone.
+Actor Spell_ShadowSplit_Pool : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.0
+	Scale 1.7
+	States {
+		Spawn:
+			SDPL A 1 Bright A_FadeIn(0.08)
+			TNT1 A 0 A_Warp(AAPTR_TARGET, 0, 0, 0, 0, WARPF_INTERPOLATE | WARPF_NOCHECKPOSITION, "Spawn2")
+		Goto Gone
+		Spawn2:
+			TNT1 A 0 A_JumpIf(alpha < 0.9, "Spawn")
+		Hold:
+			SDPL A 1 Bright
+			TNT1 A 0 A_Warp(AAPTR_TARGET, 0, 0, 0, 0, WARPF_INTERPOLATE | WARPF_NOCHECKPOSITION, "Hold")
+		Gone:
+			SDPL A 1 Bright A_FadeOut(0.06)
+		Loop
+	}
+}
+
+// The taunt's call ("DnD Shadow Split Pulse FX"): a violet ripple running out along the floor.
+Actor Spell_ShadowSplit_Ring : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.8
+	States {
+		Spawn:
+			SDRG A 1 Bright A_SetScale(scalex + 0.34)
+			TNT1 A 0 A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_ShadowSplit_Wisp : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.3
+	States {
+		Spawn:
+			SDWP A 1 Bright A_ChangeVelocity(velx * 0.86, vely * 0.86, velz * 0.86, CVF_REPLACE)
+			TNT1 A 0 A_FadeOut(0.05)
+		Loop
+	}
+}
+
+// Rank 10 ("DnD Shadow Split Burst FX", on the floor where it died): smoke flung out along the floor.
+Actor Spell_ShadowSplit_Burst : DnD_SpecialFX {
+	+NOGRAVITY
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_BurstRing", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 0 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 20 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 40 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 60 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 80 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 100 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 120 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 140 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 160 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 180 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 200 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 220 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 240 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 260 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 280 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 300 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 320 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Smoke", 0, 0, frandom(2, 14), frandom(4.0, 6.0), 0, frandom(0.0, 0.6), 340 + random(-8, 8), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_ShadowSplit_Wisp", 0, 0, frandom(4, 20), frandom(5.0, 8.0), 0, frandom(0.2, 1.4), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+		Stop
+	}
+}
+
+// Its shockwave: the script grows it to the burst's reach, then it fades.
+Actor Spell_ShadowSplit_BurstRing : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 1.0
+	Scale 1.0
+	States {
+		Spawn:
+			SDRG A 10 Bright
+		Fade:
+			SDRG A 1 Bright A_FadeOut(0.1)
+		Loop
+	}
+}

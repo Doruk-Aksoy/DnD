@@ -2957,7 +2957,7 @@ Script "DnD Frost Bomb" (int pnum) {
 // ============================ Summon: Ice Golem ============================
 // Built on the Fire Demon, which is the mod's one worked example of a spell summon.
 
-#define DND_ICEGOLEM_DIST 72
+#define DND_ICEGOLEM_DIST 72.0
 #define DND_ICEGOLEM_DASHMULT 3         // 50 melee and 150 dash are exactly this
 #define DND_ICEGOLEM_BOLTCHANCE 30
 #define DND_ICEGOLEM_CHEST 34.0         // how high off its feet the bolt leaves
@@ -8642,7 +8642,7 @@ Script "DnD Crushing Rocks FX" (int what, int zn, int sa) CLIENTSIDE {
 
 // ---- Summon: Rock Golem ----
 
-#define DND_ROCKGOLEM_DIST 72
+#define DND_ROCKGOLEM_DIST 72.0
 #define DND_ROCKGOLEM_SLIDECD (8 * TICRATE)  // rank 5: tics between its Rockslides
 #define DND_ROCKGOLEM_SLIDEMIN 160.0         // and the nearest a target may be for one
 #define DND_ROCKGOLEM_HAND 40.0              // how high off its feet the boulder leaves
@@ -13171,7 +13171,7 @@ void RefreshVampirism(int pnum) {
 
 // ---- Summon: Zombie ----
 
-#define DND_ZOMBIE_DIST 56
+#define DND_ZOMBIE_DIST 56.0
 #define DND_ZOMBIE_R10_RES 15            // rank 10's resist to everything, in InitPetResists
 
 // Every zombie, cast or raised by the GraveCaller charm, takes Summon: Zombie's numbers at this rank: 1 if not learned.
@@ -13228,27 +13228,27 @@ Script "DnD Spell Zombie Melee" (void) {
 
 // ---- Black summons: shared ----
 
-#define DND_KNIGHT_DIST 56
+#define DND_KNIGHT_DIST 56.0
 #define DND_KNIGHT_R5_AXE 75             // rank 5: percent of its melee its thrown spectral axe deals, as magic
 #define DND_KNIGHT_R10_AXE 150           // rank 10: percent of its melee the red axe deals
-#define DND_DEATHKNIGHT_DIST 64
+#define DND_DEATHKNIGHT_DIST 64.0
 #define DND_DEATHKNIGHT_REACH 80.0       // its strike's reach past the target's edge
 #define DND_DEATHKNIGHT_BLOCK 25         // percent chance, when hurt, to raise its shield...
 #define DND_DEATHKNIGHT_BLOCKTICS 70     // ...for 2 seconds
 #define DND_DEATHKNIGHT_IGNITE 25        // percent chance a skull sets the enemy it hits on fire
 #define DND_LEGION_R5_LEECH 5            // Legion Mastery rank 5: percent of a Death Knight's melee leeched as life
-#define DND_GHAST_DIST 64
+#define DND_GHAST_DIST 64.0
 #define DND_GHAST_CASTS 2                // Dark Winds before it rests
 #define DND_GHAST_REST (8 * TICRATE)
 #define DND_GHAST_R10_REST (5 * TICRATE)
 #define DND_GHAST_SHIFT 18               // rank 5: tics it cannot be hit
 #define DND_GHAST_SHIFTCD (3 * TICRATE)  // and the least time between shifts
-#define DND_SLAYER_DIST 72
+#define DND_SLAYER_DIST 72.0
 #define DND_SLAYER_COUNTERCD (2 * TICRATE)   // rank 5: least time between counter attacks
 #define DND_SLAYER_COUNTERSAFE 12        // and the tics it cannot be hurt after one
 #define DND_SLAYER_WAVE 160.0            // rank 10: the slashing wave's reach
 #define DND_SLAYER_WAVEARC 0.17          // and its half arc, a turn fraction (about 60 degrees)
-#define DND_DOOMGUARD_DIST 80
+#define DND_DOOMGUARD_DIST 80.0
 #define DND_DOOMGUARD_CLEAVE 112.0       // its arc melee's reach
 #define DND_DOOMGUARD_CLEAVEARC 0.125    // and half arc (45 degrees)
 #define DND_DOOMGUARD_LEAP 384.0         // rank 5: the farthest enemy it leaps at
@@ -13262,7 +13262,7 @@ Script "DnD Spell Zombie Melee" (void) {
 #define DND_DOOMGUARD_BLOCKTICS (2 * TICRATE)  // blocking after a flinch
 #define DND_DOOMGUARD_RETALIATE 25       // percent chance a blocked hit is answered, once a block
 #define DND_DOOMGUARD_CURSECD (30 * TICRATE)  // rank 10
-#define DND_PORTAL_DIST 96
+#define DND_PORTAL_DIST 96.0
 #define DND_PORTALBOON_SPEED 1           // the boon's bits, on the minion's DnD_PortalBoon
 #define DND_PORTALBOON_RESIST 2
 #define DND_DARKPORTAL_R5_SPEED 25       // percent increased movement speed
@@ -14410,12 +14410,6 @@ Script "DnD Blessing Halo FX" (int xy, int zh, int info) CLIENTSIDE {
 	Thing_ChangeTID(tid, 0);
 }
 
-Script "DnD Blessing FX" (int tid) CLIENTSIDE {
-	int r = GetActorProperty(tid, APROP_RADIUS), h = GetActorProperty(tid, APROP_HEIGHT);
-	for(int i = 0; i < 12; ++i)
-		Spawn("Spell_Blessing_Mote", GetActorX(tid) + random(-r, r), GetActorY(tid) + random(-r, r), GetActorZ(tid) + random(0, h / 2));
-}
-
 // ---- Spectral Blades ----
 
 #define DND_SPECTRAL_SPEED 24
@@ -14622,11 +14616,6 @@ void DeathSeekerStrike(int pnum, int victim, int ang, int minion = 0, int at = 0
 	else if(SpellThresholdMet(pnum, SPL_DEATHSEEKER, DND_SPELL_THRESH_LOW) && random(1, 100) <= DND_DEATHSEEKER_R5_SILENCE)
 		SilenceMonster(victim, ScaleSpellEffectTics(pnum, SPL_DEATHSEEKER, DND_DEATHSEEKER_R5_TICS));
 	StartBeamGemStrike(pnum, SPL_DEATHSEEKER, victim, PriceSpellDamage(pnum, SPL_DEATHSEEKER, dmg, 0, false, -1, false, minion), ang, minion != 0);
-}
-
-// Client side: a burst of light on the struck enemy.
-Script "DnD Death Seeker FX" (int tid) CLIENTSIDE {
-	Spawn("Spell_HolyLight_Burst", GetActorX(tid), GetActorY(tid), GetActorZ(tid) + GetActorProperty(tid, APROP_HEIGHT) / 2);
 }
 
 // ---- Purify ----
@@ -16443,10 +16432,11 @@ Script "DnD Arcane Comet" (int pnum) {
 	int cz = GetActorFloorZ(probe), i, m, t, scan, end;
 	SetActorPosition(probe, cx, cy, cz + 32.0, false);
 	int r = ScaleSpellArea(pnum, SPL_ARCANECOMET, GetSpellValue(pnum, SPL_ARCANECOMET, SPELLVAL_RADIUS) << 16);
-	ACS_NamedExecuteAlways("DnD Arcane Comet FX", 0, probe, r >> 16, DND_COMET_FALL);
+	ACS_NamedExecuteAlways("DnD Arcane Comet FX", 0, PackMapPair(cx, cy), ((cz >> 16) & 0xFFFF) | ((r >> 16) << 16),
+		VectorAngle(cx - GetActorX(caster), cy - GetActorY(caster)));
 	Delay(const:DND_COMET_FALL);
 	PlaySound(probe, "ArcaneComet/Hit", CHAN_BODY);
-	ACS_NamedExecuteAlways("DnD Power Globe FX", 0, probe, r >> 16);
+	ACS_NamedExecuteAlways("DnD Arcane Comet Impact FX", 0, PackMapPair(cx, cy), cz >> 16, r >> 16);
 	scan = ScanMonstersAt(cx, cy, cz + 32.0, r + DND_SCAN_FEETMARGIN);
 	end = GetMonsterScanEnd();
 	for(i = scan; i < end; ++i) {
@@ -16459,7 +16449,7 @@ Script "DnD Arcane Comet" (int pnum) {
 	Delay(const:DND_COMET_ZONEWAIT);
 	int tics = GetSpellDurationTics(pnum, SPL_ARCANECOMET), shred;
 	bool r5 = SpellThresholdMet(pnum, SPL_ARCANECOMET, DND_SPELL_THRESH_LOW);
-	ACS_NamedExecuteAlways("DnD Arcane Comet Zone FX", 0, probe, r >> 16, tics);
+	ACS_NamedExecuteAlways("DnD Arcane Comet Zone FX", 0, PackMapPair(cx, cy), ((cz >> 16) & 0xFFFF) | ((r >> 16) << 16), tics);
 	for(t = 0; t < tics && PlayerInGame(pnum); t += DND_COMET_PULSE) {
 		scan = ScanMonstersAt(cx, cy, cz + 32.0, r + DND_SCAN_FEETMARGIN);
 		end = GetMonsterScanEnd();
@@ -16482,28 +16472,75 @@ Script "DnD Arcane Comet" (int pnum) {
 	Thing_Remove(probe);
 }
 
-// Client side: the comet falling onto the spot over fall tics.
-Script "DnD Arcane Comet FX" (int probe, int r, int fall) CLIENTSIDE {
-	int x = GetActorX(probe), y = GetActorY(probe), z = GetActorZ(probe), tid = UniqueTID(), drop = 512.0;
-	if(!tid || !Spawn("Spell_ArcaneComet_Fall", x, y, z + drop, tid))
+#define DND_COMET_FLIGHT 25                 // the comet shows for the last this many tics of the fall (its actors' count)
+#define DND_COMET_HIGH 240.0                // it starts this high over the floor, or under a lower ceiling
+#define DND_COMET_LEAD 0.55                 // and back toward the caster by this share of its height
+#define DND_COMET_SHOCKTICS 10              // the blast ring runs out to the radius over this many tics
+#define DND_COMET_ZONEIN 10                 // the zone fades in, and out, over these
+#define DND_COMET_ZONEOUT 25
+
+// Client side, at the cast: the mark on the floor at the impact radius, then the comet coming in from the caster's
+// side (ang) to land on it as the fall ends. zr: the floor's z low, the radius high.
+Script "DnD Arcane Comet FX" (int xy, int zr, int ang) CLIENTSIDE {
+	int x = xy << 16, y = xy & 0xFFFF0000, z = (zr << 16) >> 16 << 16, r = zr >> 16, tid = ScratchTID(), h = DND_COMET_HIGH;
+	if(!tid || !SpawnForced("Spell_ArcaneComet_Mark", x, y, z + 1.0, tid, 0))
 		Terminate;
-	SetActorVelocity(tid, 0, 0, -drop / fall, false, false);
-	Delay(fall);
-	Thing_Remove(tid);
+	SetActorProperty(tid, APROP_SCALEX, FixedDiv(r << 16, DND_FLATMD3_QUAD));
+	SetActorProperty(tid, APROP_SCALEY, FixedDiv(r << 16, DND_FLATMD3_QUAD));
+	h = Max(48.0, Min(h, GetActorCeilingZ(tid) - z - 40.0));
+	Thing_ChangeTID(tid, 0);
+	Delay(const:DND_COMET_FALL - DND_COMET_FLIGHT);
+	int sx = x - FixedMul(FixedMul(h, DND_COMET_LEAD), cos(ang)), sy = y - FixedMul(FixedMul(h, DND_COMET_LEAD), sin(ang)), sz = z + h;
+	int k;
+	for(k = 0; k < 2; ++k) {
+		tid = ScratchTID();
+		if(!tid || !SpawnForced(k ? "Spell_ArcaneComet_Rocks" : "Spell_ArcaneComet_Head", sx, sy, sz, tid, ang >> 8))
+			continue;
+		SetActorVelocity(tid, (x - sx) / DND_COMET_FLIGHT, (y - sy) / DND_COMET_FLIGHT, (z - sz) / DND_COMET_FLIGHT, false, false);
+		Thing_ChangeTID(tid, 0);
+	}
 }
 
-// Client side: the burning zone's motes for its length.
-Script "DnD Arcane Comet Zone FX" (int probe, int r, int tics) CLIENTSIDE {
-	int x = GetActorX(probe), y = GetActorY(probe), z = GetActorZ(probe) - 24.0, a, d;
-	r <<= 16;
-	for(int t = 0; t < tics; t += 4) {
-		for(int k = 0; k < 3; ++k) {
-			a = random(0, 1.0);
-			d = FixedMul(r, fsqrt(random(0, 1.0)));
-			Spawn("Spell_ArcaneComet_Ember", x + FixedMul(cos(a), d), y + FixedMul(sin(a), d), z);
-		}
-		Delay(const:4);
+// Client side, the impact on the floor (z): the burst, and the blast ring run out to r.
+Script "DnD Arcane Comet Impact FX" (int xy, int z, int r) CLIENTSIDE {
+	int x = xy << 16, y = xy & 0xFFFF0000, tid = UniqueTID(), k, e;
+	int full = FixedDiv(r << 16, FixedMul(DND_FLATMD3_QUAD, 0.9));
+	z <<= 16;
+	Spawn("Spell_ArcaneComet_Burst", x, y, z);
+	if(!tid || !SpawnForced("Spell_ArcaneComet_Shock", x, y, z + 1.0, tid, 0))
+		Terminate;
+	for(k = 1; k <= DND_COMET_SHOCKTICS; ++k) {
+		e = 1.0 - FixedDiv(k << 16, DND_COMET_SHOCKTICS << 16);
+		e = FixedMul(full, 1.0 - FixedMul(e, e));
+		SetActorProperty(tid, APROP_SCALEX, e);
+		SetActorProperty(tid, APROP_SCALEY, e);
+		Delay(const:1);
 	}
+	Thing_ChangeTID(tid, 0);
+}
+
+// Client side: the burning zone at the floor for tics, flames and embers rising out of it. zr as for the fall.
+Script "DnD Arcane Comet Zone FX" (int xy, int zr, int tics) CLIENTSIDE {
+	int x = xy << 16, y = xy & 0xFFFF0000, z = (zr << 16) >> 16 << 16, r = (zr >> 16) << 16, tid = UniqueTID(), t, a, d;
+	if(!tid || !SpawnForced("Spell_ArcaneComet_Zone", x, y, z + 1.0, tid, 0))
+		Terminate;
+	SetActorProperty(tid, APROP_SCALEX, FixedDiv(r, DND_FLATMD3_QUAD));
+	SetActorProperty(tid, APROP_SCALEY, FixedDiv(r, DND_FLATMD3_QUAD));
+	for(t = 0; t < tics; t += 2) {
+		SetActorProperty(tid, APROP_ALPHA, Min(1.0, (t + 2) * 1.0 / DND_COMET_ZONEIN));
+		a = random(0, 1.0);
+		d = FixedMul(r * 85 / 100, fsqrt(random(0, 1.0)));
+		SpawnMovingFX("Spell_ArcaneComet_Flame", x + FixedMul(cos(a), d), y + FixedMul(sin(a), d), z, 0, 0, random(0.2, 0.6));
+		a = random(0, 1.0);
+		d = FixedMul(r * 85 / 100, fsqrt(random(0, 1.0)));
+		SpawnMovingFX("Spell_ArcaneComet_Ember", x + FixedMul(cos(a), d), y + FixedMul(sin(a), d), z + 2.0, 0, 0, random(0.8, 1.8));
+		Delay(const:2);
+	}
+	for(t = DND_COMET_ZONEOUT - 1; t >= 0; --t) {
+		SetActorProperty(tid, APROP_ALPHA, t * 1.0 / DND_COMET_ZONEOUT);
+		Delay(const:1);
+	}
+	Thing_Remove(tid);
 }
 
 // ---- Arcane Barrage ----
@@ -16518,6 +16555,18 @@ Script "DnD Arcane Comet Zone FX" (int probe, int r, int tics) CLIENTSIDE {
 #define DND_BARRAGE_SPREAD 0.08             // and the turn either side
 #define DND_BARRAGE_R10_PIERCE 25           // rank 10: percent of magic resistance its missiles ignore
 
+// Rank 10: the missiles' marker onto the enemy the caster's aim locks, else the spot it strikes (traced a tic behind).
+void GuideBarrageMark(int pnum, int mark) {
+	int e = GetSpellEnemyTarget(pnum, DND_SPELL_HITSCANRANGE);
+	if(e) {
+		SetActorPosition(mark, GetActorX(e), GetActorY(e), GetActorZ(e) + GetActorProperty(e, APROP_HEIGHT) / 2, false);
+		return;
+	}
+	if(ReadSpellAim(pnum))
+		SetActorPosition(mark, GetSpellAim().x[pnum], GetSpellAim().y[pnum], GetSpellAim().z[pnum], false);
+	TraceSpellAim(pnum, DND_SPELL_HITSCANRANGE);
+}
+
 // Held up to DURATION, storing AMOUNT (and "+X projectiles") missiles a second while paying every half second; let go,
 // they rise off the caster in volleys and converge on the enemy under the crosshair, or the spot the aim strikes.
 Script "DnD Arcane Barrage" (int pnum) {
@@ -16527,6 +16576,7 @@ Script "DnD Arcane Barrage" (int pnum) {
 	bool held = false;
 	PlaySound(caster, "ArcaneBarrage/Charge", CHAN_6);
 	BeginSpellBusy(pnum);
+	SetPlayerAttachment(pnum, DND_PLAYERFX_BARRAGE, true);
 	for(t = 0; t < tics; ++t) {
 		if(!PlayerInGame(pnum) || !IsActorAlive(caster) || IsPlayerSilenced(pnum))
 			break;
@@ -16539,21 +16589,32 @@ Script "DnD Arcane Barrage" (int pnum) {
 		acc += rate;
 		stored = Min(DND_BARRAGE_MAXSTORE, stored + acc / TICRATE);
 		acc %= TICRATE;
-		if(!(t % 6))
-			ACS_NamedExecuteAlways("DnD Arcane Barrage Charge FX", 0, pnum);
 		Delay(const:1);
 	}
+	SetPlayerAttachment(pnum, DND_PLAYERFX_BARRAGE, false);
 	EndSpellBusy(pnum);
 	if(!stored || !PlayerInGame(pnum) || !IsActorAlive(caster))
 		Terminate;
 
-	// the quarry: the enemy under the crosshair, else a marker on the spot the aim strikes
-	int target = GetSpellEnemyTarget(pnum, DND_SPELL_HITSCANRANGE), mark = 0;
-	if(!target) {
-		TraceSpellAim(pnum, DND_SPELL_HITSCANRANGE);
+	// the quarry: the enemy under the crosshair, else a marker on the spot the aim strikes; rank 10 always a marker, which
+	// follows the aim for as long as the missiles fly
+	bool guided = SpellThresholdMet(pnum, SPL_ARCANEBARRAGE, DND_SPELL_THRESH_HIGH);
+	int target = GetSpellEnemyTarget(pnum, DND_SPELL_HITSCANRANGE), mark = 0, w;
+	if(!target || guided) {
 		mark = UniqueTID();
-		if(mark && SpawnForced("Spell_ArcaneBarrage_Mark", GetSpellAim().x[pnum], GetSpellAim().y[pnum], GetSpellAim().z[pnum], mark))
-			target = mark;
+		if(target) {
+			if(mark && SpawnForced("Spell_ArcaneBarrage_Mark", GetActorX(target), GetActorY(target), GetActorZ(target) + GetActorProperty(target, APROP_HEIGHT) / 2, mark))
+				target = mark;
+		}
+		else {
+			TraceSpellAim(pnum, DND_SPELL_HITSCANRANGE);
+			for(w = 0; !ReadSpellAim(pnum) && w < DND_SPELLAIM_WAIT; ++w)
+				Delay(const:1);
+			if(mark && SpawnForced("Spell_ArcaneBarrage_Mark", GetSpellAim().x[pnum], GetSpellAim().y[pnum], GetSpellAim().z[pnum], mark))
+				target = mark;
+		}
+		if(guided && mark)
+			TraceSpellAim(pnum, DND_SPELL_HITSCANRANGE);
 	}
 	str cls = SpellThresholdMet(pnum, SPL_ARCANEBARRAGE, DND_SPELL_THRESH_LOW) ? "Spell_ArcaneBarrage_True" : "Spell_ArcaneBarrage";
 	PlaySound(caster, "ArcaneBarrage/Cast", CHAN_6);
@@ -16569,19 +16630,20 @@ Script "DnD Arcane Barrage" (int pnum) {
 				Thing_ChangeTID(keep, 0);
 			}
 		}
-		Delay(const:DND_BARRAGE_VOLLEYWAIT);
+		for(w = 0; w < DND_BARRAGE_VOLLEYWAIT; ++w) {
+			if(guided && mark)
+				GuideBarrageMark(pnum, mark);
+			Delay(const:1);
+		}
 	}
 	if(mark) {
-		Delay(const:DND_BARRAGE_LIFE);
+		for(w = 0; w < DND_BARRAGE_LIFE; ++w) {
+			if(guided && PlayerInGame(pnum) && IsActorAlive(caster))
+				GuideBarrageMark(pnum, mark);
+			Delay(const:1);
+		}
 		Thing_Remove(mark);
 	}
-}
-
-// Client side: motes gathering at the caster's hands while it charges.
-Script "DnD Arcane Barrage Charge FX" (int pnum) CLIENTSIDE {
-	int c = pnum + P_TIDSTART, a = GetActorAngle(c);
-	Spawn("Spell_ArcaneBolt_Trail", GetActorX(c) + FixedMul(DND_BEAM_HANDS, cos(a)) + random(-8.0, 8.0),
-		GetActorY(c) + FixedMul(DND_BEAM_HANDS, sin(a)) + random(-8.0, 8.0), GetActorZ(c) + GetActorViewHeight(c) - DND_BEAM_DROP + random(-8.0, 8.0));
 }
 
 // ---- Ethereal Body ----
@@ -17067,6 +17129,7 @@ typedef struct {
 	int hp[MAXPLAYERS][DND_RIFT_SAMPLES];
 	int mana[MAXPLAYERS][DND_RIFT_SAMPLES];
 	int es[MAXPLAYERS][DND_RIFT_SAMPLES];
+	int ang[MAXPLAYERS][DND_RIFT_SAMPLES];
 	int time[MAXPLAYERS][DND_RIFT_SAMPLES];
 	int head[MAXPLAYERS];
 	int count[MAXPLAYERS];
@@ -17154,6 +17217,24 @@ void RewindPlayerBuffs(int pnum, int t0) {
 	RefreshSpellBuffIcons(pnum);
 }
 
+// The echo and its clock onto the oldest moment held, gliding on toward the next one when the window is full (the oldest
+// then moves on a sample every step); standing still while it fills.
+void MoveRiftEcho(int pnum, int echo, int clock, int step, bool full) {
+	temporalrift_T module& tr = GetTemporalRift();
+	int n = tr.count[pnum], o = (tr.head[pnum] - n + DND_RIFT_SAMPLES) % DND_RIFT_SAMPLES, nx = (o + 1) % DND_RIFT_SAMPLES;
+	int vx = 0, vy = 0, vz = 0;
+	if(full && n > 1) {
+		vx = (tr.x[pnum][nx] - tr.x[pnum][o]) / step;
+		vy = (tr.y[pnum][nx] - tr.y[pnum][o]) / step;
+		vz = (tr.z[pnum][nx] - tr.z[pnum][o]) / step;
+	}
+	SetActorPosition(echo, tr.x[pnum][o], tr.y[pnum][o], tr.z[pnum][o], false);
+	SetActorAngle(echo, tr.ang[pnum][o]);
+	SetActorVelocity(echo, vx, vy, vz, false, false);
+	SetActorPosition(clock, tr.x[pnum][o], tr.y[pnum][o], tr.z[pnum][o] + 1.0, false);
+	SetActorVelocity(clock, vx, vy, vz, false, false);
+}
+
 // While it runs it keeps the caster's spot, life, mana and shield over DURATION; the second press sends them back to
 // the oldest. Rank 5 puts buffs and curses back as they were then, rank 10 every spell cooldown.
 Script "DnD Temporal Rift" (int pnum) {
@@ -17169,36 +17250,49 @@ Script "DnD Temporal Rift" (int pnum) {
 	SetSpellRunning(pnum, SPL_TEMPORALRIFT, true);
 	UpdateManaVisualCap(pnum);
 	PlaySound(caster, "TemporalRift/Cast", CHAN_6);
+	// the echo (in the caster's class) and its clock, where a recast would send it
+	int cls = Max(1, Min(8, CheckActorInventory(caster, "DnD_Character"))), echo = UniqueTID(), clock = UniqueTID();
+	SpawnForced(StrParam(s:"Spell_TemporalRift_Echo", d:cls), GetActorX(caster), GetActorY(caster), GetActorZ(caster), echo, GetActorAngle(caster) >> 8);
+	SpawnForced("Spell_TemporalRift_Clock", GetActorX(caster), GetActorY(caster), GetActorZ(caster) + 1.0, clock);
 	while(IsSpellRunning(pnum, SPL_TEMPORALRIFT) && PlayerInGame(pnum) && IsActorAlive(caster)) {
 		i = tr.head[pnum];
 		tr.x[pnum][i] = GetActorX(caster);
 		tr.y[pnum][i] = GetActorY(caster);
 		tr.z[pnum][i] = GetActorZ(caster);
+		tr.ang[pnum][i] = GetActorAngle(caster);
 		tr.hp[pnum][i] = GetActorProperty(caster, APROP_HEALTH);
 		tr.mana[pnum][i] = GetPlayerMana(pnum);
 		tr.es[pnum][i] = CheckActorInventory(caster, "EShieldAmount");
 		tr.time[pnum][i] = Timer();
 		tr.head[pnum] = (i + 1) % DND_RIFT_SAMPLES;
 		tr.count[pnum] = Min(tr.count[pnum] + 1, most);
-		if(!(i % 6))
-			ACS_NamedExecuteAlways("DnD Rift Echo FX", 0, caster);
+		MoveRiftEcho(pnum, echo, clock, step, tr.count[pnum] == most);
 		Delay(step);
 	}
 	SetSpellRunning(pnum, SPL_TEMPORALRIFT, false);
 	UpdateManaVisualCap(pnum);
 	n = tr.count[pnum];
-	if(!n || !PlayerInGame(pnum) || !IsActorAlive(caster))
+	if(!n || !PlayerInGame(pnum) || !IsActorAlive(caster)) {
+		Thing_Remove(echo);
+		Thing_Remove(clock);
 		Terminate;
+	}
 
-	// newest to oldest, a stretch of the trail a tic
+	// newest to oldest, a stretch of the trail a tic, an afterimage left at each spot; the caster's screen rewinds
 	PlaySound(caster, "TemporalRift/Travel", CHAN_6);
-	for(k = 1; k <= DND_RIFT_TRAVEL; ++k) {
+	GiveActorInventory(caster, "DnD_RiftTravel", 1);
+	for(k = 1; k <= DND_RIFT_TRAVEL && PlayerInGame(pnum) && IsActorAlive(caster); ++k) {
+		ACS_NamedExecuteAlways("DnD Rift After FX", 0, PackMapPair(GetActorX(caster), GetActorY(caster)),
+			((GetActorZ(caster) >> 16) & 0xFFFF) | (((GetActorAngle(caster) >> 8) & 0xFF) << 16), cls);
 		i = (tr.head[pnum] - 1 - (n - 1) * k / DND_RIFT_TRAVEL + 2 * DND_RIFT_SAMPLES) % DND_RIFT_SAMPLES;
 		SetActorPosition(caster, tr.x[pnum][i], tr.y[pnum][i], tr.z[pnum][i], false);
 		SetActorVelocity(caster, 0, 0, 0, false, false);
-		ACS_NamedExecuteAlways("DnD Death Seeker FX", 0, caster);
 		Delay(const:1);
 	}
+	TakeActorInventory(caster, "DnD_RiftTravel", 1);
+	ACS_NamedExecuteAlways("DnD Rift Arrive FX", 0, PackMapPair(GetActorX(echo), GetActorY(echo)), GetActorZ(echo) >> 16);
+	Thing_Remove(echo);
+	Thing_Remove(clock);
 	if(!PlayerInGame(pnum) || !IsActorAlive(caster))
 		Terminate;
 	i = (tr.head[pnum] - n + DND_RIFT_SAMPLES) % DND_RIFT_SAMPLES;
@@ -17211,8 +17305,44 @@ Script "DnD Temporal Rift" (int pnum) {
 		RewindSpellCooldowns(pnum, tr.time[pnum][i]);
 }
 
-Script "DnD Rift Echo FX" (int tid) CLIENTSIDE {
-	Spawn("Spell_TemporalRift_Echo", GetActorX(tid), GetActorY(tid), GetActorZ(tid) + 28.0);
+// Client side, the trip back: an afterimage of the caster (cls, its DnD_Character) at a spot it is pulled from. za: z low,
+// the angle's byte above.
+Script "DnD Rift After FX" (int xy, int za, int cls) CLIENTSIDE {
+	SpawnForced(StrParam(s:"Spell_TemporalRift_After", d:cls), xy << 16, xy & 0xFFFF0000, (za << 16) >> 16 << 16, 0, (za >> 16) & 0xFF);
+}
+
+// Client side, landing: the echo's clock flashing out and motes, where the echo stood.
+Script "DnD Rift Arrive FX" (int xy, int z) CLIENTSIDE {
+	Spawn("Spell_TemporalRift_Burst", xy << 16, xy & 0xFFFF0000, z << 16);
+}
+
+#define DND_RIFT_VIGALPHA 0.75             // the rewind's strength on screen
+#define DND_RIFT_VIGOUT 14                 // tics it fades out over once the trip ends (in: about 3)
+
+typedef struct {
+	int level;
+} rift_vignette_T;
+
+rift_vignette_T module& GetRiftVignette() {
+	static rift_vignette_T s;
+	return s;
+}
+
+// The caster's own screen during the trip back (RFVIG under RiftVignette.fp over the whole screen, as Ascension's).
+void DrawRiftVignette(void) {
+	rift_vignette_T module& v = GetRiftVignette();
+	if(CheckInventory("DnD_RiftTravel"))
+		v.level = Min(v.level + 5, DND_RIFT_VIGOUT);
+	else
+		v.level = Max(v.level - 1, 0);
+	int sw = 2 * GetHudStack().right - GetHudStack().w, sh = 2 * GetHudStack().bottom - GetHudStack().h;
+	if(!v.level || sw <= 0 || sh <= 0)
+		return;
+	int cw = GetHudStack().w * 640 / sw, ch = GetHudStack().h * 480 / sh;
+	SetHudSize(cw, ch, 0);
+	SetFont("RFVIG");
+	HudMessage(s:"A"; HUDMSG_PLAIN | HUDMSG_ADDBLEND | HUDMSG_ALPHA, TEMPORALRIFT_VIG_ID, CR_UNTRANSLATED, (cw / 2) << 16, (ch / 2) << 16, 0.1,
+		DND_RIFT_VIGALPHA * v.level / DND_RIFT_VIGOUT);
 }
 
 // ---- Retribution ----
@@ -17225,11 +17355,13 @@ Script "DnD Rift Echo FX" (int tid) CLIENTSIDE {
 #define DND_RETRIBUTION_SPIN 0.012          // turn a tic around the caster
 #define DND_RETRIBUTION_TOUCH 24.0          // an enemy body this near a hammer is struck
 #define DND_RETRIBUTION_REHIT 12            // tics before the same enemy can be struck again
-#define DND_RETRIBUTION_R10_PCT 33          // rank 10: percent of a stack's time a returning hammer gives back
+#define DND_RETRIBUTION_R10_PCT 33          // rank 10: percent of a stack's time an expiring cast gives back
 
 typedef struct {
 	int stacks[MAXPLAYERS];
 	int progress[MAXPLAYERS];
+	int pending[MAXPLAYERS];                // hammers cast and not yet thrown by the caster's script
+	bool running[MAXPLAYERS];
 } retribution_T;
 
 retribution_T module& GetRetribution() {
@@ -17250,7 +17382,17 @@ int GetRetributionStackTics(int pnum) {
 	return Max(t * 1000 / (1000 + rate), t * (100 - DND_SPELL_MAXCDR) / 100);
 }
 
-// Tics of progress toward the next stack, up to AMOUNT stacks; the count is mirrored on the caster.
+// The stack count and the hotbar fan (sixteenths of the next stack still to come) mirrored on the caster.
+void SyncRetribution(int pnum) {
+	retribution_T module& rb = GetRetribution();
+	int need = GetRetributionStackTics(pnum), fan = 0;
+	if(rb.stacks[pnum] < GetSpellValue(pnum, SPL_RETRIBUTION, SPELLVAL_AMOUNT))
+		fan = DND_SBUFF_SWEEPS - Clamp_Between(rb.progress[pnum] * DND_SBUFF_SWEEPS / Max(need, 1), 0, DND_SBUFF_SWEEPS - 1);
+	SetActorInventory(pnum + P_TIDSTART, "P_RetributionStacks", rb.stacks[pnum]);
+	SetActorInventory(pnum + P_TIDSTART, "P_RetributionFan", fan);
+}
+
+// Tics of progress toward the next stack, up to AMOUNT stacks.
 void GainRetribution(int pnum, int tics) {
 	retribution_T module& rb = GetRetribution();
 	int most = GetSpellValue(pnum, SPL_RETRIBUTION, SPELLVAL_AMOUNT), need = GetRetributionStackTics(pnum);
@@ -17261,49 +17403,115 @@ void GainRetribution(int pnum, int tics) {
 	}
 	if(rb.stacks[pnum] >= most)
 		rb.progress[pnum] = 0;
-	SetActorInventory(pnum + P_TIDSTART, "P_RetributionStacks", rb.stacks[pnum]);
+	SyncRetribution(pnum);
 }
 
-// A hammer per stack (and "+X projectiles") orbits the caster for DURATION, swinging out and back; an enemy one touches
-// takes DAMAGE, again only after DND_RETRIBUTION_REHIT. Rank 10: on their first return the hammers fold back into stacks.
+// From a hammer's Spawn state on each client: its spawn angle is its caster's player number * 4 as a byte.
+// A result back to DECORATE is lost online, so the script turns the caster's own hammer itself.
+Script "DnD Retribution Own Hammer" (int deg) CLIENTSIDE {
+	if((deg * 256 / 360 + 2) / 4 == ConsolePlayerNumber())
+		SetActorState(0, "Own");
+}
+
+// Client side: a gold burst on the struck enemy.
+Script "DnD Retribution Hit FX" (int tid) CLIENTSIDE {
+	Spawn("Spell_Retribution_Hit", GetActorX(tid), GetActorY(tid), GetActorZ(tid) + GetActorProperty(tid, APROP_HEIGHT) / 2);
+}
+
+// A hammer leaves; at rank 10 the one carrying its cast's stack gives back DND_RETRIBUTION_R10_PCT of a stack.
+void RetireRetributionHammer(int pnum, int tid, bool refund) {
+	SetActorState(tid, "Fade");
+	Thing_ChangeTID(tid, 0);
+	if(refund && SpellThresholdMet(pnum, SPL_RETRIBUTION, DND_SPELL_THRESH_HIGH))
+		GainRetribution(pnum, GetRetributionStackTics(pnum) * DND_RETRIBUTION_R10_PCT / 100);
+}
+
+// A cast spends a stack on a hammer (and one per "+X projectiles"), thrown out ahead to orbit the caster for DURATION, swinging
+// out and back; one the caster sees strikes what it touches (again after DND_RETRIBUTION_REHIT), one out of sight hides.
 Script "DnD Retribution" (int pnum) {
 	retribution_T module& rb = GetRetribution();
-	int caster = pnum + P_TIDSTART, n = Min(DND_RETRIBUTION_MAXHAMMERS, rb.stacks[pnum] + GetSpellExtraProjectiles(pnum, SPL_RETRIBUTION));
-	int tics = GetSpellDurationTics(pnum, SPL_RETRIBUTION), t, i, k, m, a, r, scan, end;
-	int far = Max(DND_RETRIBUTION_NEAR, ScaleSpellArea(pnum, SPL_RETRIBUTION, DND_RETRIBUTION_FAR));
-	int ham[DND_RETRIBUTION_MAXHAMMERS];
-	bool r10 = SpellThresholdMet(pnum, SPL_RETRIBUTION, DND_SPELL_THRESH_HIGH);
-	rb.stacks[pnum] = 0;
-	SetActorInventory(caster, "P_RetributionStacks", 0);
+	int caster = pnum + P_TIDSTART;
+	--rb.stacks[pnum];
+	SyncRetribution(pnum);
 	PlaySound(caster, "Retribution/Cast", CHAN_6);
-	for(i = 0; i < n; ++i) {
-		ham[i] = UniqueTID();
-		if(!ham[i] || !SpawnForced("Spell_Retribution_Hammer", GetActorX(caster), GetActorY(caster), GetActorZ(caster) + 32.0, ham[i]))
-			ham[i] = 0;
-	}
-	for(t = 1; t <= tics && PlayerInGame(pnum) && IsActorAlive(caster); ++t) {
-		if(r10 && !(t % DND_RETRIBUTION_SWING)) {
-			GainRetribution(pnum, GetRetributionStackTics(pnum) * DND_RETRIBUTION_R10_PCT / 100 * n);
-			break;
+	rb.pending[pnum] += 1 + GetSpellExtraProjectiles(pnum, SPL_RETRIBUTION);
+	if(rb.running[pnum])
+		terminate;
+
+	// the first cast's script keeps every hammer of this caster until the last has expired
+	rb.running[pnum] = true;
+	int ham[DND_RETRIBUTION_MAXHAMMERS], born[DND_RETRIBUTION_MAXHAMMERS], base[DND_RETRIBUTION_MAXHAMMERS];
+	bool seen[DND_RETRIBUTION_MAXHAMMERS], refund[DND_RETRIBUTION_MAXHAMMERS], vis;
+	int live = 0, tics, far, reach, age, i, j, k, m, n, a, r, scan, end, ang;
+	for(i = 0; i < DND_RETRIBUTION_MAXHAMMERS; ++i)
+		ham[i] = 0;
+	while((live || rb.pending[pnum]) && PlayerInGame(pnum) && IsActorAlive(caster)) {
+		tics = GetSpellDurationTics(pnum, SPL_RETRIBUTION);
+		n = rb.pending[pnum];
+		rb.pending[pnum] = 0;
+		ang = GetActorAngle(caster);
+		for(j = 0; j < n; ++j) {
+			// a free slot, else the oldest hammer gives way
+			k = 0;
+			for(i = 0; i < DND_RETRIBUTION_MAXHAMMERS; ++i) {
+				if(!ham[i]) {
+					k = i;
+					break;
+				}
+				if(born[i] < born[k])
+					k = i;
+			}
+			if(ham[k]) {
+				RetireRetributionHammer(pnum, ham[k], refund[k]);
+				--live;
+			}
+			// the spawn angle carries the caster (player * 4 as a byte) so each client can tell its own hammers
+			ham[k] = UniqueTID();
+			if(!ham[k] || !SpawnForced("Spell_Retribution_Hammer", GetActorX(caster), GetActorY(caster), GetActorZ(caster) + 32.0, ham[k], pnum * 4)) {
+				ham[k] = 0;
+				continue;
+			}
+			++live;
+			born[k] = Timer();
+			base[k] = ang + j * 1.0 / n;
+			seen[k] = true;
+			refund[k] = !j;
 		}
-		r = DND_RETRIBUTION_NEAR + FixedMul(far - DND_RETRIBUTION_NEAR, (1.0 - cos(t * 1.0 / DND_RETRIBUTION_SWING)) / 2);
-		for(i = 0; i < n; ++i)
+
+		far = Max(DND_RETRIBUTION_NEAR, ScaleSpellArea(pnum, SPL_RETRIBUTION, DND_RETRIBUTION_FAR));
+		reach = 0;
+		for(i = 0; i < DND_RETRIBUTION_MAXHAMMERS; ++i)
 			if(ham[i]) {
-				a = (t * DND_RETRIBUTION_SPIN + i * 1.0 / n) % 1.0;
+				age = Timer() - born[i];
+				if(age >= tics) {
+					RetireRetributionHammer(pnum, ham[i], refund[i]);
+					ham[i] = 0;
+					--live;
+					continue;
+				}
+				r = DND_RETRIBUTION_NEAR + FixedMul(far - DND_RETRIBUTION_NEAR, (1.0 - cos(age * 1.0 / DND_RETRIBUTION_SWING)) / 2);
+				reach = Max(reach, r);
+				a = (base[i] + age * DND_RETRIBUTION_SPIN) % 1.0;
 				SetActorVelocity(ham[i], GetActorX(caster) + FixedMul(r, cos(a)) - GetActorX(ham[i]), GetActorY(caster) + FixedMul(r, sin(a)) - GetActorY(ham[i]),
 					GetActorZ(caster) + 32.0 - GetActorZ(ham[i]), false, false);
+				vis = CheckSight(caster, ham[i], 0);
+				if(vis != seen[i]) {
+					seen[i] = vis;
+					SetActorState(ham[i], vis ? "Back" : "Hide");
+				}
 			}
-		if(t & 1) {
-			scan = ScanMonstersNear(caster, r + DND_RETRIBUTION_TOUCH + DND_SCAN_FEETMARGIN);
+
+		if(live && (Timer() & 1)) {
+			scan = ScanMonstersNear(caster, reach + DND_RETRIBUTION_TOUCH + DND_SCAN_FEETMARGIN);
 			end = GetMonsterScanEnd();
 			for(k = scan; k < end; ++k) {
 				m = GetMonsterScanTid(k);
 				if(!IsActorAlive(m) || !IsSpellEnemy(m) || Timer() < CheckActorInventory(m, "DnD_RetributionNext"))
 					continue;
-				for(i = 0; i < n; ++i)
-					if(ham[i] && SpellBodyInReach(m, ham[i], DND_RETRIBUTION_TOUCH) && CheckSight(ham[i], m, CSF_NOBLOCKALL)) {
+				for(i = 0; i < DND_RETRIBUTION_MAXHAMMERS; ++i)
+					if(ham[i] && seen[i] && SpellBodyInReach(m, ham[i], DND_RETRIBUTION_TOUCH) && CheckSight(ham[i], m, CSF_NOBLOCKALL)) {
 						SetActorInventory(m, "DnD_RetributionNext", Timer() + DND_RETRIBUTION_REHIT);
-						ACS_NamedExecuteAlways("DnD Death Seeker FX", 0, m);
+						ACS_NamedExecuteAlways("DnD Retribution Hit FX", 0, m);
 						DealSpellAmount(pnum, SPL_RETRIBUTION, m, RollSpellValue(pnum, SPL_RETRIBUTION, SPELLVAL_DAMAGE));
 						break;
 					}
@@ -17312,11 +17520,11 @@ Script "DnD Retribution" (int pnum) {
 		}
 		Delay(const:1);
 	}
-	for(i = 0; i < n; ++i)
-		if(ham[i]) {
-			SetActorState(ham[i], "Fade");
-			Thing_ChangeTID(ham[i], 0);
-		}
+	for(i = 0; i < DND_RETRIBUTION_MAXHAMMERS; ++i)
+		if(ham[i])
+			RetireRetributionHammer(pnum, ham[i], false);
+	rb.pending[pnum] = 0;
+	rb.running[pnum] = false;
 }
 
 // ---- Defiance ----
@@ -17682,11 +17890,21 @@ Script "DnD Divine Shield Hit FX" (int tid, int xy, int zr) CLIENTSIDE {
 
 // ---- Shadow Split ----
 
-#define DND_SHADOWSPLIT_DIST 48
+#define DND_SHADOWSPLIT_DIST 48.0
 #define DND_SHADOWSPLIT_TAUNT 512.0         // enemies this near the clone, in its sight, are turned on it
 #define DND_SHADOWSPLIT_TAUNTEVERY 35
 #define DND_SHADOWSPLIT_R10_PCT 25          // rank 10: percent of its maximum life as the burst
 #define DND_SHADOWSPLIT_R10_RADIUS 192
+#define DND_SHADOWSPLIT_RINGR 13.4          // the shockwave ring's radius at scale 1 (SDRING on flat2)
+#define DND_SHADOWSPLIT_RINGTICS 10         // tics it grows to the burst's reach over
+#define DND_SHADOWSPLIT_PEELS 3             // the cast's afterimages, 2 tics apart
+#define DND_SHADOWSPLIT_PEELTICS 8          // each slides from the caster to the Split over this many tics
+
+// The caster's DnD_Character, 1 to 8: the shadows take its class's sprite (Spell_ShadowSplit<n>, Spell_ShadowTwin<n>).
+int GetCasterClass(int caster) {
+	int cls = CheckActorInventory(caster, "DnD_Character");
+	return cls >= 1 && cls <= 8 ? cls : 1;
+}
 
 // AMOUNT percent of the caster's maximum life (the Shadow Twin synergy's more is in AMOUNT), then the minion life gems.
 int GetShadowSplitLife(int pnum) {
@@ -17700,8 +17918,11 @@ Script "DnD Summon Shadow Split" (int pnum, int quiet) {
 	if(!MakeRoomForPet(pnum, MONSTER_PET_SHADOWSPLIT, GetSummonKindCap(pnum, SPL_SHADOWSPLIT)))
 		Terminate;
 	int tid = TEMPORARY_PET_TID + pnum;
-	if(!SpawnSummonNear("Spell_ShadowSplit", caster, tid, DND_SHADOWSPLIT_DIST))
+	if(!SpawnSummonNear(StrParam(s:"Spell_ShadowSplit", d:GetCasterClass(caster)), caster, tid, DND_SHADOWSPLIT_DIST))
 		Terminate;
+	if(!quiet)
+		ACS_NamedExecuteAlways("DnD Shadow Split Peel FX", 0, PackMapPair(GetActorX(caster), GetActorY(caster)), PackMapPair(GetActorX(tid), GetActorY(tid)),
+			((GetActorZ(tid) >> 16) & 0xFFFF) | (((GetActorAngle(tid) >> 8) & 0xFF) << 16) | (GetCasterClass(caster) << 24));
 	int life = GetShadowSplitLife(pnum);
 	int pet = SetupSpellMinion(pnum, tid, MONSTER_PET_SHADOWSPLIT, life, quiet);
 	if(!quiet)
@@ -17711,10 +17932,10 @@ Script "DnD Summon Shadow Split" (int pnum, int quiet) {
 }
 
 // Its life set past the level scaling (a share of the caster's, not a minion's curve); then once a second every enemy
-// near it and in its sight is turned on it.
+// near it and in its sight is turned on it, with a ripple when there was one.
 Script "DnD Shadow Split Taunt" (int pet, int life) {
 	Delay(const:5);
-	int m_id = pet - DND_PETTID_BEGIN, i, m, scan, end, prev;
+	int m_id = pet - DND_PETTID_BEGIN, i, m, scan, end, turned;
 	if(m_id < 0 || m_id >= DND_MAX_PETS || !IsActorAlive(pet))
 		Terminate;
 	SetActorProperty(pet, APROP_HEALTH, life);
@@ -17724,6 +17945,7 @@ Script "DnD Shadow Split Taunt" (int pet, int life) {
 	while(IsActorAlive(pet) && PetMonsterProperties[m_id].id == MONSTER_PET_SHADOWSPLIT) {
 		scan = ScanMonstersNear(pet, DND_SHADOWSPLIT_TAUNT + DND_SCAN_FEETMARGIN);
 		end = GetMonsterScanEnd();
+		turned = 0;
 		for(i = scan; i < end; ++i) {
 			m = GetMonsterScanTid(i);
 			if(!IsActorAlive(m) || !IsSpellEnemy(m) || fdistance(pet, m) > DND_SHADOWSPLIT_TAUNT || !CheckSight(pet, m, CSF_NOBLOCKALL))
@@ -17731,10 +17953,13 @@ Script "DnD Shadow Split Taunt" (int pet, int life) {
 			if(SetActivator(m)) {
 				SetPointer(AAPTR_TARGET, pet);
 				SetActorProperty(0, APROP_TARGETTID, pet);
+				++turned;
 			}
 		}
 		ReleaseMonsterScan(scan);
 		SetActivator(0, AAPTR_NULL);
+		if(turned)
+			ACS_NamedExecuteAlways("DnD Shadow Split Pulse FX", 0, pet);
 		Delay(const:DND_SHADOWSPLIT_TAUNTEVERY);
 	}
 }
@@ -17747,7 +17972,7 @@ Script "DnD Shadow Split Burst" (void) {
 	int x = GetActorX(0), y = GetActorY(0), z = GetActorZ(0) + 28.0;
 	int dmg = GetUserVariable(0, "user_life") * DND_SHADOWSPLIT_R10_PCT / 100;
 	int r = ScaleSpellArea(pnum, SPL_SHADOWSPLIT, DND_SHADOWSPLIT_R10_RADIUS << 16);
-	ACS_NamedExecuteAlways("DnD Shadow Split Burst FX", 0, x >> 16, y >> 16, z >> 16);
+	ACS_NamedExecuteAlways("DnD Shadow Split Burst FX", 0, PackMapPair(x, y), GetActorZ(0) >> 16, r >> 16);
 	PlaySound(0, "ShadowSplit/Burst", CHAN_BODY);
 	scan = ScanMonstersAt(x, y, z, r + DND_SCAN_FEETMARGIN);
 	end = GetMonsterScanEnd();
@@ -17760,13 +17985,42 @@ Script "DnD Shadow Split Burst" (void) {
 	ReleaseMonsterScan(scan);
 }
 
-Script "DnD Shadow Split Burst FX" (int x, int y, int z) CLIENTSIDE {
-	x <<= 16;
-	y <<= 16;
-	z <<= 16;
-	Spawn("Spell_PowerGlobe_Burst", x, y, z);
-	for(int i = 0; i < 16; ++i)
-		Spawn("Spell_ArcaneBolt_Trail", x + 96 * cos(i * 1.0 / 16), y + 96 * sin(i * 1.0 / 16), z);
+// Client side, the cast (the caster activates it): afterimages of the caster peeling off it to where the Split stands;
+// the caster's own view has them start halfway, clear of its eye. za: z low, the angle's byte above, the class on top.
+Script "DnD Shadow Split Peel FX" (int from_xy, int to_xy, int za) CLIENTSIDE {
+	int x0 = from_xy << 16, y0 = from_xy & 0xFFFF0000, x1 = to_xy << 16, y1 = to_xy & 0xFFFF0000, z = (za << 16) >> 16 << 16;
+	int ang = (za >> 16) & 0xFF, k, tid;
+	if(PlayerNumber() == ConsolePlayerNumber()) {
+		x0 += (x1 - x0) / 2;
+		y0 += (y1 - y0) / 2;
+	}
+	str name = StrParam(s:"Spell_ShadowSplit_Peel", d:(za >> 24) & 0xF);
+	for(k = 0; k < DND_SHADOWSPLIT_PEELS; ++k) {
+		tid = UniqueTID();
+		if(Spawn(name, x0, y0, z, tid, ang)) {
+			SetActorVelocity(tid, (x1 - x0) / DND_SHADOWSPLIT_PEELTICS, (y1 - y0) / DND_SHADOWSPLIT_PEELTICS, 0, false, false);
+			Thing_ChangeTID(tid, 0);
+		}
+		Delay(const:2);
+	}
+}
+
+// Client side, the taunt's call: a ripple out along the floor from it.
+Script "DnD Shadow Split Pulse FX" (int pet) CLIENTSIDE {
+	Spawn("Spell_ShadowSplit_Ring", GetActorX(pet), GetActorY(pet), GetActorZ(pet));
+}
+
+// Client side, rank 10 where it died (on the floor): smoke flung out and a shockwave grown to the burst's reach r.
+Script "DnD Shadow Split Burst FX" (int xy, int z, int r) CLIENTSIDE {
+	int ring = UniqueTID(), k;
+	Spawn("Spell_ShadowSplit_Burst", xy << 16, xy & 0xFFFF0000, z << 16);
+	if(!Spawn("Spell_ShadowSplit_BurstRing", xy << 16, xy & 0xFFFF0000, z << 16, ring))
+		Terminate;
+	for(k = 1; k <= DND_SHADOWSPLIT_RINGTICS; ++k) {
+		SetActorProperty(ring, APROP_SCALEX, FixedDiv((r * k) << 16, DND_SHADOWSPLIT_RINGR * DND_SHADOWSPLIT_RINGTICS));
+		Delay(const:1);
+	}
+	Thing_ChangeTID(ring, 0);
 }
 
 // ---- Summon: Familiar ----
@@ -17852,6 +18106,7 @@ Script "DnD Familiar Burst" (void) {
 	int x = GetActorX(0), y = GetActorY(0), z = GetActorZ(0), i, m;
 	int r = ScaleSpellArea(pnum, SPL_FAMILIAR, DND_FAMILIAR_R5_RADIUS << 16), dmg = Max(1, RollSpellValue(pnum, SPL_FAMILIAR, SPELLVAL_DAMAGE2) / 2);
 	int foil = SpellThresholdMet(pnum, SPL_FAMILIAR, DND_SPELL_THRESH_HIGH) ? DND_ACTORFLAG_FOILINVUL : 0;
+	ACS_NamedExecuteAlways("DnD Familiar Burst FX", 0, PackMapPair(x, y), z >> 16, r >> 16);
 	int scan = ScanMonstersAt(x, y, z, r + DND_SCAN_FEETMARGIN), end = GetMonsterScanEnd();
 	for(i = scan; i < end; ++i) {
 		m = GetMonsterScanTid(i);
@@ -17862,16 +18117,26 @@ Script "DnD Familiar Burst" (void) {
 	ReleaseMonsterScan(scan);
 }
 
+// Client side, rank 5's burst at a bolt's end: a sphere of sparks thrown to its reach r (Spell_Familiar_Burst's speeds
+// follow its scale, 1 for the unscaled 64).
+Script "DnD Familiar Burst FX" (int xy, int z, int r) CLIENTSIDE {
+	int t = UniqueTID();
+	if(t && Spawn("Spell_Familiar_Burst", xy << 16, xy & 0xFFFF0000, z << 16, t)) {
+		SetActorProperty(t, APROP_SCALEX, r * 1.0 / DND_FAMILIAR_R5_RADIUS);
+		Thing_ChangeTID(t, 0);
+	}
+}
+
 // ---- Arcane minions: the Angel and the Avenger ----
 
-#define DND_ANGEL_DIST 64
+#define DND_ANGEL_DIST 64.0
 #define DND_ANGEL_HURTPCT 5                 // tenths of a percent of its maximum life each time its owner is hurt
 #define DND_ANGEL_SHARE 10                  // and percent of what the owner took
 #define DND_ANGEL_CASTREST 105              // tics between its spells
 #define DND_ANGEL_BLESSREST 175             // and between its blessings
 #define DND_ANGEL_BLESSREACH 512.0
 #define DND_ANGEL_SPLASH 96.0               // its smite also strikes enemies this near its target
-#define DND_AVENGER_DIST 64
+#define DND_AVENGER_DIST 64.0
 #define DND_AVENGER_SHIELDBACK 525          // tics after breaking before its shield is whole again
 #define DND_AVENGER_ENRAGEPCT 50            // its owner dropped to this percent of life by a monster: enrage
 #define DND_AVENGER_ENRAGECD 1400           // tics before it may enrage again
@@ -18091,6 +18356,7 @@ Script "DnD Angel Splash" (void) {
 	SetActivator(me);
 	if(!target)
 		Terminate;
+	ACS_NamedExecuteAlways("DnD Angel Smite FX", 0, PackMapPair(GetActorX(target), GetActorY(target)), GetActorFloorZ(target) >> 16);
 	int dmg = ACS_NamedExecuteWithResult("DnD Spell Minion Hit", DND_MINIONHIT_ANGEL, 0);
 	int scan = ScanMonstersNear(target, DND_ANGEL_SPLASH + DND_SCAN_FEETMARGIN), end = GetMonsterScanEnd();
 	for(i = scan; i < end; ++i) {
@@ -18099,6 +18365,11 @@ Script "DnD Angel Splash" (void) {
 			Thing_Damage2(m, dmg, "Magic");
 	}
 	ReleaseMonsterScan(scan);
+}
+
+// The smite at the target's feet: a column of light, a flash, a ring out to DND_ANGEL_SPLASH (Spell_Angel_Ring's 96).
+Script "DnD Angel Smite FX" (int xy, int z) CLIENTSIDE {
+	Spawn("Spell_Angel_Smite", xy << 16, xy & 0xFFFF0000, z << 16);
 }
 
 // ---- Summon: Avenger ----
@@ -18239,6 +18510,8 @@ Script "DnD Avenger Spear" (void) {
 		Terminate;
 	SetActorVelocity(sp, FixedMul(FixedDiv(dx, len), DND_AVENGER_SPEAR_SPEED * 1.0), FixedMul(FixedDiv(dy, len), DND_AVENGER_SPEAR_SPEED * 1.0),
 		FixedMul(FixedDiv(dz, len), DND_AVENGER_SPEAR_SPEED * 1.0), false, false);
+	// the model takes this pitch (INHERITACTORPITCH): its momentum is zeroed at Death
+	SetActorPitch(sp, VectorAngle(VectorLength(dx, dy), dz));
 	PlaySound(me, "Avenger/Throw", CHAN_WEAPON);
 	int dmg = ACS_NamedExecuteWithResult("DnD Spell Minion Hit", DND_MINIONHIT_AVENGERSPEAR, 0), n = 0;
 	int struck[DND_AVENGER_SPEAR_MAX];
@@ -18258,6 +18531,8 @@ Script "DnD Avenger Spear" (void) {
 			if(j < Min(n, DND_AVENGER_SPEAR_MAX))
 				continue;
 			struck[n++ % DND_AVENGER_SPEAR_MAX] = m;
+			ACS_NamedExecuteAlways("DnD Avenger Spear Hit FX", 0, PackMapPair(GetActorX(m), GetActorY(m)),
+				(GetActorZ(m) + GetActorProperty(m, APROP_HEIGHT) / 2) >> 16);
 			SetActivator(me);
 			Thing_Damage2(m, dmg, "Magic");
 		}
@@ -18269,13 +18544,19 @@ Script "DnD Avenger Spear" (void) {
 	}
 }
 
+Script "DnD Avenger Spear Hit FX" (int xy, int z) CLIENTSIDE {
+	Spawn("Spell_Avenger_Hit", xy << 16, xy & 0xFFFF0000, z << 16);
+}
+
 // ---- Shadow Twin ----
 
-#define DND_SHADOWTWIN_DIST 48
+#define DND_SHADOWTWIN_DIST 48.0
 #define DND_SHADOWTWIN_PERIOD 70            // tics between its shots
 #define DND_SHADOWTWIN_REACH 1024.0
 #define DND_SHADOWTWIN_EYE 40.0
+#define DND_SHADOWTWIN_HANDS 34.0           // its shots' line starts this high, 14 ahead
 #define DND_SHADOWTWIN_R10_SPELL 20         // rank 10: percent chance a shot is a hotbar spell instead
+#define DND_SHADOWTWIN_LINESTEP 4.0         // a shot's line: a mote this often, at most 96 of them
 
 // A damage category's plain damage type, for a weapon's part dealt again.
 int GetCategoryDamageType(int cat) {
@@ -18327,7 +18608,7 @@ Script "DnD Summon Shadow Twin" (int pnum, int quiet) {
 	if(!MakeRoomForPet(pnum, MONSTER_PET_SHADOWTWIN, GetSummonKindCap(pnum, SPL_SHADOWTWIN)))
 		Terminate;
 	int tid = TEMPORARY_PET_TID + pnum;
-	if(!SpawnSummonNear("Spell_ShadowTwin", caster, tid, DND_SHADOWTWIN_DIST))
+	if(!SpawnSummonNear(StrParam(s:"Spell_ShadowTwin", d:GetCasterClass(caster)), caster, tid, DND_SHADOWTWIN_DIST))
 		Terminate;
 	int life = Max(1, GetSpawnHealth(false, pnum));
 	int pet = SetupSpellMinion(pnum, tid, MONSTER_PET_SHADOWTWIN, life, quiet);
@@ -18375,7 +18656,7 @@ int PickTwinSpell(int pnum) {
 // chases (else the nearest in sight); it fades when its life runs out.
 Script "DnD Shadow Twin" (int twin, int pnum, int wepid) {
 	Delay(const:5);
-	int m_id = twin - DND_PETTID_BEGIN, t = 0, target, life, loss, s, dx, dy;
+	int m_id = twin - DND_PETTID_BEGIN, t = 0, target, life, loss, s, dx, dy, a;
 	if(m_id < 0 || m_id >= DND_MAX_PETS || !IsActorAlive(twin))
 		Terminate;
 	life = GetSpawnHealth(false, pnum);
@@ -18396,6 +18677,7 @@ Script "DnD Shadow Twin" (int twin, int pnum, int wepid) {
 			break;
 		}
 		SetActorProperty(twin, APROP_HEALTH, GetActorProperty(twin, APROP_HEALTH) - loss);
+		ACS_NamedExecuteAlways("DnD Shadow Twin Drain FX", 0, twin, GetActorProperty(twin, APROP_HEALTH) * 100 / Max(1, life));
 		if(t < DND_SHADOWTWIN_PERIOD)
 			continue;
 		target = GetActorProperty(twin, APROP_TARGETTID);
@@ -18414,9 +18696,35 @@ Script "DnD Shadow Twin" (int twin, int pnum, int wepid) {
 			MinionRecast(pnum, twin, s, target);
 			continue;
 		}
-		ACS_NamedExecuteAlways(ArcaneBeamScript(DND_ARCBEAM_ARCANE), 0, PackMapPair(GetActorX(twin), GetActorY(twin)), PackMapPair(GetActorX(target), GetActorY(target)),
-			PackMapPair(GetActorZ(twin) + DND_SHADOWTWIN_EYE, GetActorZ(target) + GetActorProperty(target, APROP_HEIGHT) / 2));
+		a = VectorAngle(dx, dy);
+		ACS_NamedExecuteAlways("DnD Shadow Twin Shot FX", 0, PackMapPair(GetActorX(twin) + 14 * cos(a), GetActorY(twin) + 14 * sin(a)),
+			PackMapPair(GetActorX(target), GetActorY(target)), PackMapPair(GetActorZ(twin) + DND_SHADOWTWIN_HANDS, GetActorZ(target) + GetActorProperty(target, APROP_HEIGHT) / 2));
 		ShadowTwinShot(pnum, twin, target, wepid);
+	}
+}
+
+// Client side, a shot: a violet line in a dark sheath from its hands to the target, a flare at each end.
+Script "DnD Shadow Twin Shot FX" (int from_xy, int to_xy, int zz) CLIENTSIDE {
+	int x0 = from_xy << 16, y0 = from_xy & 0xFFFF0000, z0 = zz << 16;
+	int x1 = to_xy << 16, y1 = to_xy & 0xFFFF0000, z1 = zz & 0xFFFF0000;
+	int len = VectorLength(VectorLength(x1 - x0, y1 - y0), z1 - z0), n = Clamp_Between(len / DND_SHADOWTWIN_LINESTEP, 1, 96), f, i;
+	Spawn("Spell_ShadowTwin_Flare", x0, y0, z0);
+	for(i = 1; i <= n; ++i) {
+		f = (1.0 * i) / n;
+		Spawn("Spell_ShadowTwin_StreakCore", x0 + FixedMul(x1 - x0, f), y0 + FixedMul(y1 - y0, f), z0 + FixedMul(z1 - z0, f));
+		if(!(i & 1))
+			Spawn("Spell_ShadowTwin_Streak", x0 + FixedMul(x1 - x0, f), y0 + FixedMul(y1 - y0, f), z0 + FixedMul(z1 - z0, f));
+	}
+	Spawn("Spell_ShadowTwin_Hit", x1, y1, z1);
+}
+
+// Client side, each second of its drain (pct: its life left): the less it has, the fainter it is and the faster it sheds sparks.
+Script "DnD Shadow Twin Drain FX" (int twin, int pct) CLIENTSIDE {
+	SetActorProperty(twin, APROP_ALPHA, 0.4 + 0.6 * Clamp_Between(pct, 0, 100) / 100);
+	int n = 2 + (100 - Clamp_Between(pct, 0, 100)) / 6;
+	for(int i = 0; i < n && ClassifyActor(twin) != ACTOR_NONE; ++i) {
+		Spawn("Spell_ShadowTwin_Spark", GetActorX(twin) + random(-12.0, 12.0), GetActorY(twin) + random(-12.0, 12.0), GetActorZ(twin) + random(6.0, 54.0));
+		Delay(Max(1, TICRATE / n));
 	}
 }
 

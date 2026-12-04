@@ -29,6 +29,7 @@ const int PLAYERFX_ASCENSION = 24;
 const int PLAYERFX_ETHEREAL = 25;
 const int PLAYERFX_DISINTEGRATE = 26;
 const int PLAYERFX_DISINTEGRATERAY = 27;
+const int PLAYERFX_BARRAGE = 28;
 // Mirrors DND_SPELL_THRESH_* in acs/Spells/DnD_SpellDefs.h.
 const int SPELLTHRESH_LOW = 5;
 const int SPELLTHRESH_HIGH = 10;
@@ -274,16 +275,19 @@ const int SPELLTHRESH_HIGH = 10;
 #include "Actors/Spells/Arcane/ManaBurn.dec"
 #include "Actors/Spells/Arcane/Disintegrate.dec"
 #include "Actors/Spells/Arcane/ArcaneTrap.dec"
+#include "Actors/Spells/Arcane/ArcaneComet.dec"
+#include "Actors/Spells/Arcane/ArcaneBarrage.dec"
 #include "Actors/Spells/Arcane/PowerGlobe.dec"
 #include "Actors/Spells/Arcane/SpectralBlades.dec"
 #include "Actors/Spells/Arcane/DeathSeeker.dec"
 #include "Actors/Spells/Arcane/Auras.dec"
-#include "Actors/Spells/Arcane/Batch4.dec"
-#include "Actors/Spells/Arcane/Batch5.dec"
-#include "Actors/Spells/Arcane/Batch5b.dec"
-#include "Actors/Spells/Arcane/Batch6a.dec"
-#include "Actors/Spells/Arcane/Batch6b.dec"
-#include "Actors/Spells/Arcane/Batch6c.dec"
+#include "Actors/Spells/Arcane/TemporalRift.dec"
+#include "Actors/Spells/Arcane/Retribution.dec"
+#include "Actors/Spells/Arcane/ShadowSplit.dec"
+#include "Actors/Spells/Arcane/Familiar.dec"
+#include "Actors/Spells/Arcane/Angel.dec"
+#include "Actors/Spells/Arcane/Avenger.dec"
+#include "Actors/Spells/Arcane/ShadowTwin.dec"
 #include "Actors/Spells/Arcane/DivineJudgement.dec"
 #include "Actors/Spells/Arcane/HolyWrath.dec"
 #include "Actors/Spells/Arcane/DivineShield.dec"

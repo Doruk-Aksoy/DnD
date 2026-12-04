@@ -34,7 +34,7 @@ object NewArmorBonus
 
 object MaxHealthBonusPickup
 {
-	frame BON1 { light MAXHEALTHPOTION }
+	frame Q0A2 { light MAXHEALTHPOTION }
 }
 
 pulselight MAXARMORBONUS2

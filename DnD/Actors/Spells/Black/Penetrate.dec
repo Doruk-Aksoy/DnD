@@ -42,7 +42,13 @@ Actor PenetrateFXMarker : DnD_AttachedFXBase {
 
 // The ring drawn where the curse lands, in steel blue sparks.
 Actor PenetrateAreaMarkerFX : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[0.60,0.90,1.50]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FD A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }
 
 // Its Hardened Skin is off while penetrated; MakeHardenedSkin puts DONTRIP back.

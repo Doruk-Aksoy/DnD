@@ -1,3 +1,49 @@
+// On a player: Defiance's store.
+Actor DnD_DefianceStore : DnD_Info {}
+
+// Defiance's orbs pass through bodies; ACS strikes for them. Holy Add, dark Translucent with DefianceOrb.fp's alpha.
+// "Spent" ends one at a hit (the hit has its own effect); "Death" at a wall or the life's end, with a small end effect.
+Actor Spell_Defiance_Holy {
+	PROJECTILE
+	+THRUACTORS
+	Speed 12
+	Radius 6
+	Height 10
+	Damage 0
+	RenderStyle Add
+	Alpha 1.0
+	Scale 0.55
+	States {
+		Spawn:
+			DFOB A 1 Bright A_SpawnItemEx("Spell_Defiance_HolyTrail", frandom(-2, 2), frandom(-3, 3), frandom(1, 9), 0, 0, 0, 0, SXF_CLIENTSIDE)
+		Loop
+		Death:
+			TNT1 A 0 Thing_ChangeTID(0, 0)
+			TNT1 A 0 A_Stop
+			TNT1 A 1 A_SpawnItemEx("Spell_Defiance_HolyEnd", 0, 0, 5, 0, 0, 0, 0, SXF_CLIENTSIDE)
+		Stop
+		Spent:
+			TNT1 A 0 Thing_ChangeTID(0, 0)
+			TNT1 A 1 A_Stop
+		Stop
+	}
+}
+
+Actor Spell_Defiance_Dark : Spell_Defiance_Holy {
+	RenderStyle Translucent
+	Alpha 0.1
+	States {
+		Spawn:
+			DFOB A 1 Bright A_SpawnItemEx("Spell_Defiance_DarkTrail", frandom(-2, 2), frandom(-3, 3), frandom(-2, 6), 0, 0, 0, 0, SXF_CLIENTSIDE)
+		Loop
+		Death:
+			TNT1 A 0 Thing_ChangeTID(0, 0)
+			TNT1 A 0 A_Stop
+			TNT1 A 1 A_SpawnItemEx("Spell_Defiance_DarkEnd", 0, 0, 5, 0, 0, 0, 0, SXF_CLIENTSIDE)
+		Stop
+	}
+}
+
 // Defiance's trails, ends, charge motes, release flash, impacts and heal sparkle; ACS places the impacts and heals.
 
 // Trails: a fading gold mote, a small dark wisp curling up.
@@ -186,7 +232,11 @@ Actor Spell_Defiance_DarkRing : Spell_Defiance_HolyRing {
 // The moment the ring closes: a small violet flash.
 Actor Spell_Defiance_DarkPop : Spell_HolyLight_Flare {
 	Scale 0.55
-	Translation "0:255=%[0.00,0.00,0.00]:[1.30,0.50,2.00]"
+	States {
+		Spawn:
+			Q0CV ABCDEFGH 2 Bright
+		Stop
+	}
 }
 
 Actor Spell_Defiance_DarkSmoke : DnD_SpecialFX {

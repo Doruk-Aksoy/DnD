@@ -108,11 +108,10 @@ Actor Spell_Doomguard_StompFX : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.8
 	Scale 0.7
-	Translation "0:255=%[0.00,0.00,0.00]:[1.60,0.70,0.20]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 3 Bright
+			Q0BR GHIJKL 3 Bright
 		Stop
 	}
 }

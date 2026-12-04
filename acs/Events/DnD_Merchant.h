@@ -348,18 +348,9 @@ void ConstructBootDataOnMerchant(int item_pos, int ilvl) {
 void ConstructHelmDataOnMerchant(int item_pos, int ilvl, int helm = -1) {
     // decide what type of armor to spawn here -- droppers have tiers not equal to zero, so they can determine some easy armors to drop
 	int i;
-	int res = 0;
-	if(helm == -1) {
-		res = random(1, MAX_HELM_WEIGHT);
-		for(i = 0; i <= HELMS_END; ++i) {
-			if(res <= ItemDropWeights[DND_DROPPEDITEM_HELM][i]) {
-				res = i;
-				break;
-			}
-		}
-	}
-	else
-		res = helm;
+	int res = helm;
+	if(helm == -1)
+		res = PickHelmBase(ilvl);
 
 	auto item = GetMerchantItem(item_pos);
 
@@ -809,7 +800,7 @@ int GetMerchantItemPrice(int item_pos) {
 // build merchant's items, uses TradeViewList[MAXPLAYERS][item#] as a list
 Script "DnD Merchant Items" (void) {
     // The item tables too: a class picked early finishes player setup before the mod pool cache exists.
-    while(!IsSetupComplete(SETUP_STATE1, SETUP_ITEMTABLES) || IsSetupComplete(SETUP_STATE1, SETUP_PLAYERDATAFINISHED) || PlayersNotReadyForHardcore() || !InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART])
+    while(!IsSetupComplete(SETUP_STATE1, SETUP_ITEMTABLES) || IsSetupComplete(SETUP_STATE1, SETUP_PLAYERDATAFINISHED) || PlayersNotReadyForHardcore() || !PlayersCountedThisMap())
         Delay(const:10);
 
 	int pcount =  InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART];

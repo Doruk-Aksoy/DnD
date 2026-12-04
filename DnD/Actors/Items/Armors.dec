@@ -851,6 +851,15 @@ Actor HelmDrop_8 : ArmorDrop {
 	}
 }
 
+Actor HelmDrop_9 : ArmorDrop {
+	Scale 0.17
+	States {
+		Spawn:
+			HELM J 0
+		Goto SpawnInit
+	}
+}
+
 Actor UniqueHelm_0 : ArmorDrop {
 	XScale 0.35
 	YScale 0.333

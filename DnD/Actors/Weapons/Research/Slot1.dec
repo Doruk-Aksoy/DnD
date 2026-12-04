@@ -224,7 +224,6 @@ Actor InfernoSwordPuff : DnD_BasePuff {
 	+FORCEXYBILLBOARD
 	+THRUGHOST
 	-NONETID // was necessary for some reason game thinks this is a puff
-	Translation "0:255=%[0.00,0.00,0.00]:[1.94,0.71,0.05]"
 	States {
 		Spawn:
 			TNT1 AAAA 0
@@ -236,11 +235,11 @@ Actor InfernoSwordPuff : DnD_BasePuff {
 			TNT1 A 0 A_PlaySound("Sword/HitWall")
 			TNT1 AAAAAA 0 A_CustomMissile ("MeleeSmoke", 0, 0, random (0, 360), 2, random (0, 360))
 		Anim:
-			DKAT D 1 A_JumpIfInventory("InfernoSwordDebuff", 1, "Boom", AAPTR_TRACER)
+			Q0B2 D 1 A_JumpIfInventory("InfernoSwordDebuff", 1, "Boom", AAPTR_TRACER)
 		ContAnim:
 			TNT1 A 0 A_CustomMissile("InfernoExplosion", 0, 0, 0, CMF_TRACKOWNER | CMF_AIMDIRECTION)
-			DKAT DEFG 3 Bright
-			DKAT HIJKLM 2 Bright
+			Q0B2 DEFG 3 Bright
+			Q0B2 HIJKLM 2 Bright
 		Stop
 		Boom:
 			TNT1 A 0 ACS_NamedExecuteWithResult("DnD Take Inferno Debuff")
@@ -315,7 +314,6 @@ Actor InfernoSwordMissile_1 : DnD_ExplosiveBase {
 	Speed 28
 	Height 16
 	Radius 8
-	Translation "0:255=%[0.00,0.00,0.00]:[2.0,0.80,0.275]"
 	SeeSound "Vorpal/FireSee"
 	DeathSound "Vorpal/FireHit"
 	Renderstyle Add
@@ -334,16 +332,16 @@ Actor InfernoSwordMissile_1 : DnD_ExplosiveBase {
 	+THRUGHOST
 	States {
 		SpawnState:
-			DKAT ABC 3 Bright
+			Q0B3 ABC 3 Bright
 		Loop
 		XDeath:
 			TNT1 A 0 A_GiveInventory("InfernoDebuffGiver", 1, AAPTR_TRACER)
 		Death:
 			TNT1 A 0 A_GiveInventory("ApplyThawing", 1)
-			DKAT D 4 Bright
+			Q0B3 D 4 Bright
 			TNT1 AAAA 0 A_SpawnItemEx("InfernoSwordMissileFX", frandom(-8, 8), frandom(-8, 8), 0, frandom(-3, 3), frandom(-3, 3))
-			DKAT E 3 Bright
-			DKAT F 4 Bright
+			Q0B3 E 3 Bright
+			Q0B3 F 4 Bright
 			
 			TNT1 A 0 A_SetUserVar("user_expdmg",
 				DND_WEAPON_INFERNOSWORD |
@@ -356,15 +354,15 @@ Actor InfernoSwordMissile_1 : DnD_ExplosiveBase {
 			TNT1 A 0 A_SetUserVar("user_expflags", DND_DAMAGEFLAG_SOULATTACK)
 		Goto DoExplosionDamage
 		ContinueFromExplosion:
-			DKAT G 3 Bright
-			DKAT HIJK 2 Bright
+			Q0B3 G 3 Bright
+			Q0B3 HIJK 2 Bright
 			TNT1 A 0 A_PlaySound("Weapons/glahit")
 			TNT1 A 0 A_JumpIf(accuracy == DND_CRITTOKEN, "Crit")
 			TNT1 A 0 A_CustomMissile("InfernoProjExplosion2", 0, 0, 0, CMF_TRACKOWNER | CMF_AIMDIRECTION)
 		FinishAnim:
 			TNT1 A 0 A_SpawnItemEx("OrangeParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAAA 0 A_SpawnItemEx("ExplosionFXMagicOrange", frandom(-16, 16), frandom(-16, 16), 0, frandom(-2, 2), frandom(-2, 2), frandom(-2, 2), 0, SXF_NOCHECKPOSITION)
-			DKAT LM 2 Bright
+			Q0B3 LM 2 Bright
 			TNT1 A 8 Light("InfernoPuffLight1")
 		Stop
 		Crit:
@@ -402,13 +400,12 @@ Actor InfernoSwordMissileFX {
 	Alpha 0.666
 	Height 12
 	Radius 6
-	Translation "0:255=%[0.00,0.00,0.00]:[2.0,0.80,0.275]"
 	+NOINTERACTION
 	+CLIENTSIDEONLY
 	States {
 		Spawn:
-			DKAT NOPQRST 4 Bright
-			DKAT UVW 3 Bright
+			Q0B3 NOPQRST 4 Bright
+			Q0B3 UVW 3 Bright
 		Stop
 	}
 }

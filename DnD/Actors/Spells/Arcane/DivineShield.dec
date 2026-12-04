@@ -1,3 +1,62 @@
+// On a monster missile: the level time a bubble may catch it again.
+Actor DnD_ShieldCaught : DnD_Info {}
+
+// The bubble's middle: every tic each missile inside is handed the catch.
+Actor Spell_DivineShield {
+	Radius 2
+	Height 2
+	var int user_radius;
+	+NOINTERACTION
+	+NOGRAVITY
+	+NOBLOCKMAP
+	+DONTSPLASH
+	+NOTONAUTOMAP
+	States {
+		Spawn:
+			TNT1 A 1 A_RadiusGive("DnD_ShieldCatch", user_radius, RGF_MISSILES | RGF_NOSIGHT)
+		Loop
+	}
+}
+
+// Its pickup is "DnD Shield Catch", run by the missile.
+Actor DnD_ShieldCatch : CustomInventory {
+	+INVENTORY.ALWAYSPICKUP
+	States {
+		Spawn:
+			TNT1 A -1
+		Stop
+		Pickup:
+			TNT1 A 0 ACS_NamedExecuteWithResult("DnD Shield Catch")
+		Stop
+	}
+}
+
+// Set one tic ahead of a caught missile; "DnD Event Handler" moves its hit to the bubble's health.
+Actor Spell_DivineShield_Sponge {
+	Radius 16
+	Height 24
+	Health 1000000
+	Mass 0x7FFFFFFF
+	Species "DivineShield"
+	+SHOOTABLE
+	+NOGRAVITY
+	+USEDAMAGEEVENTSCRIPT
+	+NOBLOOD
+	+NORADIUSDMG
+	+NODAMAGETHRUST
+	+NOTAUTOAIMED
+	+NOTARGET
+	+DONTMORPH
+	+NOICEDEATH
+	+DONTSPLASH
+	+NOTONAUTOMAP
+	States {
+		Spawn:
+			TNT1 A 3
+		Stop
+	}
+}
+
 // Divine Shield's look; "DnD Divine Shield FX" sizes, fades and removes them. The shell's alpha is DivineShield.fp's
 // channel: 0.5..1 the bubble's health, under 0.5 its fade.
 Actor Spell_DivineShield_Shell : DnD_SpecialFX {

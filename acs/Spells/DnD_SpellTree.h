@@ -308,7 +308,7 @@ void HandleSpellIndexDraw(int pnum, int boxid) {
 // SMALLFONT, not NSMOLFNT: that font is declared in FONTDEFS but has no glyph lumps at all
 // (nothing named DNSMR*), so SetFont on it silently fell back here and "using a smaller face"
 // changed nothing for several rounds.
-#define DND_SPELLPANEL_FONT "SMALLFONT"
+#define DND_SPELLPANEL_FONT "DNDSMALL"
 #define DND_SPELLPANEL_LINEH 11	// SMALLFONT's step. 8 was sized for a font that does not exist
 
 #define DND_SPELLPANEL_WRAP 24		// VISIBLE characters per line (about 9.25 units each); escapes do not count
@@ -903,7 +903,7 @@ void HandleSpellHotbarDraw(int pnum, int boxid, menu_pane_T module& p) {
 		DrawSpellCell(spell, x, y, SPELLTREE_NODE_ID + n,
 			boxid == MBOX_1 + n, ss.picking_slot == i);
 
-		SetFont("SMALLFONT");
+		SetFont("DNDSMALL");
 		HudMessage(s:"\c[Y5]", d:i + 1;
 			HUDMSG_PLAIN, SPELLTREE_RANK_ID + n, CR_WHITE,
 			MenuX(((x + DND_SPELLNODE / 2) << 16) + 0.4),
@@ -1149,7 +1149,7 @@ void HandleSpellTreeDraw(int pnum, int tree, int boxid, menu_pane_T module& p) {
 		// line under every node -- forty of them ran together into one smear -- and an unspent tree
 		// saying 0/10 forty times says nothing. The pocket carries the rank for whatever is hovered.
 		rank = GetSpellRank(pnum, spell, true);
-		SetFont("SMALLFONT");
+		SetFont("DNDSMALL");
 		if(!unlocked)
 			DeleteText(SPELLTREE_RANK_ID + n);
 		// RIGHT aligned (.2) against the icon's right edge, so a two digit rank grows away from the

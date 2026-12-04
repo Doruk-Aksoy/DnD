@@ -8,5 +8,11 @@ Actor FrostbiteFXMarker : FlammabilityFXMarker {
 }
 
 Actor FrostbiteAreaMarkerFX : FlammabilityAreaMarkerFX {
-	Translation Ice
+	States {
+        Spawn:
+            TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+            Q0EH FFFGGGFFF 1 Bright A_FadeOut(0.1)
+        Stop
+	}
 }

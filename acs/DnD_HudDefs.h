@@ -258,6 +258,12 @@ enum {
 // the redesigned crafting pages: in front of the frame, behind the item cards
 #define MCH_ID_CRAFT_FIRST 1440
 #define MCH_ID_CRAFT_LAST 1640
+// beside the cursor and the trade amount popup: in front of grids and item cards, behind the cursor and error cards
+#define MCH_ID_HELDICON 117
+#define MCH_ID_HELDHINT 118
+#define MCH_ID_SPREADCOUNT 122
+#define MCH_ID_AMT_FIRST 123
+#define MCH_ID_AMT_LAST 150
 enum {
 	RPGMENUCURSORID = 100,
 	RPGMENUPOPUPID = 105,
@@ -340,6 +346,7 @@ enum {
 	ENCHANT_GLOW_ID = 8000,
 	ASCENSION_VIG_ID = 8001,
 	ETHEREAL_VIG_ID = 8002,
+	TEMPORALRIFT_VIG_ID = 8003,
 	// the spell-buff strip, one id per slot and layer, the count in front
 	SPELLBUFF_TEXT_ID = 7100,
 	SPELLBUFF_SWEEP_ID = 7110,

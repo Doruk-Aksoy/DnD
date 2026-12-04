@@ -714,6 +714,12 @@ int SetupItemImplicit(int item_pos, int type, int subtype, int item_tier, bool i
 
 					imp_func(item_pos, corr, 1, 0, 0, 0, 0);
 				break;
+				case HELMS_SEER:
+					imp_func(item_pos, INV_IMP_INCSHIELD, 40, 0, item_tier, 15, DND_ITEMBASE_HELM_ESHIELD);
+					imp_func(item_pos, INV_CRIT_SPELL, 0.02, 0, item_tier, 0.003, 0);
+					imp_func(item_pos, INV_IMP_CANROLL_SPELL, 1, -1, 0, 0, 0);
+					special_roll = AddItemWidening(special_roll, INV_IMP_CANROLL_SPELL);
+				break;
 			}
 		break;
 		case DND_ITEM_SPECIALTY_DOOMGUY:

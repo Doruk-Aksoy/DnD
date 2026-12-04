@@ -40,11 +40,10 @@ Actor Spell_DarkPortal_Boon : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 0.6
-	Translation "0:255=%[0.00,0.00,0.00]:[0.90,0.25,1.60]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 3 Bright
+			Q0BL GHIJKL 3 Bright
 		Stop
 	}
 }

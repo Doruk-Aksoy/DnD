@@ -1292,7 +1292,6 @@ Actor AsmodeusPullerGhost : DnD_BaseMeleeMonster_NoRes {
 	PainChance 0
 	MeleeRange 396
 	Tag "Tractor Ghost"
-	Translation "0:255=%[0.00,0.00,0.00]:[1.64,1.37,1.17]"
 	
 	var int user_r;
 	var int user_h;
@@ -1321,30 +1320,30 @@ Actor AsmodeusPullerGhost : DnD_BaseMeleeMonster_NoRes {
 		SpawnSetup:
 			"####" "#" 0 ACS_NamedExecuteWithResult("DnD Monster Scale", args[4], args[1])
 		Idle:
-			SPI9 A 0 A_Look
-			SPI9 AAAA 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
-			SPI9 B 0 A_Look
-			SPI9 BBBB 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV A 0 A_Look
+			Q0FV AAAA 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV B 0 A_Look
+			Q0FV BBBB 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
 		Loop 
 		See:
-			SPI9 A 0 A_Chase("Melee", "", CHF_DONTMOVE)
-			SPI9 A 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
-			SPI9 AAAA 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
-			SPI9 B 0 A_Chase("Melee", "", CHF_DONTMOVE)
-			SPI9 B 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
-			SPI9 BBBB 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV A 0 A_Chase("Melee", "", CHF_DONTMOVE)
+			Q0FV A 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV AAAA 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV B 0 A_Chase("Melee", "", CHF_DONTMOVE)
+			Q0FV B 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV BBBB 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
 		Loop
 		Melee:
-			SPI9 A 0 A_FaceTarget
-			SPI9 A 0 ACS_NamedExecuteAlways("DnD Asmodeus Ghost Pull", 0, 384)
-			SPI9 A 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
-			SPI9 AAABBB 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
-			SPI9 B 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV A 0 A_FaceTarget
+			Q0FV A 0 ACS_NamedExecuteAlways("DnD Asmodeus Ghost Pull", 0, 384)
+			Q0FV A 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV AAABBB 1 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
+			Q0FV B 0 A_Warp(AAPTR_MASTER, 4, -user_r, user_h - 16, 0, WARPF_NOCHECKPOSITION | WARPF_INTERPOLATE)
 		Goto See
 		DeathState:
 		XDeathState:
 			TNT1 A 0 ACS_NamedExecuteWithResult("DnD Asmodeus Ghost Cooldown")
-			SPI9 EFGHIJ 5
+			Q0FV EFGHIJ 5
 		Stop
 	}
 }
@@ -1369,10 +1368,9 @@ Actor AsmodeusLeashFX {
 	+NOINTERACTION
 	Renderstyle Add
 	Scale 0.85
-	Translation "0:255=%[0.00,0.00,0.00]:[1.64,1.37,1.17]"
 	States {
 		Spawn:
-			FFX1 BC 3
+			Q0CG BC 3
 		Stop
 	}
 }

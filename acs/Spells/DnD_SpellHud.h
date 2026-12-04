@@ -476,6 +476,14 @@ void DrawSpellHotbar(int pnum) {
 			SetHudClipRect(0, 0, 0, 0);
 			GetSpellHudDrawn().shown[i] |= DND_HUDL_CD;
 		}
+		else if(spell == SPL_RETRIBUTION && CheckInventory("P_RetributionFan")) {
+			// no cooldown: the layer shows the next stack's wait, darkened clockwise from 12 o'clock
+			pct = CheckInventory("P_RetributionFan");
+			SetFont(StrParam(s:"BFSW", s:pct < 10 ? "0" : "", d:pct));
+			HudMessage(s:"A"; HUDMSG_PLAIN, HOTBAR_CD_ID + i, CR_UNTRANSLATED,
+				((x * sc) << 16) + 0.1, ((GetHotbarSlotY() * sc) << 16) + 0.1, 0.1);
+			GetSpellHudDrawn().shown[i] |= DND_HUDL_CD;
+		}
 		else
 			HideHotbarLayer(i, DND_HUDL_CD, HOTBAR_CD_ID);
 
@@ -517,7 +525,7 @@ void DrawSpellHotbar(int pnum) {
 		// Charges left, top right of the icon. Only for a spell that holds more than one -- on
 		// everything else it would be a permanent "1" saying nothing.
 		SetHudSize(GetHudStack().w, GetHudStack().h, 0);
-		SetFont("SMALLFONT");
+		SetFont("DNDSMALL");
 		if(CheckInventory(GetHotbarChgItem(i)) > 1) {
 			HudMessage(s:"\c[Y5]", d:GetHotbarChargesReady(i); HUDMSG_PLAIN, HOTBAR_CHG_ID + i, CR_WHITE,
 				((x + DND_HOTBAR_ICON - 2) << 16) + 0.4, ((GetHotbarSlotY() + 1) << 16) + 0.1, 0.1);
@@ -680,7 +688,7 @@ void DrawSpellBuffStrip(void) {
 		SetFont(left <= DND_SBUFF_LOW ? "BUFFRMHI" : "BUFFRAME");
 		HudMessage(s:"A"; HUDMSG_PLAIN, SPELLBUFF_FRAME_ID + i, CR_UNTRANSLATED, ((x * sc - 2) << 16) + 0.1, ((y * sc - 2) << 16) + 0.1, 0.1);
 		SetHudSize(GetHudStack().w * 2, GetHudStack().h * 2, 0);
-		SetFont("SMALLFONT");
+		SetFont("DNDSMALL");
 		HudMessage(d:(left + TICRATE - 1) / TICRATE; HUDMSG_PLAIN, SPELLBUFF_TEXT_ID + i, left <= DND_SBUFF_LOW ? CR_RED : CR_WHITE,
 			(((x + DND_SBUFF_ICON) * 2 - 1) << 16) + 0.2, (((y + DND_SBUFF_ICON) * 2 - 1) << 16) + 0.2, 0.1);
 	}
@@ -793,7 +801,7 @@ void DrawManaBar(int pnum) {
 	// The readout is the SPENDABLE pair, not the true cap: the reservation already shows as the tail.
 	// Back in the stack canvas, so the font is not scaled along with the art.
 	SetHudSize(GetHudStack().w, GetHudStack().h, 0);
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	// Both fractions are .4: .1 on the y is TOP alignment, which hung the whole readout below the bar's
 	// midline instead of centring it on the bar.
 	HudMessage(d:cur, s:"\c[D4]/\c-", d:usable; HUDMSG_PLAIN, MANABAR_TEXT_ID, CR_WHITE,
@@ -961,7 +969,7 @@ void DrawSpellCastBar(int pnum) {
 	SetHudSize(HUDMAX_X, HUDMAX_Y, 0);
 	int label = y * DND_CASTBAR_CDEN / DND_CASTBAR_CNUM - DND_CASTBAR_LABEL;
 	if(silenced || (spell >= 0 && spell < MAX_SPELL_IDS)) {
-		SetFont("SMALLFONT");
+		SetFont("DNDSMALL");
 		HudMessage(s:silenced ? "\cg" : "\c[Y5]", l:silenced ? "DND_SPLHUD_SILENCED" : GetSpellNameLump(spell); HUDMSG_PLAIN, CASTBAR_TEXT_ID, CR_WHITE,
 			((HUDMAX_X / 2) << 16) + 0.4, (label << 16) + 0.1, 0.0);
 	}
@@ -985,7 +993,7 @@ Script "DnD Spell Refusal" (int pnum, int res) CLIENTSIDE {
 	if(ConsolePlayerNumber() != pnum)
 		Terminate;
 	SetHudSize(HUDMAX_X, HUDMAX_Y, 0);
-	SetFont("SMALLFONT");
+	SetFont("DNDSMALL");
 	int y = DND_CASTBAR_TOP * DND_CASTBAR_CDEN / DND_CASTBAR_CNUM - DND_CASTBAR_LABEL - DND_CASTBAR_REFUSAL;
 	HudMessage(l:res == CAST_NOCORPSE ? "DND_SPLNOCORPSE" : res == CAST_NOSTACKS ? "DND_SPLNOSTACKS" : "DND_SPLNOMINION"; HUDMSG_FADEOUT, CASTBAR_REFUSAL_ID, CR_RED,
 		((HUDMAX_X / 2) << 16) + 0.4, (y << 16) + 0.1, 1.5, 0.5);

@@ -202,7 +202,6 @@ ACTOR SMGGuy : DnD_BaseRangedMonster 21020 {
 	Health 0x7FFFFFFF
 	GibHealth -15
 	dropitem "SMGPickup"
-	Translation "112:127=[146,67,51]:[7,0,0]"
 	Tag "SMG Zombie"
 	Radius 20
 	Height 56
@@ -222,33 +221,33 @@ ACTOR SMGGuy : DnD_BaseRangedMonster 21020 {
 		Goto SpawnSetup
 	
 		IdleState:
-			PDWP AB 10 Fast A_Look
+			Q0DI AB 10 Fast A_Look
 		loop
 		SeeState:
-			PDWP AABBCCDD 4 Fast A_Chase
+			Q0DI AABBCCDD 4 Fast A_Chase
 		Goto See
 		MissileState:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			PDWP E 10 Fast A_FaceTarget
+			Q0DI E 10 Fast A_FaceTarget
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
 			TNT1 A 0 A_SpawnItemEx ("pistolcasing", -8, 7, 26, 4, 0, frandom(3.0, 5.0), random(-80, -90))
 			TNT1 A 0 A_PlaySound("weapons/smg", CHAN_WEAPON)
-			PDWP F 3 Fast  bright A_CustomMissile("SMGZombieBullet", 32, 0, frandom(-10.0, 10.0), 0, frandom(-10.0, 10.0))
+			Q0DI F 3 Fast  bright A_CustomMissile("SMGZombieBullet", 32, 0, frandom(-10.0, 10.0), 0, frandom(-10.0, 10.0))
 			TNT1 A 0 ACS_NamedExecuteAlways("DnD On Monster Attack", 0)
-			PDWP E 2 Fast A_CPosRefire
+			Q0DI E 2 Fast A_CPosRefire
 		goto MissileState + 3
 		PainState:
-			PDWP G 3 Fast
-			PDWP G 3 Fast A_Pain
+			Q0DI G 3 Fast
+			Q0DI G 3 Fast A_Pain
 		goto See
 		DeathState:
-			PDWP H 5
-			PDWP I 5 A_Scream
-			PDWP J 5 A_NoBlocking
-			PDWP KLM 5
-			PDWP N -1
+			Q0DI H 5
+			Q0DI I 5 A_Scream
+			Q0DI J 5 A_NoBlocking
+			Q0DI KLM 5
+			Q0DI N -1
 		Stop
 		XDeathState:
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib9",0)
@@ -256,14 +255,14 @@ ACTOR SMGGuy : DnD_BaseRangedMonster 21020 {
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib11",0)
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib11",0)
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Low_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			PDWP O 5
-			PDWP P 5 A_XScream
-			PDWP Q 5 A_NoBlocking
-			PDWP RSTUV 5
-			PDWP W -1
+			Q0DI O 5
+			Q0DI P 5 A_XScream
+			Q0DI Q 5 A_NoBlocking
+			Q0DI RSTUV 5
+			Q0DI W -1
 		Stop
 		RaiseState:
-			PDWP NMLKJIH 5
+			Q0DI NMLKJIH 5
 		goto See
 	}
 }

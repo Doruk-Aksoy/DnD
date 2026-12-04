@@ -7,7 +7,7 @@
 
 #define SIZEOF_INT 4
 
-#define ISDEBUGBUILD
+//#define ISDEBUGBUILD
 //#define WANTCURSORPOS
 //#define VERBOSE_TID_SETUP
 //#define WANT_BUFF_LOG
@@ -1482,9 +1482,23 @@ void ResetPlayerInformationLevel() {
 	SetupUndo(SETUP_STATE1, SETUP_PLAYERINFO_MINMAXLEVELS);
 }
 
-void ResetTIDCounts() {
+// The flag is global and a map reset skips UNLOADING, so it can still be set from the last attempt.
+bool PlayerLevelInfoReady() {
+	return !pinfo_pending_reset && IsSetupComplete(SETUP_STATE1, SETUP_PLAYERINFO_MINMAXLEVELS);
+}
+
+// Some player has been counted on this map, not the last round's count waiting for OPEN to clear it.
+bool PlayersCountedThisMap() {
+	return !pinfo_pending_reset && InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART];
+}
+
+void ResetMonsterTIDCounts() {
 	InformationInLevel[LEVELINFO_SKIPPEDMONSTERTID] = 0;
 	InformationInLevel[LEVELINFO_TID_MONSTER] = 0;
+}
+
+void ResetTIDCounts() {
+	ResetMonsterTIDCounts();
 	InformationInLevel[LEVELINFO_TID_SHOOTABLE] = 0;
 	InformationInLevel[LEVELINFO_TID_PICKUPS] = 0;
 	InformationInLevel[LEVELINFO_TID_SHAREDITEMS] = 0;

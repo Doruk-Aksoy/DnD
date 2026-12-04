@@ -519,7 +519,6 @@ ACTOR SawedOffShotgunGuy2_Elite : SawedOffShotgunGuy2 {
 }
 Actor QuakeZombieShotgun : DnD_BaseRangedMonster 21033 {
 	//$Sprite QZOMA1
-	Translation "128:143=25:40", "236:239=41:47"
 	Obituary "%o was killed by an enforcer captain."
 	Health 0x7FFFFFFF
 	GibHealth -25
@@ -542,31 +541,31 @@ Actor QuakeZombieShotgun : DnD_BaseRangedMonster 21033 {
 		Goto SpawnSetup
 	
 		IdleState:
-			QZOM AB 10 A_Look
+			Q0D2 AB 10 A_Look
 		Loop
 		SeeState:
-			QZOM AABBCCDD 4 A_Chase
+			Q0D2 AABBCCDD 4 A_Chase
 		Goto See
 		MissileState:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			QZOM E 10 Fast BRIGHT A_FaceTarget
+			Q0D2 E 10 Fast BRIGHT A_FaceTarget
 			TNT1 A 0 A_SpawnItemEx ("shotguncasing", -8, 7, 26, 4, 0, frandom(3.0, 5.0), random(-80, -90))
 			TNT1 A 0 A_PlaySound("QuakeZombie/Attack", CHAN_WEAPON)
 			TNT1 AAAA 0 A_CustomMissile("UndeadInitiateBullet", 32, 0, frandom(-16.0, 16.0), 0, 0)
-			QZOM F 8 Fast BRIGHT A_CustomMissile("UndeadInitiateBullet", 32, 0, frandom(-16.0, 16.0), 0, 0)
-			QZOM E 5 Fast
+			Q0D2 F 8 Fast BRIGHT A_CustomMissile("UndeadInitiateBullet", 32, 0, frandom(-16.0, 16.0), 0, 0)
+			Q0D2 E 5 Fast
 		Goto See
 		PainState:
-			QZOM G 3 Fast
-			QZOM G 3 Fast A_Pain
+			Q0D2 G 3 Fast
+			Q0D2 G 3 Fast A_Pain
 		Goto See
 		DeathState:
-			QZOM H 5
-			QZOM I 5 A_Scream
-			QZOM J 5 A_Fall
-			QZOM K 5
-			QZOM L -1
+			Q0D2 H 5
+			Q0D2 I 5 A_Scream
+			Q0D2 J 5 A_Fall
+			Q0D2 K 5
+			Q0D2 L -1
 		Stop
 		XDeathState:
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib9",0)
@@ -574,15 +573,15 @@ Actor QuakeZombieShotgun : DnD_BaseRangedMonster 21033 {
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib11",0)
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib11",0)
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Low_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			QZOM M 5 
-			QZOM N 5 A_XScream
-			QZOM O 5 A_Fall
+			Q0D2 M 5 
+			Q0D2 N 5 A_XScream
+			Q0D2 O 5 A_Fall
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Low_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			QZOM PQR 5
-			QZOM S -1
+			Q0D2 PQR 5
+			Q0D2 S -1
 		Stop
 		RaiseState:
-			QZOM KJIH 5
+			Q0D2 KJIH 5
 		Goto See
     }	
 }

@@ -128,7 +128,15 @@ Actor DarkWanderer_Artifact : CustomInventory {
 }
 
 Actor DarkWanderer_ArtifactFX : SoulSphereFX {
-	Translation "0:255=%[0.00,0.00,0.00]:[1.46,0.30,1.84]"
+	States {
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+		TNT1 A 1
+		Q0E8 AAAAA 1 Bright A_FadeIn(0.2)
+		Q0E8 AAAAAAAAAAAAAAAA 1 Bright A_FadeOut(0.06)
+		Stop
+	}
 }
 
 Actor NPC_Offer_Accepted : DnD_Boolean { }

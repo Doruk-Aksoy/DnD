@@ -25,10 +25,12 @@ enum {
 
 #define DND_CREDITGAIN_FACTOR 1 // divides the regular gain by 2 -- was 2, now 1, goes up by 1
 #define DND_CREDITGAIN_PERLEVELREDUCE 10 // every 10 levels we reduce the gain
-#define DND_RESEARCH_MAX_CHANCE 1.0
+#define DND_RESEARCH_MAX_PERMAP 5.0
+// items a 2000-budget map pays (DND_LOOTPAYOUT_REF x 2000), so the cvar reads as discoveries on such a map
+#define DND_RESEARCH_REF_ITEMS 23.93
 
 void SetupCVarTracking() {
-	CVarValues[DND_CVAR_RESEARCHDROPRATE] = Clamp_Between(GetCVar("dnd_researchdroprate"), 0.0, DND_RESEARCH_MAX_CHANCE);
+	CVarValues[DND_CVAR_RESEARCHDROPRATE] = FixedDiv(Clamp_Between(GetCVar("dnd_researchdroprate"), 0.0, DND_RESEARCH_MAX_PERMAP), DND_RESEARCH_REF_ITEMS);
 	CVarValues[DND_CVAR_ACCESSORYDROPRATE] = (Clamp_Between(GetCVar("dnd_accessory_droprate"), 0, 100) * 1.0) / 100;
 	CVarValues[DND_CVAR_ACCESSORYLEVEL] = Clamp_Between(GetCVar("dnd_accessorylevel"), 1, 100);
 	CVarValues[DND_CVAR_KILLSPREE] = GetCVar("dnd_killspree");
@@ -955,7 +957,7 @@ bool MonsterSpawnsMustWait() {
 	// keyed on Timer() + 1 so a new map's zeroed memo never passes for tic 0
 	if(memo.tic != Timer() + 1) {
 		memo.tic = Timer() + 1;
-		memo.wait = IsSetupComplete(SETUP_STATE1, SETUP_PLAYERDATAFINISHED) || PlayersNotReadyForHardcore() || !InformationInLevel[LEVELINFO_PLAYERCOUNTATSTART];
+		memo.wait = IsSetupComplete(SETUP_STATE1, SETUP_PLAYERDATAFINISHED) || PlayersNotReadyForHardcore() || !PlayersCountedThisMap();
 	}
 	return memo.wait;
 }
@@ -1425,20 +1427,12 @@ void HandleLootDrops(int tid, int target, int loc_tid = -1) {
 		RunPrecalcDropChance(p_chance, (temp << 16) / 100, m_id, DND_MON_RNG_1))
 		SpawnPlayerDrop(pnum, "DnD_AmmoToken", 24.0, 16, 0, 0);
 	
-	// research drop
-	if(!CVarValues[DND_CVAR_ALLRESEARCHESFOUND]) {
-		// make it less likely to drop
-		// addone is the chance here (reusing old variables)
-		// note: this doesnt seem to be contributing towards anything...
-		//temp = random(0, DND_RESEARCH_DROPMULT * DND_RESEARCH_MAX_CHANCE);
-		//printbold(f:CVarValues[DND_CVAR_RESEARCHDROPRATE], s:" ", d:MonsterProperties[m_id].droprate, s:" ", f:CVarValues[DND_CVAR_RESEARCHDROPRATE] * MonsterProperties[m_id].droprate / 100);
-/*#ifdef ISDEBUGBUILD
-		if(1)
-#else*/
-		if(RunPrecalcDropChance(p_chance, CVarValues[DND_CVAR_RESEARCHDROPRATE] * MonsterProperties[m_id].droprate / 100 * MapData[DND_MAPDATA_LOOTMULT] / 100, m_id, DND_MON_RNG_2))
-//#endif
+	// research: the kill's share of the map loot budget, scaled from items to discoveries
+	if(
+		!CVarValues[DND_CVAR_ALLRESEARCHESFOUND] &&
+		RunPrecalcDropChance(p_chance, FixedMul(FixedMul(MapData[DND_MAPDATA_LOOTPAYOUT], MonsterProperties[m_id].loot_value), CVarValues[DND_CVAR_RESEARCHDROPRATE]), m_id, DND_MON_RNG_2)
+	)
 		SpawnResearch(pnum);
-	}
 
 	HandleItemDropsForLoot(m_id, MonsterProperties[m_id].droprate, MonsterProperties[m_id].rarity_boost);
 	

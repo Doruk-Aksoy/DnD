@@ -438,7 +438,6 @@ ACTOR ZSpecOpsMachinegun_Elite : ZSpecOpsMachinegun {
 
 Actor QuakeZombieChaingun : DnD_BaseRangedMonster 21039 {
 	//$Sprite QZOMA1
-	Translation "236:239=108:111", "128:143=92:107"
     Health 0x7FFFFFFF
 	GibHealth -25
     Radius 20
@@ -461,21 +460,21 @@ Actor QuakeZombieChaingun : DnD_BaseRangedMonster 21039 {
 		Goto SpawnSetup
 
 		IdleState:
-			QZOM AB 10 A_Look
+			Q0D3 AB 10 A_Look
 		Loop
 		SeeState:
-			QZOM AABBCCDD 4 A_Chase
+			Q0D3 AABBCCDD 4 A_Chase
 		Goto See
 		MissileState:
-			QZOM E 6 Fast A_FaceTarget
+			Q0D3 E 6 Fast A_FaceTarget
 			TNT1 A 0 A_Jump(128, "Double")
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
 			TNT1 A 0 A_Playsound("Enforcer/Fire")
 			TNT1 A 0 ACS_NamedExecuteAlways("DnD On Monster Attack", 0)
-			QZOM F 4 Fast Bright A_CustomMissile("EnforcerPlasma2", 32, 6)
-			QZOM E 4 Fast
-			QZOM E 1 A_CPosRefire
+			Q0D3 F 4 Fast Bright A_CustomMissile("EnforcerPlasma2", 32, 6)
+			Q0D3 E 4 Fast
+			Q0D3 E 1 A_CPosRefire
 		Goto MissileState + 1
 		Double:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
@@ -483,20 +482,20 @@ Actor QuakeZombieChaingun : DnD_BaseRangedMonster 21039 {
 			TNT1 A 0 A_Playsound("Enforcer/Fire")
 			TNT1 A 0 ACS_NamedExecuteAlways("DnD On Monster Attack", 0)
 			TNT1 A 0 A_CustomMissile("EnforcerPlasma2", 32, 6, -1)
-			QZOM F 4 Fast Bright A_CustomMissile("EnforcerPlasma2", 32, 6, 1)
-			QZOM E 4 Fast
-			QZOM E 1 A_CPosRefire	
+			Q0D3 F 4 Fast Bright A_CustomMissile("EnforcerPlasma2", 32, 6, 1)
+			Q0D3 E 4 Fast
+			Q0D3 E 1 A_CPosRefire	
 		Goto MissileState + 1
 		PainState:
-			QZOM G 3 Fast
-			QZOM G 3 Fast A_Pain
+			Q0D3 G 3 Fast
+			Q0D3 G 3 Fast A_Pain
 		Goto See
 		DeathState:
-			QZOM H 5
-			QZOM I 5 A_Scream
-			QZOM J 5 A_Fall
-			QZOM K 5
-			QZOM L -1
+			Q0D3 H 5
+			Q0D3 I 5 A_Scream
+			Q0D3 J 5 A_Fall
+			Q0D3 K 5
+			Q0D3 L -1
 		Stop
 		XDeathState:
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib9",0)
@@ -504,14 +503,14 @@ Actor QuakeZombieChaingun : DnD_BaseRangedMonster 21039 {
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib11",0)
 			TNT1 A 0 A_SpawnDebris("NashGore_Gib11",0)
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Low_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			QZOM M 5 
-			QZOM N 5 A_XScream
-			QZOM O 5 A_Fall
-			QZOM PQR 5
-			QZOM S -1
+			Q0D3 M 5 
+			Q0D3 N 5 A_XScream
+			Q0D3 O 5 A_Fall
+			Q0D3 PQR 5
+			Q0D3 S -1
 		Stop
 		RaiseState:
-			QZOM KJIH 5
+			Q0D3 KJIH 5
 		Goto See
     }
 }
@@ -960,7 +959,6 @@ Actor ZombiePlasma : PlasmaBallX {
 	Accuracy 133
 	DamageType "Energy"
 	Stamina 1073741840
-	Translation "0:255=%[0.00,0.00,0.00]:[1.05,1.05,2.00]", "4:4=4:4", "224:229=224:229"
 	SeeSound "weapons/plasmaf"
 	DeathSound "weapons/plasmax"
 	
@@ -968,11 +966,11 @@ Actor ZombiePlasma : PlasmaBallX {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			PLSS AAABBB 2 Bright A_SpawnItemEx("BlueParticleNoGravityFastVanish",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
+			Q0DR AAABBB 2 Bright A_SpawnItemEx("BlueParticleNoGravityFastVanish",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx ("PlasmaFlare", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
-			PLSE ABCDE 4 Bright
+			Q0DQ ABCDE 4 Bright
 		Stop
 	}
 }

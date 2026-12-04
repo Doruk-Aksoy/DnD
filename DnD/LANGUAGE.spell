@@ -1074,7 +1074,7 @@ DND_SPLR10_221  = "The burning zone lasts 4 seconds longer.";
 DND_SPLDESC222  = "Channel for up to 5 seconds, storing three missiles every second. When you let go, the missiles fly upward unpredictably, about five every 0.3 seconds, then converge on where you point, each dealing 160 magic damage in an 80 unit radius. Costs mana every 0.5 seconds channelled.";
 DND_SPLPER222   = "";
 DND_SPLR5_222   = "Missiles cannot be deflected and ignore shields.";
-DND_SPLR10_222  = "Missiles pierce 25% of the enemy's magic resistance.";
+DND_SPLR10_222  = "Missiles pierce 25% of the enemy's magic resistance and follow your aim while they fly.";
 
 // Shadow Twin
 DND_SPLDESC223  = "Summon a shadow twin of yourself sharing your life, resistances and the weapon you held when you cast it, which it fires every few seconds. It deals 50% less damage and loses 5% of its life every second, fading when its life runs out.";
@@ -1173,10 +1173,10 @@ DND_SPLR5_238   = "Enemies in the radius are slowed by the same amount.";
 DND_SPLR10_238  = "Radius is doubled.";
 
 // Retribution
-DND_SPLDESC239  = "Gain a stack every 15 seconds, up to 10, recovering faster with cooldown recovery rate. Cast to spend every stack on a holy hammer dealing 200 magic damage that rips through enemies. Hammers last 10 seconds, orbiting you while swinging outward and back.";
+DND_SPLDESC239  = "Gain a stack every 15 seconds, up to 10, improving with cooldown recovery rate. For each stack, cast to summon a holy hammer dealing 200 magic damage that rips through enemies. Hammers last 10 seconds, orbiting you while swinging outward and back.";
 DND_SPLPER239   = "";
 DND_SPLR5_239   = "Holds up to 20 stacks.";
-DND_SPLR10_239  = "Hammers returning to you recover a third of a stack's time instead.";
+DND_SPLR10_239  = "Every original hammer summoned grants a third of a stack on expiry.";
 
 
 // Field names for the synergy lines the panel builds from SpellSynergies. Positional on SPELLVAL_*.

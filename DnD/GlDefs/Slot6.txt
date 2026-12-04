@@ -1,13 +1,13 @@
 object PlasmaBallX
 {
-    frame PLSSA { light PLASMABALL }
-    frame PLSSB { light PLASMABALL }
+    frame Q0DRA { light PLASMABALL }
+    frame Q0DRB { light PLASMABALL }
 
-    frame PLSEA { light PLASMA_X1 }
-    frame PLSEB { light PLASMA_X2 }
-    frame PLSEC { light PLASMA_X2 }
-    frame PLSED { light PLASMA_X3 }
-    frame PLSEE { light PLASMA_X4 }
+    frame Q0DQA { light PLASMA_X1 }
+    frame Q0DQB { light PLASMA_X2 }
+    frame Q0DQC { light PLASMA_X2 }
+    frame Q0DQD { light PLASMA_X3 }
+    frame Q0DQE { light PLASMA_X4 }
 }
 
 object NewPlasmaBall

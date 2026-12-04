@@ -449,7 +449,6 @@ Actor PlasmaBallX : DnD_BaseProjectile {
 	RenderStyle Add
 	Alpha 0.75
 	Decal "PlasmaScorchX"
-	Translation "0:255=%[0.00,0.00,0.00]:[1.05,1.05,2.00]", "4:4=4:4", "224:229=224:229"
 	SeeSound "weapons/plasmaf"
 	DeathSound "weapons/plasmax"
 	
@@ -462,11 +461,11 @@ Actor PlasmaBallX : DnD_BaseProjectile {
 	
 	States {
 		SpawnState:
-			PLSS AAABBB 2 Bright A_SpawnItemEx("BlueParticleNoGravityFastVanish",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
+			Q0DR AAABBB 2 Bright A_SpawnItemEx("BlueParticleNoGravityFastVanish",Random(-12,12),Random(-12,12),Random(-12,12),Random(-2,2),Random(-2,2),Random(-2,2),Random(-20,20),128)
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx ("PlasmaFlare", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
-			PLSE ABCDE 4 Bright
+			Q0DQ ABCDE 4 Bright
 		Stop
 	}
 }

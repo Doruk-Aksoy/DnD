@@ -774,7 +774,6 @@ Actor LaserPistolPuff_0 : DnD_BasePuff {
 	Scale 0.1
 	RenderStyle "Add"
 	Alpha 0.99
-	Translation "0:255=%[0,0,0]:[0.6,1.0,1.8]"
 	var int user_scaler;	// this one is to easily tweak the inherited versions
 	
 	Stamina 4096
@@ -787,10 +786,10 @@ Actor LaserPistolPuff_0 : DnD_BasePuff {
 			TNT1 A 0 A_SetUserVar("user_scaler", 1) 
 			TNT1 a 0 A_Jump(255,"Type1","Type2","Type3","Type4","Type5","Type6","Type7","Type8")
 		Type1:
-			DB21 ABCDEFGHI 1 Bright A_SetScale(scaleX + user_scaler * 0.01)
+			Q0BY ABCDEFGHI 1 Bright A_SetScale(scaleX + user_scaler * 0.01)
 		Stop
 		Type2:
-			DB21 JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
+			Q0BY JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type3:
 			DB22 ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
@@ -799,10 +798,10 @@ Actor LaserPistolPuff_0 : DnD_BasePuff {
 			DB22 JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type5:
-			DB23 ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
+			Q0BZ ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type6:
-			DB23 JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
+			Q0BZ JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type7:
 			DB24 ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
@@ -820,7 +819,6 @@ Actor LaserPistolPuff_1 : DnD_BaseRailPuff {
 	Scale 0.1
 	RenderStyle "Add"
 	Alpha 0.99
-	Translation "0:255=%[0,0,0]:[0.6,1.0,1.8]"
 	var int user_scaler;	// this one is to easily tweak the inherited versions
 	
 	Stamina 4096
@@ -833,10 +831,10 @@ Actor LaserPistolPuff_1 : DnD_BaseRailPuff {
 			TNT1 A 0 A_SetUserVar("user_scaler", 3) 
 			TNT1 a 0 A_Jump(255,"Type1","Type2","Type3","Type4","Type5","Type6","Type7","Type8")
 		Type1:
-			DB21 ABCDEFGHI 1 Bright A_SetScale(scaleX + user_scaler * 0.01)
+			Q0BY ABCDEFGHI 1 Bright A_SetScale(scaleX + user_scaler * 0.01)
 		Stop
 		Type2:
-			DB21 JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
+			Q0BY JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type3:
 			DB22 ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
@@ -845,10 +843,10 @@ Actor LaserPistolPuff_1 : DnD_BaseRailPuff {
 			DB22 JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type5:
-			DB23 ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
+			Q0BZ ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type6:
-			DB23 JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
+			Q0BZ JKLMNOPQR 1 Bright A_SetScale(scaleX+user_scaler * 0.01)
 		Stop
 		Type7:
 			DB24 ABCDEFGHI 1 Bright A_SetScale(scaleX+user_scaler * 0.01)

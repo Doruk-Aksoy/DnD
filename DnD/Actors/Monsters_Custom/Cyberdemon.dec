@@ -297,7 +297,6 @@ ACTOR BallTail {
 	Speed 0
 	Damage 0
 	Mass 100
-	translation "168 : 191 = 112 : 127"
 	RenderStyle Translucent
 	Alpha 0.9
 	PROJECTILE
@@ -306,7 +305,7 @@ ACTOR BallTail {
 	States {
 		Spawn:
 			TNT1 A 0 A_FaceTarget
-			BAL7 AB 2 A_fadeout(0.05)
+			Q0AO AB 2 A_fadeout(0.05)
 		loop
 	}
 }
@@ -764,7 +763,6 @@ Actor Thamuz : DnD_BaseRangedBoss 21180 {
 	DeathSound "Thamuz/death"
 	ActiveSound "Thamuz/Idlesight"
 	Obituary "%o fell before Thamuz."
-	Translation "1:2=247:247", "16:47=120:127", "48:72=90:111", "73:79=5:8", "128:140=101:111", "141:143=5:7", "144:151=5:7", "160:167=112:127", "169:191=119:127", "208:223=114:123", "224:231=112:113", "232:235=124:127", "236:239=247:247"
 	Tag "Thamuz"
 	States {
 		SetInfo:
@@ -772,40 +770,40 @@ Actor Thamuz : DnD_BaseRangedBoss 21180 {
 		Goto SpawnSetup
 		
 		IdleState:
-			CYBR A 10 A_Look
+			Q0BF A 10 A_Look
 		Loop
 		SeeState:
-			CYBR A 0 A_ChangeFlag("NOBLOOD", 0)
-			CYBR A 3 Fast A_Chase
-			CYBR A 0 A_SpawnItemEx("DarkCyberGhostA",0,0,0,0,0,0,0,128)
-			CYBR A 3 Fast A_Chase
-			CYBR A 0 A_SpawnItemEx("DarkCyberGhostA",0,0,0,0,0,0,0,128)
-			CYBR B 3 Fast A_Chase
-			CYBR B 0 A_SpawnItemEx("DarkCyberGhostB",0,0,0,0,0,0,0,128)
-			CYBR B 3 Fast A_Chase
-			CYBR B 0 A_SpawnItemEx("DarkCyberGhostB",0,0,0,0,0,0,0,128)
-			CYBR C 3 Fast A_Chase
-			CYBR C 0 A_SpawnItemEx("DarkCyberGhostC",0,0,0,0,0,0,0,128)
-			CYBR C 3 Fast A_Chase
-			CYBR D 0 A_SpawnItemEx("DarkCyberGhostC",0,0,0,0,0,0,0,128)
-			CYBR D 3 Fast A_Chase
-			CYBR D 0 A_SpawnItemEx("DarkCyberGhostD",0,0,0,0,0,0,0,128)
-			CYBR D 3 Fast A_Chase
-			CYBR D 0 A_SpawnItemEx("DarkCyberGhostD",0,0,0,0,0,0,0,128)
-			CYBR D 0 A_PlaySoundEx("Hectebus/Step", "SoundSlot7", 0)
+			Q0BF A 0 A_ChangeFlag("NOBLOOD", 0)
+			Q0BF A 3 Fast A_Chase
+			Q0BF A 0 A_SpawnItemEx("DarkCyberGhostA",0,0,0,0,0,0,0,128)
+			Q0BF A 3 Fast A_Chase
+			Q0BF A 0 A_SpawnItemEx("DarkCyberGhostA",0,0,0,0,0,0,0,128)
+			Q0BF B 3 Fast A_Chase
+			Q0BF B 0 A_SpawnItemEx("DarkCyberGhostB",0,0,0,0,0,0,0,128)
+			Q0BF B 3 Fast A_Chase
+			Q0BF B 0 A_SpawnItemEx("DarkCyberGhostB",0,0,0,0,0,0,0,128)
+			Q0BF C 3 Fast A_Chase
+			Q0BF C 0 A_SpawnItemEx("DarkCyberGhostC",0,0,0,0,0,0,0,128)
+			Q0BF C 3 Fast A_Chase
+			Q0BF D 0 A_SpawnItemEx("DarkCyberGhostC",0,0,0,0,0,0,0,128)
+			Q0BF D 3 Fast A_Chase
+			Q0BF D 0 A_SpawnItemEx("DarkCyberGhostD",0,0,0,0,0,0,0,128)
+			Q0BF D 3 Fast A_Chase
+			Q0BF D 0 A_SpawnItemEx("DarkCyberGhostD",0,0,0,0,0,0,0,128)
+			Q0BF D 0 A_PlaySoundEx("Hectebus/Step", "SoundSlot7", 0)
 		Goto See
 		MissileState:
 			TNT1 A 0 A_Jump(160,"Var1", "Var2", "Var3")
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			CYBR AE 5 Fast A_FaceTarget
-			CYBR E 5 Fast A_FaceTarget
-			CYBR F 10 Fast A_CustomMissile("DCBMiss1",56,-25,0)
-			CYBR E 15 Fast A_FaceTarget
-			CYBR E 0 A_Jump(128, "Refire")
+			Q0BF AE 5 Fast A_FaceTarget
+			Q0BF E 5 Fast A_FaceTarget
+			Q0BF F 10 Fast A_CustomMissile("DCBMiss1",56,-25,0)
+			Q0BF E 15 Fast A_FaceTarget
+			Q0BF E 0 A_Jump(128, "Refire")
 		Goto See
 		Refire:
-			CYBR A 0 A_MonsterRefire(64, "See")
+			Q0BF A 0 A_MonsterRefire(64, "See")
 		Goto MissileState
 		Var1:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
@@ -813,7 +811,7 @@ Actor Thamuz : DnD_BaseRangedBoss 21180 {
 			TNT1 A 0 ACS_NamedExecuteWithResult("DnD Monster Trait Give", DND_ISBLOCKING, -1, -1, -1)
 			TNT1 A 0 A_ChangeFlag("NOBLOOD", 1)
 			//TNT1 A 0 ACS_NamedExecuteAlways("DnD Draw Pentagram", 0, DND_PENTAGRAMFX_THAMUZ)
-			CYBR G 20 Fast A_PlaySound("Apocalypse/cast")
+			Q0BF G 20 Fast A_PlaySound("Apocalypse/cast")
 			TNT1 A 0 A_CustomMissile("DCBMiss3",50,0,20)
 			TNT1 A 0 A_CustomMissile("DCBMiss3",50,0,40)
 			TNT1 A 0 A_CustomMissile("DCBMiss3",50,0,60)
@@ -831,65 +829,65 @@ Actor Thamuz : DnD_BaseRangedBoss 21180 {
 			TNT1 A 0 A_CustomMissile("DCBMiss3",50,0,-140)
 			TNT1 A 0 A_CustomMissile("DCBMiss3",50,0,-160)
 			TNT1 A 0 A_CustomMissile("DCBMiss3",50,0,180)
-			CYBR G 10 Fast A_CustomMissile("DCBMiss3",50,0,0)
-			CYBR GGGGGGGG 10 Fast
+			Q0BF G 10 Fast A_CustomMissile("DCBMiss3",50,0,0)
+			Q0BF GGGGGGGG 10 Fast
 			TNT1 A 0 A_ChangeFlag("NOBLOOD", 0)
 			TNT1 A 0 ACS_NamedExecuteWithResult("DnD Monster Trait Take", DND_ISBLOCKING, -1, -1, -1)
-			CYBR G 10 Fast
+			Q0BF G 10 Fast
 		Goto See
 		Var2:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			CYBR AE 3 Fast A_FaceTarget
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
-			CYBR E 4 Fast A_FaceTarget
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF AE 3 Fast A_FaceTarget
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF E 4 Fast A_FaceTarget
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
 		Goto See
 		Var3:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			CYBR AE 3 Fast A_FaceTarget
-			CYBR E 12 Fast A_FaceTarget
-			CYBR E 4 Fast A_FaceTarget
+			Q0BF AE 3 Fast A_FaceTarget
+			Q0BF E 12 Fast A_FaceTarget
+			Q0BF E 4 Fast A_FaceTarget
 			TNT1 A 0 A_CustomMissile("DCBMiss2",56,-25,-16)
 			TNT1 A 0 A_CustomMissile("DCBMiss2",56,-25,-8)
 			TNT1 A 0 A_CustomMissile("DCBMiss2",56,-25,8)
 			TNT1 A 0 A_CustomMissile("DCBMiss2",56,-25,16)
-			CYBR F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
+			Q0BF F 4 Fast A_CustomMissile("DCBMiss2",56,-25,0)
 		Goto See
 		PainState:
 			TNT1 A 0 A_ChangeFlag("NOBLOOD", 0)
 			TNT1 A 0 ACS_NamedExecuteWithResult("DnD Monster Trait Take", DND_ISBLOCKING, -1, -1, -1)
-			CYBR G 2 Fast
-			CYBR G 2 Fast A_Pain
+			Q0BF G 2 Fast
+			Q0BF G 2 Fast A_Pain
 		Goto See
 		XDeathState:
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
 		DeathState:
-			CYBR H 5
-			CYBR I 5 A_Scream
+			Q0BF H 5
+			Q0BF I 5 A_Scream
 			TNT1 A 0 A_SpawnItemEx("BDS",0,0,0,0,0,0,0,128)
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
 			TNT1 A 0 A_NoBlocking
-			CYBR JJJKKKLLLMMMNNNOOO 2 A_SpawnItemEx("ExplosionFXGreen", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
-			CYBR P -1 A_KillMaster
+			Q0BF JJJKKKLLLMMMNNNOOO 2 A_SpawnItemEx("ExplosionFXGreen", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0BF P -1 A_KillMaster
 		Stop
 		Death.MagicSealing:
 			"####" "#" 0 A_KillMaster
@@ -929,12 +927,11 @@ Actor DarkCyberGhostA {
 	RenderStyle Translucent
 	+CLIENTSIDEONLY
 	+NOINTERACTION
-	Translation "1:2=247:247", "16:47=120:127", "48:72=90:111", "73:79=5:8", "128:140=101:111", "141:143=5:7", "144:151=5:7", "160:167=112:127", "169:191=119:127", "208:223=114:123", "224:231=112:113", "232:235=124:127", "236:239=247:247"
 	Alpha 0.6
 	States {
 		Spawn:
 			TNT1 A 3
-			CYBR A 3 A_FadeOut(0.10)
+			Q0BF A 3 A_FadeOut(0.10)
 		Goto Spawn+1
 	}
 }
@@ -943,7 +940,7 @@ Actor DarkCyberGhostB : DarkCyberGhostA {
 	States {
 		Spawn:
 			TNT1 A 3
-			CYBR B 3 A_FadeOut(0.10)
+			Q0BF B 3 A_FadeOut(0.10)
 		Goto Spawn+1
 	}
 }
@@ -952,7 +949,7 @@ Actor DarkCyberGhostC : DarkCyberGhostA {
 	States {
 		Spawn:
 			TNT1 A 3
-			CYBR C 3 A_FadeOut(0.10)
+			Q0BF C 3 A_FadeOut(0.10)
 		Goto Spawn+1
 	}
 }
@@ -961,7 +958,7 @@ Actor DarkCyberGhostD : DarkCyberGhostA {
 	States {
 		Spawn:
 			TNT1 A 3
-			CYBR D 3 A_FadeOut(0.10)
+			Q0BF D 3 A_FadeOut(0.10)
 		Goto Spawn+1
 	}
 }
@@ -1506,19 +1503,18 @@ Actor SatyrLordMissile1 {
 	RenderStyle Add
 	SeeSound "redballbsee"
 	DeathSound "redballbdeth"
-	Translation "192:207=172:191"
 	Decal PlasmaScorchLower
 	+DONTBLAST
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			ANFB AAA 1 Bright A_CustomMissile("SLM1Trail",random(-5,5),random(8,-8),0)
-			ANFB BBB 1 Bright A_CustomMissile("SLM1Trail",random(-5,5),random(8,-8),0)
-			ANFB CCC 1 Bright A_CustomMissile("SLM1Trail",random(-5,5),random(8,-8),0)
+			Q0AF AAA 1 Bright A_CustomMissile("SLM1Trail",random(-5,5),random(8,-8),0)
+			Q0AF BBB 1 Bright A_CustomMissile("SLM1Trail",random(-5,5),random(8,-8),0)
+			Q0AF CCC 1 Bright A_CustomMissile("SLM1Trail",random(-5,5),random(8,-8),0)
 		Loop
 		Death:
-			ANFB DEFG 3 Bright
+			Q0AF DEFG 3 Bright
 		Stop
 	}
 }
@@ -1701,14 +1697,13 @@ Actor SatyrLordMissileDual2Fake {
 	RenderStyle Add
 	Alpha 0.75
 	SeeSound "waitingballsspawn"
-	Translation "112:127=80:111"
 	+CLIENTSIDEONLY
 	States {
 		Spawn:
-			CSSF DEDE 2 Bright
-			CSSF DEDE 2 Bright
-			CSSF DEDE 2 Bright
-			CSSF DEDE 2 Bright
+			Q0BC DEDE 2 Bright
+			Q0BC DEDE 2 Bright
+			Q0BC DEDE 2 Bright
+			Q0BC DEDE 2 Bright
 		Stop
 		Death:
 			TNT1 A 1
@@ -1728,7 +1723,6 @@ Actor SatyrLordMissileDual2Real {
 	Alpha 0.75
 	+DONTBLAST
 	+SeekerMissile
-	Translation "112:127=80:111"
 	SeeSound "whiteballssee"
 	DeathSound "whiteballsdeth"
 	height 12
@@ -1737,21 +1731,21 @@ Actor SatyrLordMissileDual2Real {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			CSSF D 1 Bright A_SeekerMissile(10,10)
+			Q0BC D 1 Bright A_SeekerMissile(10,10)
 			TNT1 AAA 0 A_CustomMissile("SLMD2RTrail",random(5,-5),random(5,-5),0)
-			CSSF D 1 Bright A_SeekerMissile(10,10)
+			Q0BC D 1 Bright A_SeekerMissile(10,10)
 			TNT1 AAA 0 A_CustomMissile("SLMD2RTrail",random(5,-5),random(5,-5),0)
-			CSSF E 1 Bright A_SeekerMissile(10,10)
+			Q0BC E 1 Bright A_SeekerMissile(10,10)
 			TNT1 AAA 0 A_CustomMissile("SLMD2RTrail",random(5,-5),random(5,-5),0)
-			CSSF E 1 Bright A_SeekerMissile(10,10)
+			Q0BC E 1 Bright A_SeekerMissile(10,10)
 			TNT1 AAA 0 A_CustomMissile("SLMD2RTrail",random(5,-5),random(5,-5),0)
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx("WhiteParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAA 0 A_CustomMissile("ExplosionFX10", 0, 0, random(0,360), 2, random(0,360))
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			CSSF GHI 4 Bright 
-			CSSF I 1 Bright A_FadeOut
+			Q0BC GHI 4 Bright 
+			Q0BC I 1 Bright A_FadeOut
 		Wait
 	}
 }
@@ -3363,7 +3357,6 @@ ACTOR AvatarOfChaos_Elite : AvatarOfChaos {
 
 Actor Thanatos : DnD_BaseRangedBoss 21184 {
 	//$Sprite 4NNIA1C1
-	Translation "0:255=%[0.00,0.00,0.00]:[0.81,0.53,0.53]", "16:47=16:47", "168:255=168:255", "80:111=80:111"
 	Obituary "%o was wiped off the face of Earth by a Thanatos."
 	Health 0x7FFFFFFF
 	Radius 40
@@ -3392,13 +3385,13 @@ Actor Thanatos : DnD_BaseRangedBoss 21184 {
 		Goto SpawnSetup
 	
 		IdleState:
-			4NNI AB 10 A_Look 
+			Q0AA AB 10 A_Look 
 		Loop 
 		SeeState: 
-			4NNI A 3 Fast A_Playsound ("monster/annhoof")
-			4NNI ABBCC 3 Fast A_Chase 
-			4NNI D 3 Fast A_Playsound ("monster/annhoof") 
-			4NNI D 3 Fast A_Chase 
+			Q0AA A 3 Fast A_Playsound ("monster/annhoof")
+			Q0AA ABBCC 3 Fast A_Chase 
+			Q0AA D 3 Fast A_Playsound ("monster/annhoof") 
+			Q0AA D 3 Fast A_Chase 
 		Goto See 
 		MissileState:
 			TNT1 A 0 A_JumpIfCloser(288, "Stomp")
@@ -3406,95 +3399,95 @@ Actor Thanatos : DnD_BaseRangedBoss 21184 {
 			TNT1 A 0 A_Jump(144, "Mini", "Homing")
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			4NNI E 6 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("CyberdemonRocket2",56,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("CyberdemonRocket2",56,-30,0)
-			4NNI E 12 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("CyberdemonRocket2",56,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("CyberdemonRocket2",56,-30,0) 
-			4NNI E 12 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("CyberdemonRocket2",56,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("CyberdemonRocket2",56,-30,0)
+			Q0AA E 6 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("CyberdemonRocket2",56,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("CyberdemonRocket2",56,-30,0)
+			Q0AA E 12 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("CyberdemonRocket2",56,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("CyberdemonRocket2",56,-30,0) 
+			Q0AA E 12 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("CyberdemonRocket2",56,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("CyberdemonRocket2",56,-30,0)
 		Goto See
 		Homing:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			4NNI E 6 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("ThanatosRocket",56,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("ThanatosRocket",56,-30,0)
-			4NNI E 12 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("ThanatosRocket",56,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("ThanatosRocket",56,-30,0) 
-			4NNI E 12 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("ThanatosRocket",56,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("ThanatosRocket",56,-30,0)
+			Q0AA E 6 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("ThanatosRocket",56,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("ThanatosRocket",56,-30,0)
+			Q0AA E 12 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("ThanatosRocket",56,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("ThanatosRocket",56,-30,0) 
+			Q0AA E 12 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("ThanatosRocket",56,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("ThanatosRocket",56,-30,0)
 		Goto See
 		Mini:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			4NNI E 6 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 12 Fast Bright A_CustomMissile ("ThanatosMiniRocket",64,-30,0)
-			4NNI E 12 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("ThanatosMiniRocket",64,-30,0) 
-			4NNI E 12 Fast A_FaceTarget 
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
-			4NNI F 0 A_CustomMissile ("ThanatosMiniRocket",64,30,0)
-			4NNI F 12 Fast Bright A_CustomMissile ("ThanatosMiniRocket",64,-30,0)
+			Q0AA E 6 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 12 Fast Bright A_CustomMissile ("ThanatosMiniRocket",64,-30,0)
+			Q0AA E 12 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("ThanatosMiniRocket",64,-30,0) 
+			Q0AA E 12 Fast A_FaceTarget 
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30, random(-5, 5))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,-30, random(-5, 5), CMF_OFFSETPITCH | CMF_AIMOFFSET, frandom(-2.8, 2.8))
+			Q0AA F 0 A_CustomMissile ("ThanatosMiniRocket",64,30,0)
+			Q0AA F 12 Fast Bright A_CustomMissile ("ThanatosMiniRocket",64,-30,0)
 		Goto See
 		Stomp:
 			TNT1 A 0 A_Jump(64, "Rockets")
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			ANMA AA 6 Fast A_FaceTarget
+			Q0AH AA 6 Fast A_FaceTarget
 			TNT1 A 0 A_SpawnItem("CyberdemonStomper")
 			TNT1 A 0 A_SpawnItemEx("ThanatosStompShockwave", 24)
 			TNT1 A 0 A_SpawnItemEx("SlamAftermathSpawner")
 			TNT1 A 0 A_PlaySound("cyberdemon/slam", 5)
 			TNT1 A 0 A_playSound("cyberdemon/slamadd", 6)
-			ANMA B 9 Fast
-			ANMA BB 9 Fast A_FaceTarget
+			Q0AH B 9 Fast
+			Q0AH BB 9 Fast A_FaceTarget
 		Goto See
 		PainState: 
-			4NNI G 10 Fast A_Pain 
+			Q0AA G 10 Fast A_Pain 
 		Goto See 
 		XDeathState:
 		DeathState:
-			4NNI H 10 Bright
-			4NNI I 10 Bright A_Scream 
+			Q0AA H 10 Bright
+			Q0AA I 10 Bright A_Scream 
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			4NNI JJJJJ 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
-			4NNI KKKKK 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0AA JJJJJ 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0AA KKKKK 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			4NNI LLLLL 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0AA LLLLL 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
 			TNT1 A 0 A_NoBlocking
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			4NNI MMMMM 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
-			4NNI NNNNN 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0AA MMMMM 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0AA NNNNN 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			4NNI OOOOO 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
-			4NNI P 30 
-			4NNI P -1 A_KillMaster
+			Q0AA OOOOO 2 Bright A_SpawnItemEx("ExplosionFX", 0, 0, random(0, 32),random(-9,9),random(-9,9),random(5,9), 48, 128) 
+			Q0AA P 30 
+			Q0AA P -1 A_KillMaster
 		Stop
 		Death.MagicSealing:
 			"####" "#" 0 A_KillMaster

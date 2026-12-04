@@ -17,13 +17,13 @@ pointlight DuskLight3
 }
 
 object SwordDuskPuff {
-	frame VFX4B { light DuskLight1 }
-	frame VFX4C { light DuskLight1 }
-	frame VFX4D { light DuskLight1 }
-	frame VFX4E { light DuskLight2 }
-	frame VFX4F { light DuskLight2 }
-	frame VFX4G { light DuskLight3 }
-	frame VFX4H { light DuskLight3 }
+	frame Q0GGB { light DuskLight1 }
+	frame Q0GGC { light DuskLight1 }
+	frame Q0GGD { light DuskLight1 }
+	frame Q0GGE { light DuskLight2 }
+	frame Q0GGF { light DuskLight2 }
+	frame Q0GGG { light DuskLight3 }
+	frame Q0GGH { light DuskLight3 }
 }
 
 flickerlight InfernoPuffLight1
@@ -68,67 +68,67 @@ flickerlight InfernoProjLight {
 }
 
 object InfernoSwordPuff {
-	frame DKATD { light InfernoPuffLight1 }
-	frame DKATE { light InfernoPuffLight1 }
-	frame DKATF { light InfernoPuffLight1 }
-	frame DKATG { light InfernoPuffLight2 }
-	frame DKATH { light InfernoPuffLight2 }
-	frame DKATI { light InfernoPuffLight2 }
-	frame DKATJ { light InfernoPuffLight2 }
-	frame DKATK { light InfernoPuffLight3 }
-	frame DKATL { light InfernoPuffLight4 }
-	frame DKATM { light InfernoPuffLight5 }
+	frame Q0B2D { light InfernoPuffLight1 }
+	frame Q0B2E { light InfernoPuffLight1 }
+	frame Q0B2F { light InfernoPuffLight1 }
+	frame Q0B2G { light InfernoPuffLight2 }
+	frame Q0B2H { light InfernoPuffLight2 }
+	frame Q0B2I { light InfernoPuffLight2 }
+	frame Q0B2J { light InfernoPuffLight2 }
+	frame Q0B2K { light InfernoPuffLight3 }
+	frame Q0B2L { light InfernoPuffLight4 }
+	frame Q0B2M { light InfernoPuffLight5 }
 }
 
 object InfernoSwordMissile_1 {
-	frame DKATA { light InfernoProjLight }
-	frame DKATB { light InfernoProjLight }
-	frame DKATC { light InfernoProjLight }
+	frame Q0B3A { light InfernoProjLight }
+	frame Q0B3B { light InfernoProjLight }
+	frame Q0B3C { light InfernoProjLight }
 
-	frame DKATD { light InfernoPuffLight1 }
-	frame DKATE { light InfernoPuffLight1 }
-	frame DKATF { light InfernoPuffLight1 }
-	frame DKATG { light InfernoPuffLight2 }
-	frame DKATH { light InfernoPuffLight2 }
-	frame DKATI { light InfernoPuffLight2 }
-	frame DKATJ { light InfernoPuffLight2 }
-	frame DKATK { light InfernoPuffLight3 }
-	frame DKATL { light InfernoPuffLight4 }
-	frame DKATM { light InfernoPuffLight5 }
+	frame Q0B3D { light InfernoPuffLight1 }
+	frame Q0B3E { light InfernoPuffLight1 }
+	frame Q0B3F { light InfernoPuffLight1 }
+	frame Q0B3G { light InfernoPuffLight2 }
+	frame Q0B3H { light InfernoPuffLight2 }
+	frame Q0B3I { light InfernoPuffLight2 }
+	frame Q0B3J { light InfernoPuffLight2 }
+	frame Q0B3K { light InfernoPuffLight3 }
+	frame Q0B3L { light InfernoPuffLight4 }
+	frame Q0B3M { light InfernoPuffLight5 }
 }
 
 object InfernoSwordMissile_Adjust {
-	frame DKATA { light InfernoProjLight }
-	frame DKATB { light InfernoProjLight }
-	frame DKATC { light InfernoProjLight }
+	frame Q0B3A { light InfernoProjLight }
+	frame Q0B3B { light InfernoProjLight }
+	frame Q0B3C { light InfernoProjLight }
 
-	frame DKATD { light InfernoPuffLight1 }
-	frame DKATE { light InfernoPuffLight1 }
-	frame DKATF { light InfernoPuffLight1 }
-	frame DKATG { light InfernoPuffLight2 }
-	frame DKATH { light InfernoPuffLight2 }
-	frame DKATI { light InfernoPuffLight2 }
-	frame DKATJ { light InfernoPuffLight2 }
-	frame DKATK { light InfernoPuffLight3 }
-	frame DKATL { light InfernoPuffLight4 }
-	frame DKATM { light InfernoPuffLight5 }
+	frame Q0B3D { light InfernoPuffLight1 }
+	frame Q0B3E { light InfernoPuffLight1 }
+	frame Q0B3F { light InfernoPuffLight1 }
+	frame Q0B3G { light InfernoPuffLight2 }
+	frame Q0B3H { light InfernoPuffLight2 }
+	frame Q0B3I { light InfernoPuffLight2 }
+	frame Q0B3J { light InfernoPuffLight2 }
+	frame Q0B3K { light InfernoPuffLight3 }
+	frame Q0B3L { light InfernoPuffLight4 }
+	frame Q0B3M { light InfernoPuffLight5 }
 }
 
 object InfernoSwordMissile_Adjust_GhostHitter {
-	frame DKATA { light InfernoProjLight }
-	frame DKATB { light InfernoProjLight }
-	frame DKATC { light InfernoProjLight }
+	frame Q0B3A { light InfernoProjLight }
+	frame Q0B3B { light InfernoProjLight }
+	frame Q0B3C { light InfernoProjLight }
 
-	frame DKATD { light InfernoPuffLight1 }
-	frame DKATE { light InfernoPuffLight1 }
-	frame DKATF { light InfernoPuffLight1 }
-	frame DKATG { light InfernoPuffLight2 }
-	frame DKATH { light InfernoPuffLight2 }
-	frame DKATI { light InfernoPuffLight2 }
-	frame DKATJ { light InfernoPuffLight2 }
-	frame DKATK { light InfernoPuffLight3 }
-	frame DKATL { light InfernoPuffLight4 }
-	frame DKATM { light InfernoPuffLight5 }
+	frame Q0B3D { light InfernoPuffLight1 }
+	frame Q0B3E { light InfernoPuffLight1 }
+	frame Q0B3F { light InfernoPuffLight1 }
+	frame Q0B3G { light InfernoPuffLight2 }
+	frame Q0B3H { light InfernoPuffLight2 }
+	frame Q0B3I { light InfernoPuffLight2 }
+	frame Q0B3J { light InfernoPuffLight2 }
+	frame Q0B3K { light InfernoPuffLight3 }
+	frame Q0B3L { light InfernoPuffLight4 }
+	frame Q0B3M { light InfernoPuffLight5 }
 }
 
 flickerlight PlasmaCannonBallLight1 {

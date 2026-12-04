@@ -20,5 +20,11 @@ Actor LifeTapFXMarker : DnD_AttachedFXBase {
 
 // The ring drawn where the ball bursts, in blood red sparks.
 Actor LifeTapAreaMarkerFX : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[1.90,0.15,0.20]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FQ A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }

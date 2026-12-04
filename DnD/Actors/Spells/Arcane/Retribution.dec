@@ -1,0 +1,206 @@
+// On a monster: the level time Retribution's hammers may strike it again.
+Actor DnD_RetributionNext : DnD_Info {}
+
+// A hammer (RETHAMR.md3): ACS moves it round the caster; it turns end over end facing its flight, trailing gold.
+// Every frame keeps its sprite: the caster's own client swaps RTHM (steel) for RTHO (the additive ghost) once.
+Actor Spell_Retribution_Hammer {
+	Radius 6
+	Height 12
+	RenderStyle Normal
+	var int user_own;
+	+NOINTERACTION
+	+NOGRAVITY
+	+NOBLOCKMAP
+	+DONTSPLASH
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_CastFlash", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Retribution Own Hammer", 0, angle)
+			RTHM A 0
+		Goto Turn
+		Own:
+			TNT1 A 0 A_SetUserVar("user_own", 1)
+			TNT1 A 0 A_SetTranslucent(0.50, 1)
+			RTHO A 0
+		Goto Turn
+		Turn:
+			"####" A 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" B 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" C 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" D 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" E 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" F 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" G 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" H 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" I 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" J 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" K 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" L 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" M 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" N 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" O 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" P 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" Q 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" R 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" S 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" T 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" U 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" V 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+			"####" W 1 A_SetAngle((abs(velx) + abs(vely) < 0.05 ? angle : (vely < 0 ? -(velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))) : (velx < 0 ? 180.0 - (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely))))) : (abs(velx) > abs(vely) ? (45.0 * (abs(vely) / abs(velx)) + 15.64 * (abs(vely) / abs(velx)) * (1.0 - (abs(vely) / abs(velx)))) : (90.0 - 45.0 * (abs(velx) / abs(vely)) - 15.64 * (abs(velx) / abs(vely)) * (1.0 - (abs(velx) / abs(vely)))))))))
+			"####" X 1 A_SpawnItemEx("Spell_Retribution_Trail", 0, 0, 0, velx, vely, velz, user_own * 180, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEVELOCITY | SXF_ABSOLUTEANGLE)
+		Loop
+		Hide:
+			"####" "#" 1 A_SetScale(0.60)
+			"####" "#" 1 A_SetScale(0.35)
+			"####" "#" 1 A_SetScale(0.15)
+			"####" Y -1
+		Stop
+		Back:
+			"####" A 1 A_SetScale(0.35)
+			"####" B 1 A_SetScale(0.70)
+			"####" C 1 A_SetScale(1.00)
+		Goto Turn+3
+		Fade:
+			"####" "#" 0 A_SpawnItemEx("Spell_Retribution_CastFlash", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			"####" A 1 A_SetScale(scalex * 0.72)
+			"####" C 1 A_SetScale(scalex * 0.72)
+			"####" E 1 A_SetScale(scalex * 0.72)
+			"####" G 1 A_SetScale(scalex * 0.72)
+			"####" I 1 A_SetScale(scalex * 0.72)
+			"####" K 1 A_SetScale(scalex * 0.72)
+			"####" M 1 A_SetScale(scalex * 0.72)
+			"####" O 1 A_SetScale(scalex * 0.72)
+		Stop
+	}
+}
+
+// Dropped every other tic with the hammer's velocity, angled 180 for the caster's own (fainter, shorter); it leaves a
+// twin a tic back along the path, then stays.
+Actor Spell_Retribution_Trail {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.42
+	Scale 0.4
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_JumpIf(angle > 90, "Own")
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_TrailTwin", -velx, -vely, -velz, 0, 0, 0, 0, SXF_ABSOLUTEPOSITION | SXF_NOCHECKPOSITION)
+			TNT1 A 1 A_Stop
+		Glow:
+			RTTR A 1 Bright A_FadeOut(0.055)
+			TNT1 A 0 A_SetScale(scalex * 0.94)
+		Loop
+		Own:
+			TNT1 A 0 A_SetTranslucent(0.25, 1)
+			TNT1 A 0 A_SetScale(0.3)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_TrailOwnTwin", -velx, -vely, -velz, 0, 0, 0, 0, SXF_ABSOLUTEPOSITION | SXF_NOCHECKPOSITION)
+			TNT1 A 1 A_Stop
+		Goto Glow
+	}
+}
+
+Actor Spell_Retribution_TrailTwin : Spell_Retribution_Trail {
+	States {
+		Spawn:
+			TNT1 A 1
+		Goto Glow
+	}
+}
+
+Actor Spell_Retribution_TrailOwnTwin : Spell_Retribution_Trail {
+	Alpha 0.25
+	Scale 0.3
+	States {
+		Spawn:
+			TNT1 A 1
+		Goto Glow
+	}
+}
+
+// Where a hammer appears and leaves.
+Actor Spell_Retribution_CastFlash {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.8
+	Scale 0.4
+	States {
+		Spawn:
+			RTFL A 1 Bright A_SetScale(scalex * 1.12)
+			RTFL A 1 Bright A_FadeOut(0.12)
+		Loop
+	}
+}
+
+// On a struck enemy: a gold flash, a sunburst and sparks.
+Actor Spell_Retribution_Hit {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_HitFlash", 0, 0, 0, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_HitRays", 0, 0, 0, 0, 0, 0, random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_Spark", 0, 0, 0, frandom(2.5, 6.0), 0, frandom(-1.5, 5.0), 0 + random(-12, 12), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_Spark", 0, 0, 0, frandom(2.5, 6.0), 0, frandom(-1.5, 5.0), 60 + random(-12, 12), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_Spark", 0, 0, 0, frandom(2.5, 6.0), 0, frandom(-1.5, 5.0), 120 + random(-12, 12), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_Spark", 0, 0, 0, frandom(2.5, 6.0), 0, frandom(-1.5, 5.0), 180 + random(-12, 12), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_Spark", 0, 0, 0, frandom(2.5, 6.0), 0, frandom(-1.5, 5.0), 240 + random(-12, 12), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_Retribution_Spark", 0, 0, 0, frandom(2.5, 6.0), 0, frandom(-1.5, 5.0), 300 + random(-12, 12), SXF_NOCHECKPOSITION)
+		Stop
+	}
+}
+
+Actor Spell_Retribution_HitFlash {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.75
+	Scale 0.3
+	States {
+		Spawn:
+			RTFL A 1 Bright A_SetScale(scalex * 1.15)
+			RTFL A 1 Bright A_FadeOut(0.18)
+		Loop
+	}
+}
+
+Actor Spell_Retribution_HitRays {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.85
+	Scale 0.14
+	States {
+		Spawn:
+			RTRY A 1 Bright A_SetScale(scalex + 0.045)
+			RTRY A 1 Bright A_SetScale(scalex + 0.03)
+			RTRY A 1 Bright A_SetScale(scalex + 0.02)
+		Hold:
+			RTRY A 1 Bright A_FadeOut(0.12)
+			TNT1 A 0 A_SetScale(scalex + 0.01)
+		Loop
+	}
+}
+
+Actor Spell_Retribution_Spark {
+	+NOINTERACTION
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 1.0
+	Scale 0.35
+	States {
+		Spawn:
+			RTSP A 1 Bright A_ChangeVelocity(velx * 0.9, vely * 0.9, velz - 0.5, CVF_REPLACE)
+			TNT1 A 0 A_FadeOut(0.045)
+		Loop
+	}
+}

@@ -349,3 +349,8 @@ THM5NUM
 	SpaceWidth 3
 }
 // GENERATED END
+
+DNDSMALL
+{
+	Template DSMFN%03d
+}

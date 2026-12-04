@@ -49,7 +49,7 @@ Object QuakeZombie
 
 Object QuakeZombieShotgun
 {
-	Frame QZOMF { Light RANGERATK }
+	Frame Q0D2F { Light RANGERATK }
 }
 
 flickerlight2 ENFLIGHT
@@ -63,7 +63,7 @@ flickerlight2 ENFLIGHT
 
 Object QuakeZombieChaingun
 {
-	Frame QZOMF { Light ENFLIGHT }
+	Frame Q0D3F { Light ENFLIGHT }
 }
 
 Object MrRobot
@@ -110,7 +110,7 @@ brightmap sprite BPOSF5
 
 object SMGGuy
 {
-    frame PDWPF { light RANGERATK }
+    frame Q0DIF { light RANGERATK }
 }
 
 BrightMap Sprite RFTRE1
@@ -200,7 +200,7 @@ object PistolZombie
 
 object SMGGuy
 {
-	frame PDWPF { light RANGERATK }
+	frame Q0DIF { light RANGERATK }
 }
 
 object ShotgunGuy2
@@ -600,12 +600,12 @@ Object PlasmaZombie
 }
 
 object ZombiePlasma {
-    frame PLSSA { light PLASMABALL }
-    frame PLSSB { light PLASMABALL }
+    frame Q0DRA { light PLASMABALL }
+    frame Q0DRB { light PLASMABALL }
 
-    frame PLSEA { light PLASMA_X1 }
-    frame PLSEB { light PLASMA_X2 }
-    frame PLSEC { light PLASMA_X2 }
-    frame PLSED { light PLASMA_X3 }
-    frame PLSEE { light PLASMA_X4 }
+    frame Q0DQA { light PLASMA_X1 }
+    frame Q0DQB { light PLASMA_X2 }
+    frame Q0DQC { light PLASMA_X2 }
+    frame Q0DQD { light PLASMA_X3 }
+    frame Q0DQE { light PLASMA_X4 }
 }

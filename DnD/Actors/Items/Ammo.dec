@@ -251,14 +251,13 @@ Actor Slot3AmmoBigSpawner : RandomSpawner replaces ShellBox {
 Actor Slot4AmmoContainer : Slot3AmmoContainer 16751 {
 	//$Category Ammunition
 	//$title Slot 4 Ammo Box
-	Translation "78:78=5:5", "125:126=108:109", "154:159=96:106"
 	inventory.pickupmessage "\ccAmmo pickup   : \c[Y5]Slot 4 Ammos\c-"
 	Radius 20
 	Height 16
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteAlways("DND Limited Respawn Item Init", 0)
-			AMMO A -1
+			Q0AD A -1
 		Stop
 		Pickup:
 			TNT1 A 0 A_JumpIf(1 == ACS_ExecuteWithResult(992, 0), "Failed")
@@ -390,7 +389,6 @@ Actor Cellpack2 : CustomInventory {
 Actor Slot6AmmoContainer : Slot3AmmoContainer 16753 {
 	//$Category Ammunition
 	//$title Slot 6 Ammo Box
-	Translation "238:238=197:197", "167:167=196:196"
 	inventory.pickupmessage "\ccAmmo pickup   : \c[Y5]Slot 6 Ammos\c-"
 	Radius 20
 	Height 16
@@ -398,7 +396,7 @@ Actor Slot6AmmoContainer : Slot3AmmoContainer 16753 {
 	{
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteAlways("DND Limited Respawn Item Init", 0)
-			UPGC A -1
+			Q0GF A -1
 		Stop
 		Pickup:
 			TNT1 A 0 A_JumpIf(1 == ACS_ExecuteWithResult(992, 3), "Failed")

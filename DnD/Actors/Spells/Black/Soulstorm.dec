@@ -44,13 +44,12 @@ Actor Spell_SoulstormSoul : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.8
 	Scale 0.5
-	Translation "0:255=%[0.00,0.00,0.00]:[1.30,0.55,1.15]"
 	+NOGRAVITY
 	States {
 		Spawn:
 			TNT1 A 0
 			TNT1 A 0 A_ChangeVelocity(4, 0, 1, CVF_RELATIVE | CVF_REPLACE)
-			SPIR ABABAB 3 Bright A_FadeOut(0.12)
+			Q0FY ABABAB 3 Bright A_FadeOut(0.12)
 		Stop
 	}
 }

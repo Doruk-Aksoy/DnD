@@ -1,3 +1,6 @@
+// On a monster: set while Divine Judgement's rank 5 core strike waits on its bleed roll.
+Actor DnD_JudgementCore : DnD_Info {}
+
 // Divine Judgement's sword. "DnD Divine Judgement FX" drops it, stands it on the floor and sets its stage through its
 // X scale for JdgSword.fp: 1 + k x 0.002, k 0..10 the runes flaring, 10..20 burning away.
 Actor Spell_DivineJudgement_Sword : DnD_SpecialFX {

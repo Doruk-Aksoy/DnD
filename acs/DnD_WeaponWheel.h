@@ -284,7 +284,7 @@ Script "DnD Create Weapon Wheel" (int pnum, int cleanup, int wantChange) CLIENTS
                 SetFont(Weapons_Data[k].icon);
                 HudMessage(s:"A";  HUDMSG_PLAIN, WHEEL_CENTRE_ID, -1, width, height, 0.0, 0.0);
                 
-                SetFont("SMALLFONT");
+                SetFont("DNDSMALL");
                 HudMessage(s:"\c[H9]", l:GetWeaponTag(k);  HUDMSG_PLAIN, RPGMENUINVENTORYID, -1, width, height + 28.1, 0.0);
             }
             else {

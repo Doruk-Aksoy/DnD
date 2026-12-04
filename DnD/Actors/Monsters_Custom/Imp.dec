@@ -413,18 +413,17 @@ actor DarkStrong {
     SeeSound "imp/attack"
     DeathSound "imp/shotx"
     Decal DoomImpScorch
-	Translation "192:193=48:51", "194:194=17:17", "195:199=171:175", "200:206=176:188", "207:241=45:46", "242:246=46:47"
     States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			DKB1 AB 4 Bright A_SpawnItemEx("DarkTail", 0, 0, 0, 0, 0, 0, 0, 128)
+			Q0B4 AB 4 Bright A_SpawnItemEx("DarkTail", 0, 0, 0, 0, 0, 0, 0, 128)
         Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx("PurpleParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAA 0 A_SpawnItemEx("ExplosionFX3", 0, 0, 0, frandom(-1, 1), frandom(-1, 1), frandom(-1, 1))
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			DKB1 CDE 4 Bright
+			Q0B4 CDE 4 Bright
         Stop
     }
 }
@@ -467,7 +466,6 @@ actor NetherDarkImp : DnD_BaseHybridMonster 21048 {
     MeleeSound "imp/melee"
     Obituary "%o was cursed by a dark imp."
     HitObituary "%o was touched by a dark imp."
-	Translation "16:49=112:122", "48:51=112:113", "160:167=112:119", "168:191=114:120", "197:206=160:166", "208:223=116:117", "232:235=116:119", "248:254=115:121"
 	Species "Imp"
 	BloodColor "Green"
 	Tag "Nether Dark Imp"
@@ -480,55 +478,55 @@ actor NetherDarkImp : DnD_BaseHybridMonster 21048 {
 		Goto SpawnSetup
 	
 		IdleState:
-			DRKV AB 10 A_Look
+			Q0CA AB 10 A_Look
 		Loop
 		SeeState:
-			DRKV AABBCCDD 3 Fast A_Chase
+			Q0CA AABBCCDD 3 Fast A_Chase
 		Goto See
 		MeleeState:
 			"####" "#" 0 A_JumpIfInventory("DnD_AttackLock", 1, "MeleeStateLocked")
-			DRKV IJ 8 Fast A_FaceTarget
-			DRKV K 6 Fast A_CustomComboAttack("InfernoBall", 32, 6 * random(1, 8), "imp/melee")
+			Q0CA IJ 8 Fast A_FaceTarget
+			Q0CA K 6 Fast A_CustomComboAttack("InfernoBall", 32, 6 * random(1, 8), "imp/melee")
 		Goto See
 		MissileState:
-			DRKV E 1 A_Jump (255, "Attack1", "Attack2")
+			Q0CA E 1 A_Jump (255, "Attack1", "Attack2")
 		Goto See
 		Attack1:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			DRKV EF 8 Fast A_FaceTarget
-			DRKV G 6 Fast A_CustomMissile ("NetherLightning", 32, 0, 0)
+			Q0CA EF 8 Fast A_FaceTarget
+			Q0CA G 6 Fast A_CustomMissile ("NetherLightning", 32, 0, 0)
 		Goto See
 		Attack2:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			DRKV IJ 8 Fast A_FaceTarget
-			DRKV K 6 Fast A_CustomMissile ("InfernoBall", 32, 0, 0)
+			Q0CA IJ 8 Fast A_FaceTarget
+			Q0CA K 6 Fast A_CustomMissile ("InfernoBall", 32, 0, 0)
 		Goto See
 		PainState:
-			DRKV H 2 Fast
-			DRKV H 2 Fast A_Pain
+			Q0CA H 2 Fast
+			Q0CA H 2 Fast A_Pain
 		Goto See
 		DeathState:
-			DRKV L 8
-			DRKV M 8 A_Scream
-			DRKV N 5
-			DRKV O 5 A_Fall
-			DRKV P -1
+			Q0CA L 8
+			Q0CA M 8 A_Scream
+			Q0CA N 5
+			Q0CA O 5 A_Fall
+			Q0CA P -1
 		Stop
 		XDeathState:
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Low_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			DRKV Q 5
-			DRKV R 5 A_XScream
+			Q0CA Q 5
+			Q0CA R 5 A_XScream
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Low_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			DRKV S 5
-			DRKV T 5 A_Fall
-			DRKV UVW 5
-			DRKV X -1
+			Q0CA S 5
+			Q0CA T 5 A_Fall
+			Q0CA UVW 5
+			Q0CA X -1
 		Stop	
 		RaiseState:
-			DRKV PO 8
-			DRKV NML 6
+			Q0CA PO 8
+			Q0CA NML 6
 		Goto See
 		MeleeStateLocked:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "MeleeStateBall")
@@ -536,14 +534,14 @@ actor NetherDarkImp : DnD_BaseHybridMonster 21048 {
 			"####" "#" 0 A_JumpIfTargetInsideMeleeRange("MeleeStateClaw")
 		Goto AttackReroll
 		MeleeStateClaw:
-			DRKV IJ 8 Fast A_FaceTarget
-			DRKV K 6 Fast A_CustomMeleeAttack(6 * random(1, 8), "imp/melee")
+			Q0CA IJ 8 Fast A_FaceTarget
+			Q0CA K 6 Fast A_CustomMeleeAttack(6 * random(1, 8), "imp/melee")
 		Goto See
 		MeleeStateBall:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			DRKV IJ 8 Fast A_FaceTarget
-			DRKV K 6 Fast A_CustomMissile("InfernoBall", 32)
+			Q0CA IJ 8 Fast A_FaceTarget
+			Q0CA K 6 Fast A_CustomMissile("InfernoBall", 32)
 		Goto See
     }
 }

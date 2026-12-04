@@ -103,11 +103,10 @@ Actor Spell_FireJetSide : DnD_SpellExplosive {
 Actor Spell_FireJet_Ember : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 1.0
-	Translation "0:255=%[0.25,0.04,0.0]:[2.0,1.25,0.4]"
 	States {
 		Spawn:
-			ACFX A 0 Bright NoDelay A_SetScale(frandom(0.3, 0.55))
-			ACFX ABCDE 3 Bright
+			Q0AC A 0 Bright NoDelay A_SetScale(frandom(0.3, 0.55))
+			Q0AC ABCDE 3 Bright
 		Stop
 	}
 }

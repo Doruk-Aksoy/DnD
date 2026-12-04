@@ -165,19 +165,18 @@ Actor SatyrMissile : BaronBall {
 	Stamina 1073741832
 	Scale 0.75
 	RenderStyle Add
-	Translation "193:201=160:167", "202:208=165:168"
 	Decal PlasmaScorchLower
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			ANFB ABC 3 Bright
+			Q0AG ABC 3 Bright
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx("OrangeParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAA 0 A_SpawnItemEx("ExplosionFX2", 0, 0, 0, frandom(-1, 1), frandom(-1, 1), frandom(-1, 1))
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			ANFB DEFG 3 Bright
+			Q0AG DEFG 3 Bright
 		Stop
 	}
 }
@@ -322,18 +321,17 @@ Actor HellWarriorBall {
 	SeeSound "imp/attack"
 	DeathSound "imp/shotx"
 	Decal BaronScorch
-	Translation "112:112=231:231", "113:119=161:167", "120:120=44:44", "121:121=78:79", "122:122=239:239", "123:126=5:8"
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			BAL7 AABB 2 Bright A_SpawnItem("HellWarriorBallTrail")
+			Q0AM AABB 2 Bright A_SpawnItem("HellWarriorBallTrail")
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx("YellowParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAA 0 A_CustomMissile("ExplosionFX9", 0, 0, random(0,360), 2, random(0,360))
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			BAL7 CDE 5 Bright
+			Q0AM CDE 5 Bright
 		Stop
 	}
 }
@@ -344,10 +342,9 @@ Actor HellWarriorBallTrail {
 	+NOGRAVITY
 	Renderstyle Add
 	Alpha 0.75
-	Translation "112:112=231:231", "113:119=161:167", "120:120=44:44", "121:121=78:79", "122:122=239:239", "123:126=5:8"
 	States {
 		Spawn:
-			BAL7 AB 2 Bright A_FadeOut(0.15)
+			Q0AM AB 2 Bright A_FadeOut(0.15)
 		Loop
 	}
 }
@@ -587,28 +584,26 @@ Actor HellsFuryBall {
 	Alpha 0.7
 	SeeSound "imp/attack"
 	DeathSound "imp/shotx"
-	Translation "112:122=175:188", "112:113=175:175", "123:123=44:44", "124:127=191:191"
 	Decal BaronScorch
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			BAL7 AABB 2 Bright A_SpawnItem("HellsFuryBallTrail")
+			Q0AN AABB 2 Bright A_SpawnItem("HellsFuryBallTrail")
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx("RedParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAA 0 A_SpawnItemEx("ExplosionFX8", 0, 0, 0, frandom(-1, 1), frandom(-1, 1), frandom(-1, 1))
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			BAL7 CDE 6 Bright
+			Q0AN CDE 6 Bright
 		Stop
 	}
 }
 
 Actor HellsFuryBallTrail : HellWarriorBallTrail {
-	Translation "112:122=175:188", "112:113=175:175", "123:123=44:44", "124:127=191:191"
 	States {
 		Spawn:
-			BAL7 AB 2 Bright A_FadeOut(0.15)
+			Q0AN AB 2 Bright A_FadeOut(0.15)
 		Loop
 	}
 }
@@ -845,7 +840,6 @@ Actor WarlordOfHell : DnD_BaseHybridMonster 21124 {
 	PainSound "warlord/pain" 
 	DeathSound "warlord/death" 
 	ActiveSound "warlord/active" 
-	Translation "1:2=8:0", "13:15=5:7", "48:64=90:110", "64:70=109:112", "70:83=5:10", "110:123=196:207", "80:111=80:111", "124:127=242:245", "128:141=102:111", "143:149=104:114", "142:143=5:5", "148:151=5:7"
 	Tag "Warlord of Hell"
 	States {
 		SetInfo:
@@ -853,70 +847,70 @@ Actor WarlordOfHell : DnD_BaseHybridMonster 21124 {
 		Goto SpawnSetup
 
 		IdleState:
-			BOS2 AB 10 A_Look 
+			Q0A3 AB 10 A_Look 
 		Loop 
 		SeeState: 
-			BOS2 AABBCCDD 4 Fast A_Chase 
+			Q0A3 AABBCCDD 4 Fast A_Chase 
 		Goto See
 		MeleeState:
 			"####" "#" 0 A_JumpIfInventory("DnD_AttackLock", 1, "MeleeStateLocked")
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 6 Fast A_CustomComboAttack("WarlordOfHellBall", 32, 10 * random(1, 8), "baron/melee")
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 6 Fast A_CustomComboAttack("WarlordOfHellBall", 32, 10 * random(1, 8), "baron/melee")
 		Goto See
 		MissileState: 
-			BOS2 E 0 A_JumpIfHealthLower(ACS_ExecuteWithResult(961, 7) / 3, "Missile3") 
-			BOS2 E 0 A_JumpIfHealthLower(2 * ACS_ExecuteWithResult(961, 7) / 3, "Missile2")
+			Q0A3 E 0 A_JumpIfHealthLower(ACS_ExecuteWithResult(961, 7) / 3, "Missile3") 
+			Q0A3 E 0 A_JumpIfHealthLower(2 * ACS_ExecuteWithResult(961, 7) / 3, "Missile2")
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0)
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0)
 		Goto See
 		Missile2:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 0 A_Custommissile("WarlordOfHellBall", 32, 0, 8) 
-			BOS2 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0)
-			BOS2 X 6 Fast A_FaceTarget 
-			BOS2 Y 6 Fast A_FaceTarget 
-			BOS2 R 0 A_Custommissile("WarlordOfHellBall", 32, 0, 0) 
-			BOS2 Z 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, -8)
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 0 A_Custommissile("WarlordOfHellBall", 32, 0, 8) 
+			Q0A3 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0)
+			Q0A3 X 6 Fast A_FaceTarget 
+			Q0A3 Y 6 Fast A_FaceTarget 
+			Q0A3 R 0 A_Custommissile("WarlordOfHellBall", 32, 0, 0) 
+			Q0A3 Z 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, -8)
 		Goto See 
 		Missile3:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 0 A_Custommissile("WarlordOfHellBall", 32, 0, -20) 
-			BOS2 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0) 
-			BOS2 X 6 Fast A_FaceTarget 
-			BOS2 Y 6 Fast A_FaceTarget 
-			BOS2 R 0 A_Custommissile("WarlordOfHellBall", 32, 0, 20) 
-			BOS2 Z 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0) 
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 0 A_Custommissile("WarlordOfHellBall", 32, 0, -12) 
-			BOS2 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 12) 
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 0 A_Custommissile("WarlordOfHellBall", 32, 0, -20) 
+			Q0A3 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0) 
+			Q0A3 X 6 Fast A_FaceTarget 
+			Q0A3 Y 6 Fast A_FaceTarget 
+			Q0A3 R 0 A_Custommissile("WarlordOfHellBall", 32, 0, 20) 
+			Q0A3 Z 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 0) 
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 0 A_Custommissile("WarlordOfHellBall", 32, 0, -12) 
+			Q0A3 G 6 Fast A_Custommissile("WarlordOfHellBall", 32, 0, 12) 
 		Goto See 
 		PainState: 
-			BOS2 H 5 Fast 
-			BOS2 H 5 Fast A_Pain 
+			Q0A3 H 5 Fast 
+			Q0A3 H 5 Fast A_Pain 
 		Goto See 
 		XDeathState:
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Medium", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
 		DeathState: 
-			BOS2 I 12 
-			BOS2 J 12 A_Scream 
-			BOS2 K 6
-			BOS2 K 6 A_Fall
-			BOS2 LMN 12 
-			BOS2 O -1 
+			Q0A3 I 12 
+			Q0A3 J 12 A_Scream 
+			Q0A3 K 6
+			Q0A3 K 6 A_Fall
+			Q0A3 LMN 12 
+			Q0A3 O -1 
 		Stop 	
 		RaiseState: 
-			BOS2 ONMLKJI 5 
+			Q0A3 ONMLKJI 5 
 		Goto See
 		MeleeStateLocked:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "MeleeStateBall")
@@ -924,16 +918,16 @@ Actor WarlordOfHell : DnD_BaseHybridMonster 21124 {
 			"####" "#" 0 A_JumpIfTargetInsideMeleeRange("MeleeStateClaw")
 		Goto AttackReroll
 		MeleeStateClaw:
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 6 Fast A_CustomMeleeAttack(10 * random(1, 8), "baron/melee")
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 6 Fast A_CustomMeleeAttack(10 * random(1, 8), "baron/melee")
 		Goto See
 		MeleeStateBall:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			BOS2 E 6 Fast A_FaceTarget 
-			BOS2 F 6 Fast A_FaceTarget 
-			BOS2 G 6 Fast A_CustomMissile("WarlordOfHellBall", 32)
+			Q0A3 E 6 Fast A_FaceTarget 
+			Q0A3 F 6 Fast A_FaceTarget 
+			Q0A3 G 6 Fast A_CustomMissile("WarlordOfHellBall", 32)
 		Goto See
 	} 
 }
@@ -949,19 +943,18 @@ Actor WarlordOfHellBall {
 	Damagetype "FireBlue"
 	Stamina 1073741856
 	Decal BaronScorch
-	Translation "111:123=197:207", "124:127=242:245"
 	+DONTBLAST
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			BAL7 AAAABBBB 1 Bright A_SpawnItem("WarlordBallTrail")
+			Q0AL AAAABBBB 1 Bright A_SpawnItem("WarlordBallTrail")
 		Loop
 		Death:
 			TNT1 A 0 A_SpawnItemEx("BlueParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 AAA 0 A_SpawnItemEx("ExplosionFX5", 0, 0, 0, frandom(-1, 1), frandom(-1, 1), frandom(-1, 1))
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			BAL7 CDE 6 Bright
+			Q0AL CDE 6 Bright
 		Stop
 	}
 }
@@ -974,16 +967,15 @@ Actor WarlordBallTrail {
 	Radius 2
 	Renderstyle Add
 	Alpha 0.75
-	Translation "111:123=197:207", "124:127=242:245"
 	States {
 		Spawn:
 			TNT1 A 0
 			TNT1 A 0 A_Jump(128, "Type2")
 		SpawnLoop:
-			BAL7 A 1 A_FadeOut(0.15)
+			Q0AL A 1 A_FadeOut(0.15)
 		Loop
 		Type2:
-			BAL7 B 1 A_FadeOut(0.15)
+			Q0AL B 1 A_FadeOut(0.15)
 		Loop
 	}
 }
@@ -1686,7 +1678,6 @@ Actor CyborgWarrior : DnD_BaseHybridMonster 21128 {
 
 Actor CyborgPlasma1 {
 	PROJECTILE
-	Translation "0:255=%[0.00,0.00,0.00]:[1.07,2.00,1.96]"
 	Height 8
 	Radius 4
 	Renderstyle Add
@@ -1703,12 +1694,12 @@ Actor CyborgPlasma1 {
 	States {
 		Spawn: 
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
-			BMIS A -1 Bright 
+			Q0A0 A -1 Bright 
 		Stop
 		Death:
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
 			TNT1 A 0 A_SpawnItemEx("BlueParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
-			IMFX QRSTUVW 3 Bright
+			Q0C3 QRSTUVW 3 Bright
 		stop
 	}
 }
@@ -1938,7 +1929,6 @@ Actor MoonSatyr : DnD_BaseHybridMonster 21130 {
 	Mass 640
     HitObituary "%o was mauled by a moon satyr."
 	Obituary "%o didn't notice the sky crashing on him, thanks to a moon satyr."
-	Translation "0:255=%[0.00,0.00,0.00]:[1.12,1.20,1.57]", "3:8=3:8", "16:47=16:47", "80:111=80:111", "168:191=168:191"
 	+ISMONSTER
 	+NODAMAGETHRUST
 	Species "HK"
@@ -1957,66 +1947,66 @@ Actor MoonSatyr : DnD_BaseHybridMonster 21130 {
 		Goto SpawnSetup
 	
 		IdleState:
-			STYR AB 10 A_Look
+			Q0F6 AB 10 A_Look
 		Loop
 		SeeState:
-			STYR AABBCCDD 3 Fast A_Chase
+			Q0F6 AABBCCDD 3 Fast A_Chase
 		Goto See
 		MeleeState:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			STYR E 2 Fast A_FaceTarget
+			Q0F6 E 2 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-1.6)
-			STYR E 3 Fast A_FaceTarget
+			Q0F6 E 3 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-2.0)
-			STYR F 2 Fast A_FaceTarget
+			Q0F6 F 2 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-2.4)
-			STYR F 3 Fast A_FaceTarget
+			Q0F6 F 3 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-2.8)
-			STYR G 5 Fast A_CustomMeleeAttack(random(26, 46), "baron/melee")
+			Q0F6 G 5 Fast A_CustomMeleeAttack(random(26, 46), "baron/melee")
 			TNT1 A 0 A_Stop
-			STYR P 2 Fast A_FaceTarget
+			Q0F6 P 2 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-1.6)
-			STYR P 3 Fast A_FaceTarget
+			Q0F6 P 3 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-2.0)
-			STYR Q 2 Fast A_FaceTarget
+			Q0F6 Q 2 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-2.4)
-			STYR Q 3 Fast A_FaceTarget
+			Q0F6 Q 3 Fast A_FaceTarget
 			TNT1 A 0 A_Recoil(-2.8)
-			STYR R 5 Fast A_CustomMeleeAttack(random(26, 46), "baron/melee")
+			Q0F6 R 5 Fast A_CustomMeleeAttack(random(26, 46), "baron/melee")
 		Goto See
 		MissileState:
 			TNT1 A 0 A_Jump(128, "Other")
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			STYR EF 4 Fast A_FaceTarget
-			STYR G 5 Fast A_CustomBulletAttack(0, 0, 1, 0, "MoonSatyrMeteorSpawner")
-			STYR GGGGGGGGG 4 Fast A_FaceTarget
+			Q0F6 EF 4 Fast A_FaceTarget
+			Q0F6 G 5 Fast A_CustomBulletAttack(0, 0, 1, 0, "MoonSatyrMeteorSpawner")
+			Q0F6 GGGGGGGGG 4 Fast A_FaceTarget
 		Goto See
 		Other:
 			"####" "#" 0 A_JumpIfInventory("DnD_SilenceTimer", 1, "AttackReroll")
 			"####" "#" 0 A_GiveInventory("DnD_CastingSpell", 1)
-			STYR PQ 4 Fast A_FaceTarget
-			STYR R 5 Fast A_CustomBulletAttack(0, 0, 1, 0, "MoonSatyrMeteorSpawner")
-			STYR RRRRRRRRR 4 Fast A_FaceTarget
+			Q0F6 PQ 4 Fast A_FaceTarget
+			Q0F6 R 5 Fast A_CustomBulletAttack(0, 0, 1, 0, "MoonSatyrMeteorSpawner")
+			Q0F6 RRRRRRRRR 4 Fast A_FaceTarget
 		Goto See
 		PainState:
-			STYR H 3 Fast
-			STYR H 3 Fast A_Pain
+			Q0F6 H 3 Fast
+			Q0F6 H 3 Fast A_Pain
 		Goto See
 		XDeathState:
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Medium", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
 		DeathState:
-			STYR I 5
-			STYR J 5 A_Scream
-			STYR K 6
-			STYR L 7 A_Fall
-			STYR M 4
-			STYR N 4
-			STYR O -1
+			Q0F6 I 5
+			Q0F6 J 5 A_Scream
+			Q0F6 K 6
+			Q0F6 L 7 A_Fall
+			Q0F6 M 4
+			Q0F6 N 4
+			Q0F6 O -1
 		Stop
 		RaiseState:
-			STYR ONMLKJI 8
+			Q0F6 ONMLKJI 8
 		Goto See
     }
 }

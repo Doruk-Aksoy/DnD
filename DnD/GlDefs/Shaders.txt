@@ -2658,3 +2658,63 @@ HardwareShader ATSHOCK {
 	Shader "GLDefs/Shaders/ArcShock.fp"
 	Speed 1.0
 }
+
+// Arcane Comet's mark: ACMARK.png is the rune strip (Disintegrate's DGRING bytes), its own copy for this shader.
+HardwareShader ACMARK {
+	Shader "GLDefs/Shaders/ArcCometMark.fp"
+	Speed 1.0
+}
+
+// Arcane Comet's head: Arcane Bolt's (ARCBOLT.png bytes) in pink.
+HardwareShader ACHEAD {
+	Shader "GLDefs/Shaders/ArcCometHead.fp"
+	Speed 1.0
+}
+
+// Arcane Comet's meteorite and thrown crags: ACROCK.png is Shrapnel's rock (SHRAPNEL.png bytes).
+HardwareShader ACROCK {
+	Shader "GLDefs/Shaders/ArcMeteor.fp"
+	Speed 1.0
+}
+
+// Arcane Comet's blast ring.
+HardwareShader ACSHOCK {
+	Shader "GLDefs/Shaders/ArcCometShock.fp"
+	Speed 1.0
+}
+
+// Arcane Comet's burning zone.
+HardwareShader ACZONE {
+	Shader "GLDefs/Shaders/ArcCometZone.fp"
+	Speed 1.0
+}
+
+// Temporal Rift's clock face: a rim, ticks and two hands turning backwards.
+HardwareShader RFCLOCK {
+	Shader "GLDefs/Shaders/RiftClock.fp"
+	Speed 1.0
+}
+
+// Temporal Rift's trip back on the caster's own screen (HUD image RFVIG): edge glow, streaks rushing in, a clock ring.
+HardwareShader RFVIG {
+	Shader "GLDefs/Shaders/RiftVignette.fp"
+	Speed 1.0
+}
+
+// Retribution's hammer (RETHAMR.md3): steel lit per facet, gilding, the engraved sunburst glowing outward, a gold rim.
+HardwareShader RTHAMR {
+	Shader "GLDefs/Shaders/RetHammer.fp"
+	Speed 1.0
+}
+
+// The caster's own hammers: RTHAMR's bytes under their own name (a skin takes one shader), drawn as a ghost.
+HardwareShader RTHAMRG {
+	Shader "GLDefs/Shaders/RetHammerGhost.fp"
+	Speed 1.0
+}
+
+// Shadow Split's pool: thin violet tendrils curling in toward its feet (SDPOOL holds the noise).
+HardwareShader SDPOOL {
+	Shader "GLDefs/Shaders/ShadowPool.fp"
+	Speed 1.0
+}

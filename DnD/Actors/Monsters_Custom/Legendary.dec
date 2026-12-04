@@ -1330,12 +1330,11 @@ Actor TorrasqueDeflectFX {
 	+CLIENTSIDEONLY
 	Renderstyle Add
 	Alpha 0.125
-	Translation "112:127=80:111"
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay A_PlaySound("Torrasque/Deflect")
-			R075 ABCDEFGH 1 BRIGHT A_FadeIn(0.075)
-			R075 IJKLMNOP 1 BRIGHT A_FadeOut(0.05)
+			Q0EB ABCDEFGH 1 BRIGHT A_FadeIn(0.075)
+			Q0EB IJKLMNOP 1 BRIGHT A_FadeOut(0.05)
 		Stop
 	}
 }

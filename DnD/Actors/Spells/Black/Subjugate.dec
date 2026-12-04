@@ -21,5 +21,11 @@ Actor SubjugateFXMarker : DnD_AttachedFXBase {
 
 // The ring drawn round the target from rank 5, in pale violet sparks.
 Actor SubjugateAreaMarkerFX : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[1.20,0.90,1.80]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FI A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }

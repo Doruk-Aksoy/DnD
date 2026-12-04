@@ -110,14 +110,8 @@ void ResetInvestments(int pnum) {
 	}
 }
 
-int GetResearchDropRate(int pnum, int res_id, bool wantFixed = false) {
-	int temp = ResearchInvestments[pnum][res_id];
-	if(wantFixed) {
-		if(temp)
-			return temp * 2.0;
-		return 1.0 / MAX_RESEARCHES;
-	}
-	return temp * 2;
+int GetResearchDropRate(int pnum, int res_id) {
+	return ResearchInvestments[pnum][res_id] * 2;
 }
 
 enum {
@@ -175,6 +169,28 @@ int CheckActorResearchStatus(int tid, int res_id) {
 			return RES_KNOWN;
 	}
 	return RES_NA;
+}
+
+// Found or researched bits of one 31-bit research set (0-based) on an actor.
+int GetActorResearchKnownBits(int tid, int set) {
+	switch(set) {
+		case 0:
+		return CheckActorInventory(tid, "Research_Discovered_1") | CheckActorInventory(tid, "Research_Done_1");
+		case 1:
+		return CheckActorInventory(tid, "Research_Discovered_2") | CheckActorInventory(tid, "Research_Done_2");
+	}
+	return CheckActorInventory(tid, "Research_Discovered_3") | CheckActorInventory(tid, "Research_Done_3");
+}
+
+// The activator's own copy: CheckActorInventory does not read tid 0 as the activator.
+int GetResearchKnownBits(int set) {
+	switch(set) {
+		case 0:
+		return CheckInventory("Research_Discovered_1") | CheckInventory("Research_Done_1");
+		case 1:
+		return CheckInventory("Research_Discovered_2") | CheckInventory("Research_Done_2");
+	}
+	return CheckInventory("Research_Discovered_3") | CheckInventory("Research_Done_3");
 }
 
 void GiveResearch(int res_id, bool fancy) {

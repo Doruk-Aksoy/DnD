@@ -99,3 +99,6 @@ Actor Spell_EnergArmor_Spark : DnD_SpecialFX {
 		Loop
 	}
 }
+
+// On a player: Energized Armor's recast ticket.
+Actor DnD_EnergArmorTicket : DnD_Info {}

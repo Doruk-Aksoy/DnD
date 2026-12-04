@@ -127,11 +127,10 @@ Actor Spell_DeathKnight_BlockFX : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 0.45
-	Translation "0:255=%[0.00,0.00,0.00]:[1.40,1.20,1.00]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 2 Bright
+			Q0BO GHIJKL 2 Bright
 		Stop
 	}
 }

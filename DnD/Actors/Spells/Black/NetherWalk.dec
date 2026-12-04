@@ -3,12 +3,11 @@ Actor Spell_NetherWalk_Shade : DnD_SpecialFX {
 	RenderStyle Translucent
 	Alpha 0.6
 	Scale 0.5
-	Translation "0:255=%[0.00,0.00,0.00]:[0.45,0.30,0.70]"
 	+NOGRAVITY
 	States {
 		Spawn:
 			TNT1 A 0
-			D5FX GHIJKL 3 A_FadeOut(0.08)
+			Q0BU GHIJKL 3 A_FadeOut(0.08)
 		Stop
 	}
 }
@@ -19,18 +18,23 @@ Actor Spell_NetherWalk_Puff : Spell_NetherWalk_Shade {
 }
 
 Actor Spell_NetherWalk_Ring : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[0.90,0.40,1.60]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FF A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }
 
 Actor Spell_NetherWalk_Burst : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 1.2
-	Translation "0:255=%[0.00,0.00,0.00]:[0.90,0.40,1.60]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 3 Bright
+			Q0BM GHIJKL 3 Bright
 		Stop
 	}
 }
@@ -113,11 +117,10 @@ Actor Spell_NetherWalk_Flash : Spell_NetherWalk_Burst {
 Actor Spell_NetherWalk_Void : Spell_NetherWalk_Shade {
 	Alpha 0.75
 	Scale 1.3
-	Translation "0:255=%[0.00,0.00,0.00]:[0.12,0.04,0.22]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D5FX GHIJKL 4 A_FadeOut(0.05)
+			Q0BT GHIJKL 4 A_FadeOut(0.05)
 		Stop
 	}
 }

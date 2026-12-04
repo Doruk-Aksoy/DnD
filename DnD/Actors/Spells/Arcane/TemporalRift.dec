@@ -1,0 +1,505 @@
+// Temporal Rift's looks (acs: "DnD Temporal Rift", "DnD Rift After FX", "DnD Rift Arrive FX", DrawRiftVignette).
+
+// On the caster while the trip back plays: its own screen shows the rewind (DrawRiftVignette). Dropped at a map change.
+Actor DnD_RiftTravel : DnD_Boolean {
+	Inventory.InterHubAmount 0
+}
+
+// The echo: where a recast would send the caster, in its class's sprite (Spell_TemporalRift_Echo<DnD_Character>).
+// A server actor the rift moves; it walks while it glides and hides with a player right on it (the caster's own eye).
+Actor Spell_TemporalRift_Echo {
+	+NOINTERACTION
+	+NOGRAVITY
+	+NOBLOCKMAP
+	+NOTONAUTOMAP
+	+DONTSPLASH
+	RenderStyle Add
+	Alpha 0.45
+}
+
+// An afterimage of the trip back (Spell_TemporalRift_After<DnD_Character>), fading where it was left.
+Actor Spell_TemporalRift_After : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.55
+}
+
+Actor Spell_TemporalRift_Echo1 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0B7 A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0B7 A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0B7 B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0B7 C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0B7 D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After1 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0B7 F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo2 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0DN A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0DN A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0DN B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0DN C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0DN D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After2 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0DN F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo3 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0DX A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0DX A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0DX B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0DX C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0DX D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After3 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0DX F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo4 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0AW A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0AW A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0AW B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0AW C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0AW D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After4 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0AW F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo5 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0DD A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0DD A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0DD B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0DD C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0DD D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After5 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0DD F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo6 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0DT A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0DT A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0DT B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0DT C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0DT D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After6 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0DT F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo7 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0AR A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0AR A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0AR B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0AR C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0AR D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After7 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0AR F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Echo8 : Spell_TemporalRift_Echo {
+	States {
+		Spawn:
+			TNT1 A 0
+		Idle:
+			TNT1 A 0 A_JumpIf(velx != 0 || vely != 0, "Walk")
+			TNT1 A 0 A_CheckRange(40, "IdleShow")
+			TNT1 A 1
+		Loop
+		IdleShow:
+			Q0CC A 1 Bright
+		Goto Idle
+		Walk:
+			TNT1 A 0 A_CheckRange(40, "WalkA")
+			TNT1 A 4
+		Goto Walk2
+		WalkA:
+			Q0CC A 4 Bright
+		Goto Walk2
+		Walk2:
+			TNT1 A 0 A_CheckRange(40, "WalkB")
+			TNT1 A 4
+		Goto Walk3
+		WalkB:
+			Q0CC B 4 Bright
+		Goto Walk3
+		Walk3:
+			TNT1 A 0 A_CheckRange(40, "WalkC")
+			TNT1 A 4
+		Goto Walk4
+		WalkC:
+			Q0CC C 4 Bright
+		Goto Walk4
+		Walk4:
+			TNT1 A 0 A_CheckRange(40, "WalkD")
+			TNT1 A 4
+		Goto Idle
+		WalkD:
+			Q0CC D 4 Bright
+		Goto Idle
+	}
+}
+
+Actor Spell_TemporalRift_After8 : Spell_TemporalRift_After {
+	States {
+		Spawn:
+			Q0CC F 1 Bright A_FadeOut(0.045)
+		Loop
+	}
+}
+
+// The clock under the echo (flat2, RFCLOCK, RiftClock.fp: hands turning backwards); moved with it, fading in.
+Actor Spell_TemporalRift_Clock {
+	+NOINTERACTION
+	+NOGRAVITY
+	+NOBLOCKMAP
+	+NOTONAUTOMAP
+	+DONTSPLASH
+	RenderStyle Add
+	Alpha 0
+	Scale 2.048
+	States {
+		Spawn:
+			TNT1 A 0
+		FadeIn:
+			RFCK A 1 Bright A_FadeIn(0.08)
+			TNT1 A 0 A_JumpIf(alpha < 0.85, "FadeIn")
+		Hold:
+			RFCK A -1 Bright
+		Stop
+	}
+}
+
+// Landing: the clock flashing out where the echo stood, and motes.
+Actor Spell_TemporalRift_ClockOut : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 0.85
+	Scale 2.048
+	States {
+		Spawn:
+			RFCK A 1 Bright A_SetScale(scalex * 1.12)
+			TNT1 A 0 A_FadeOut(0.12)
+		Loop
+	}
+}
+
+Actor Spell_TemporalRift_Burst : DnD_SpecialFX {
+	+NOGRAVITY
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_ClockOut", 0, 0, 1, 0, 0, 0, 0, SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+			TNT1 A 0 A_SpawnItemEx("Spell_TemporalRift_Mote", frandom(4, 20), 0, frandom(4, 50), frandom(0.5, 2), 0, frandom(0.5, 2), random(0, 359), SXF_NOCHECKPOSITION)
+		Stop
+	}
+}
+
+Actor Spell_TemporalRift_Mote : DnD_SpecialFX {
+	+NOGRAVITY
+	RenderStyle Add
+	Alpha 1.0
+	Scale 0.7
+	States {
+		Spawn:
+			RFMT A 1 Bright A_FadeOut(0.04)
+		Loop
+	}
+}

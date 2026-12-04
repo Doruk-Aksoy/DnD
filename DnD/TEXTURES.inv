@@ -206,6 +206,13 @@ Graphic "HLMICO8", 17, 26
 	Patch "HLMICO8", 2, 2
 }
 
+Graphic "HLMICO10", 131, 75
+{
+	XScale 4.4
+	YScale 4.4
+	Patch "HLMICO10", 0, 0
+}
+
 Graphic "FLS1D0", 14, 25
 {
 	XScale 0.8

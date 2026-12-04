@@ -52,16 +52,20 @@ Actor Spell_CorpseRise : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.85
 	Scale 0.8
-	Translation "0:255=%[0.00,0.00,0.00]:[1.30,0.10,0.35]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 3 Bright
+			Q0BN GHIJKL 3 Bright
 		Stop
 	}
 }
 
 // A corpse laid by Desecrate: the same burst in a sickly green.
 Actor Spell_CorpseRiseGreen : Spell_CorpseRise {
-	Translation "0:255=%[0.00,0.00,0.00]:[0.45,1.30,0.30]"
+	States {
+		Spawn:
+			TNT1 A 0
+			Q0BI GHIJKL 3 Bright
+		Stop
+	}
 }

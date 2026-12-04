@@ -452,6 +452,7 @@ enum {
 	DND_PLAYERFX_ETHEREAL,
 	DND_PLAYERFX_DISINTEGRATE,
 	DND_PLAYERFX_DISINTEGRATERAY,
+	DND_PLAYERFX_BARRAGE,
 	DND_PLAYERFX_COUNT
 };
 
@@ -491,6 +492,7 @@ str GetPlayerAttachmentMarker(int which) {
 		case DND_PLAYERFX_ETHEREAL: return "DnD_EtherealActive";
 		case DND_PLAYERFX_DISINTEGRATE: return "DnD_DisintegrateActive";
 		case DND_PLAYERFX_DISINTEGRATERAY: return "DnD_DisintegrateRayActive";
+		case DND_PLAYERFX_BARRAGE: return "DnD_BarrageActive";
 	}
 	return "";
 }
@@ -526,6 +528,7 @@ str GetPlayerAttachmentSpawner(int which) {
 		case DND_PLAYERFX_ETHEREAL: return "Spell_Ethereal_FXSpawner";
 		case DND_PLAYERFX_DISINTEGRATE: return "Spell_Disintegrate_FXSpawner";
 		case DND_PLAYERFX_DISINTEGRATERAY: return "Spell_DisintegrateRay_FXSpawner";
+		case DND_PLAYERFX_BARRAGE: return "Spell_ArcaneBarrage_FXSpawner";
 	}
 	return "";
 }
@@ -560,6 +563,7 @@ str GetPlayerAttachmentFX(int which) {
 		case DND_PLAYERFX_ETHEREAL: return "Spell_EtherealFX";
 		case DND_PLAYERFX_DISINTEGRATE: return "Spell_DisintegrateFX";
 		case DND_PLAYERFX_DISINTEGRATERAY: return "Spell_DisintegrateRayFX";
+		case DND_PLAYERFX_BARRAGE: return "Spell_ArcaneBarrageFX";
 	}
 	return "";
 }
@@ -581,7 +585,7 @@ bool IsFixedSizeAttachment(int which) {
 		(which >= DND_PLAYERFX_HOLYPRAYERSAURA && which <= DND_PLAYERFX_CONVICTIONAURA) || which == DND_PLAYERFX_INVIGORATE ||
 		which == DND_PLAYERFX_ENCHANTWEAPON || which == DND_PLAYERFX_ENERGARMOR ||
 		which == DND_PLAYERFX_RIGHTEOUSCAUSE || which == DND_PLAYERFX_ASCENSION ||
-		which == DND_PLAYERFX_ETHEREAL || which == DND_PLAYERFX_DISINTEGRATE || which == DND_PLAYERFX_DISINTEGRATERAY;
+		which == DND_PLAYERFX_ETHEREAL || which == DND_PLAYERFX_DISINTEGRATE || which == DND_PLAYERFX_DISINTEGRATERAY || which == DND_PLAYERFX_BARRAGE;
 }
 
 // Polled by the aura rings: dnd_hideauras hides them on this machine alone.

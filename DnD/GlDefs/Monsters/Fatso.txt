@@ -106,7 +106,19 @@ Map "graphics/brightmaps/BMHPALA1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYA1
+{
+Map "graphics/brightmaps/BMHPALA1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALA2
+{
+Map "graphics/brightmaps/BMHPALA2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYA2
 {
 Map "graphics/brightmaps/BMHPALA2.png"
 DisableFullBright
@@ -118,7 +130,19 @@ Map "graphics/brightmaps/BMHPALA3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYA3
+{
+Map "graphics/brightmaps/BMHPALA3.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALA8
+{
+Map "graphics/brightmaps/BMHPALA8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYA8
 {
 Map "graphics/brightmaps/BMHPALA8.png"
 DisableFullBright
@@ -130,7 +154,19 @@ Map "graphics/brightmaps/BMHPALB1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYB1
+{
+Map "graphics/brightmaps/BMHPALB1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALB2
+{
+Map "graphics/brightmaps/BMHPALB2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYB2
 {
 Map "graphics/brightmaps/BMHPALB2.png"
 DisableFullBright
@@ -142,7 +178,19 @@ Map "graphics/brightmaps/BMHPALB3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYB3
+{
+Map "graphics/brightmaps/BMHPALB3.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALB7
+{
+Map "graphics/brightmaps/BMHPALB7.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYB7
 {
 Map "graphics/brightmaps/BMHPALB7.png"
 DisableFullBright
@@ -154,7 +202,19 @@ Map "graphics/brightmaps/BMHPALB8.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYB8
+{
+Map "graphics/brightmaps/BMHPALB8.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALC1
+{
+Map "graphics/brightmaps/BMHPALC1.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYC1
 {
 Map "graphics/brightmaps/BMHPALC1.png"
 DisableFullBright
@@ -166,7 +226,19 @@ Map "graphics/brightmaps/BMHPALC2.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYC2
+{
+Map "graphics/brightmaps/BMHPALC2.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALC3
+{
+Map "graphics/brightmaps/BMHPALC3.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYC3
 {
 Map "graphics/brightmaps/BMHPALC3.png"
 DisableFullBright
@@ -178,7 +250,19 @@ Map "graphics/brightmaps/BMHPALC8.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYC8
+{
+Map "graphics/brightmaps/BMHPALC8.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALD1
+{
+Map "graphics/brightmaps/BMHPALD1.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYD1
 {
 Map "graphics/brightmaps/BMHPALD1.png"
 DisableFullBright
@@ -190,13 +274,31 @@ Map "graphics/brightmaps/BMHPALD2.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYD2
+{
+Map "graphics/brightmaps/BMHPALD2.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALD3
 {
 Map "graphics/brightmaps/BMHPALD3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYD3
+{
+Map "graphics/brightmaps/BMHPALD3.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALD8
+{
+Map "graphics/brightmaps/BMHPALD8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYD8
 {
 Map "graphics/brightmaps/BMHPALD8.png"
 DisableFullBright
@@ -304,7 +406,19 @@ Map "graphics/brightmaps/BMHPALI1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYI1
+{
+Map "graphics/brightmaps/BMHPALI1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALI2
+{
+Map "graphics/brightmaps/BMHPALI2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYI2
 {
 Map "graphics/brightmaps/BMHPALI2.png"
 DisableFullBright
@@ -316,7 +430,19 @@ Map "graphics/brightmaps/BMHPALI3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYI3
+{
+Map "graphics/brightmaps/BMHPALI3.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALI8
+{
+Map "graphics/brightmaps/BMHPALI8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYI8
 {
 Map "graphics/brightmaps/BMHPALI8.png"
 DisableFullBright
@@ -328,7 +454,19 @@ Map "graphics/brightmaps/BMHPALJ1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYJ1
+{
+Map "graphics/brightmaps/BMHPALJ1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALJ2
+{
+Map "graphics/brightmaps/BMHPALJ2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYJ2
 {
 Map "graphics/brightmaps/BMHPALJ2.png"
 DisableFullBright
@@ -340,7 +478,19 @@ Map "graphics/brightmaps/BMHPALJ3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYJ3
+{
+Map "graphics/brightmaps/BMHPALJ3.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALJ4
+{
+Map "graphics/brightmaps/BMHPALJ4.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYJ4
 {
 Map "graphics/brightmaps/BMHPALJ4.png"
 DisableFullBright
@@ -352,7 +502,19 @@ Map "graphics/brightmaps/BMHPALJ5.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYJ5
+{
+Map "graphics/brightmaps/BMHPALJ5.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALJ6
+{
+Map "graphics/brightmaps/BMHPALJ6.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYJ6
 {
 Map "graphics/brightmaps/BMHPALJ6.png"
 DisableFullBright
@@ -364,7 +526,19 @@ Map "graphics/brightmaps/BMHPALJ7.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYJ7
+{
+Map "graphics/brightmaps/BMHPALJ7.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALJ8
+{
+Map "graphics/brightmaps/BMHPALJ8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYJ8
 {
 Map "graphics/brightmaps/BMHPALJ8.png"
 DisableFullBright
@@ -430,7 +604,19 @@ Map "graphics/brightmaps/BMHPALM1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYM1
+{
+Map "graphics/brightmaps/BMHPALM1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALM2
+{
+Map "graphics/brightmaps/BMHPALM2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYM2
 {
 Map "graphics/brightmaps/BMHPALM2.png"
 DisableFullBright
@@ -442,7 +628,19 @@ Map "graphics/brightmaps/BMHPALM3.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYM3
+{
+Map "graphics/brightmaps/BMHPALM3.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALM8
+{
+Map "graphics/brightmaps/BMHPALM8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYM8
 {
 Map "graphics/brightmaps/BMHPALM8.png"
 DisableFullBright
@@ -454,7 +652,19 @@ Map "graphics/brightmaps/BMHPALN1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYN1
+{
+Map "graphics/brightmaps/BMHPALN1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALN2
+{
+Map "graphics/brightmaps/BMHPALN2.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYN2
 {
 Map "graphics/brightmaps/BMHPALN2.png"
 DisableFullBright
@@ -466,7 +676,19 @@ Map "graphics/brightmaps/BMHPALN8.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYN8
+{
+Map "graphics/brightmaps/BMHPALN8.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALO1
+{
+Map "graphics/brightmaps/BMHPALO1.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYO1
 {
 Map "graphics/brightmaps/BMHPALO1.png"
 DisableFullBright
@@ -478,7 +700,19 @@ Map "graphics/brightmaps/BMHPALO2.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYO2
+{
+Map "graphics/brightmaps/BMHPALO2.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALO8
+{
+Map "graphics/brightmaps/BMHPALO8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYO8
 {
 Map "graphics/brightmaps/BMHPALO8.png"
 DisableFullBright
@@ -490,7 +724,19 @@ Map "graphics/brightmaps/BMHPALP1.png"
 DisableFullBright
 }
 
+BrightMap Sprite Q0CYP1
+{
+Map "graphics/brightmaps/BMHPALP1.png"
+DisableFullBright
+}
+
 BrightMap Sprite HPALP8
+{
+Map "graphics/brightmaps/BMHPALP8.png"
+DisableFullBright
+}
+
+BrightMap Sprite Q0CYP8
 {
 Map "graphics/brightmaps/BMHPALP8.png"
 DisableFullBright
@@ -927,20 +1173,20 @@ pointlight AbominationLight6 {
 }
 
 object AbominationShot1 {
-	frame HIB1A { light AbominationLight2 }
-	frame HIB1B { light AbominationLight2 }
+	frame Q0CUA { light AbominationLight2 }
+	frame Q0CUB { light AbominationLight2 }
 	
-	frame HIB1C { light AbominationLight3 }
-	frame HIB1D { light AbominationLight3 }
-	frame HIB1E { light AbominationLight4 }
-	frame HIB1F { light AbominationLight4 }
-	frame HIB1G { light AbominationLight5 }
+	frame Q0CUC { light AbominationLight3 }
+	frame Q0CUD { light AbominationLight3 }
+	frame Q0CUE { light AbominationLight4 }
+	frame Q0CUF { light AbominationLight4 }
+	frame Q0CUG { light AbominationLight5 }
 }
 
 object AbominationShot2 {
-	frame BMIS { light AbominationLight2 }
+	frame Q0A1 { light AbominationLight2 }
 	
-	frame IMFX { light AbominationLight6 }
+	frame Q0C4 { light AbominationLight6 }
 }
 
 flickerlight CRSDRDTH1

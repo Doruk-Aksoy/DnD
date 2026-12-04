@@ -52,7 +52,8 @@ enum {
 	HELMS_CRUSADER,
 	HELMS_TACTICAL,
 	HELMS_ROBE,
-	HELMS_ELDER
+	HELMS_ELDER,
+	HELMS_SEER
 };
 #define BODYARMORS_BEGIN BODYARMOR_GREEN
 #define BODYARMORS_REGULAREND BODYARMOR_TANGLEDRIBCAGE
@@ -60,7 +61,10 @@ enum {
 
 #define BOOTS_END BOOTS_WARRIORSABATON
 
-#define HELMS_END HELMS_ELDER
+#define HELMS_END HELMS_SEER
+
+// item level a Seer's Circlet needs to roll
+#define HELM_SEER_DROPLVL 30
 
 void SetupArmorDropWeights() {
 	// Body Armors
@@ -110,6 +114,7 @@ void SetupArmorDropWeights() {
 	SET_ITEM_WEIGHT(DND_DROPPEDITEM_HELM, HELMS_TACTICAL, 28);
 	SET_ITEM_WEIGHT(DND_DROPPEDITEM_HELM, HELMS_ROBE, 20);
 	SET_ITEM_WEIGHT(DND_DROPPEDITEM_HELM, HELMS_ELDER, 1);
+	SET_ITEM_WEIGHT(DND_DROPPEDITEM_HELM, HELMS_SEER, 12);
 }
 
 #define DND_BODYARMOR_BASEWIDTH 2
@@ -246,25 +251,23 @@ int ConstructBootDataOnField(int item_pos, int item_tier) {
 	return res;
 }
 
-int ConstructHelmDataOnField(int item_pos, int item_tier, int helm = -1) {
-    // decide what type of armor to spawn here -- droppers have tiers not equal to zero, so they can determine some easy armors to drop
-	int i;
-	int res = 0;
-	if(helm == -1) {
+// a weighted helm base, rerolled while it is one the item level cannot carry yet
+int PickHelmBase(int ilvl) {
+	int i, res;
+	do {
 		res = random(1, MAX_HELM_WEIGHT);
-		for(i = 0; i <= HELMS_END; ++i) {
-			if(res <= ItemDropWeights[DND_DROPPEDITEM_HELM][i]) {
-				res = i;
-				break;
-			}
-		}
-	}
-	else
-		res = helm;
+		for(i = 0; i < HELMS_END && res > ItemDropWeights[DND_DROPPEDITEM_HELM][i]; ++i);
+	} while(i == HELMS_SEER && ilvl < HELM_SEER_DROPLVL);
+	return i;
+}
 
-	//res = HELMS_ELDER;
-
+int ConstructHelmDataOnField(int item_pos, int item_tier, int helm = -1) {
+	int i;
 	item_tier = Min(item_tier, GetItemLevelCap());
+
+	int res = helm;
+	if(helm == -1)
+		res = PickHelmBase(item_tier);
 
 	auto item = GetFieldItem(item_pos);
 
@@ -431,7 +434,7 @@ Script "DnD Armor Message" (int id, int type) CLIENTSIDE {
 
 Script "DnD Drop Random Basic Armor" (int higher_tier, int dont_remove) {
 	// wait for the setup phase to finish
-	while(!isSetupComplete(SETUP_STATE1, SETUP_ITEMTABLES) || !IsSetupComplete(SETUP_STATE1, SETUP_PLAYERINFO_MINMAXLEVELS) || IsSetupComplete(SETUP_STATE1, SETUP_PLAYERDATAFINISHED))
+	while(!isSetupComplete(SETUP_STATE1, SETUP_ITEMTABLES) || !PlayerLevelInfoReady() || IsSetupComplete(SETUP_STATE1, SETUP_PLAYERDATAFINISHED))
 		Delay(const:TICRATE);
 
 	Delay(const:HALF_TICRATE);

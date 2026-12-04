@@ -84,7 +84,7 @@ server noarchive int dnd_monster_rewardscalepercent = 5;
 server noarchive float dnd_uniquemonster_spawnchance = 0.175;
 
 server noarchive float dnd_monster_variation_factor = 1.5;
-server noarchive float dnd_researchdroprate = 0.005;
+server noarchive float dnd_researchdroprate = 0.5;
 
 server noarchive float dnd_lingertime = 180;
 user bool dnd_hideauras = false;

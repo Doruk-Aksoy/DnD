@@ -1610,7 +1610,6 @@ ACTOR Ophidian : DnD_BaseRangedMonster 21168 {
 Actor OphidianDamageMarker {
 	Renderstyle Add
 	Scale 0.5
-	Translation "112:127=%[0.00,0.00,0.00]:[1.73,1.14,0.54]"
 	const int t = 6;
 	const float s = 0.5 / 12;
 	var int user_count;
@@ -1621,10 +1620,10 @@ Actor OphidianDamageMarker {
 			TNT1 A 0 NoDelay A_SetUserVar("user_count", 0)
 		SpawnLoop:
 			TNT1 A 0 A_JumpIf(user_count >= t, "Finish")
-			R075 P 2 Fast Bright A_Warp(AAPTR_TARGET, 16, -8, 44, 0, WARPF_INTERPOLATE)
+			Q0EA P 2 Fast Bright A_Warp(AAPTR_TARGET, 16, -8, 44, 0, WARPF_INTERPOLATE)
 			TNT1 A 0 A_JumpIfInTargetInventory("BlindCancelledSignal", 1, "Finish")
 			TNT1 A 0 A_SetScale(scalex - s, scaley - s)
-			R075 P 2 Fast Bright A_Warp(AAPTR_TARGET, 16, -8, 44, 0, WARPF_INTERPOLATE)
+			Q0EA P 2 Fast Bright A_Warp(AAPTR_TARGET, 16, -8, 44, 0, WARPF_INTERPOLATE)
 			TNT1 A 0 A_JumpIfInTargetInventory("BlindCancelledSignal", 1, "Finish")
 			TNT1 A 0 A_SetScale(scalex - s, scaley - s)
 			TNT1 A 0 A_JumpIfInTargetInventory("DnD_Boolean", 1, "Fade")
@@ -1634,7 +1633,7 @@ Actor OphidianDamageMarker {
 			TNT1 A 1
 		Stop
 		Fade:
-			R075 P 1 Fast A_FadeOut(0.1)
+			Q0EA P 1 Fast A_FadeOut(0.1)
 		Wait
 	}
 }

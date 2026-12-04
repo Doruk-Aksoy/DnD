@@ -865,119 +865,112 @@ Actor DnD_PDead : DnD_Boolean { }
 
 Actor TheDoomGuyFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			DPLY G 35
+			Q0B9 G 35
 			TNT1 A 0 A_Die("Ice")
-			DPLY G 1 A_IceGuyDie
-			DPLY G -1
+			Q0B9 G 1 A_IceGuyDie
+			Q0B9 G -1
 		Stop
 		Ice:
-			DPLY G 5 A_GenericFreezeDeath
-			DPLY G 1 A_FreezeDeathChunks
+			Q0B9 G 5 A_GenericFreezeDeath
+			Q0B9 G 1 A_FreezeDeathChunks
 		Wait
 	}
 }
 
 Actor TheMarineFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			PLAY G 35
+			Q0DP G 35
 			TNT1 A 0 A_Die("Ice")
-			PLAY G 1 A_IceGuyDie
-			PLAY G -1
+			Q0DP G 1 A_IceGuyDie
+			Q0DP G -1
 		Stop
 		Ice:
-			PLAY G 5 A_GenericFreezeDeath
-			PLAY G 1 A_FreezeDeathChunks
+			Q0DP G 5 A_GenericFreezeDeath
+			Q0DP G 1 A_FreezeDeathChunks
 		Wait
 	}
 }
 
 Actor TheHoboFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			PREN G 35
+			Q0DZ G 35
 			TNT1 A 0 A_Die("Ice")
-			PREN G 1 A_IceGuyDie
-			PREN G -1
+			Q0DZ G 1 A_IceGuyDie
+			Q0DZ G -1
 		Stop
 		Ice:
-			PREN G 5 A_GenericFreezeDeath
-			PREN G 1 A_FreezeDeathChunks
+			Q0DZ G 5 A_GenericFreezeDeath
+			Q0DZ G 1 A_FreezeDeathChunks
 		Wait
 	}
 }
 
 Actor ThePunisherFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			BLAZ G 35
+			Q0AY G 35
 			TNT1 A 0 A_Die("Ice")
-			BLAZ G 1 A_IceGuyDie
-			BLAZ G -1
+			Q0AY G 1 A_IceGuyDie
+			Q0AY G -1
 		Stop
 		Ice:
-			BLAZ G 5 A_GenericFreezeDeath
-			BLAZ G 1 A_FreezeDeathChunks
+			Q0AY G 5 A_GenericFreezeDeath
+			Q0AY G 1 A_FreezeDeathChunks
 		Wait
 	}
 }
 
 Actor TheWandererFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			MNK1 G 35
+			Q0DF G 35
 			TNT1 A 0 A_Die("Ice")
-			MNK1 G 1 A_IceGuyDie
-			MNK1 G -1
+			Q0DF G 1 A_IceGuyDie
+			Q0DF G -1
 		Stop
 		Ice:
-			MNK1 G 5 A_GenericFreezeDeath
-			MNK1 G 1 A_FreezeDeathChunks
+			Q0DF G 5 A_GenericFreezeDeath
+			Q0DF G 1 A_FreezeDeathChunks
 		Wait
 	}
 }
 
 Actor TheCyborgFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			PLY6 G 35
+			Q0DV G 35
 			TNT1 A 0 A_Die("Ice")
-			PLY6 G 1 A_IceGuyDie
-			PLY6 G -1
+			Q0DV G 1 A_IceGuyDie
+			Q0DV G -1
 		Stop
 		Ice:
-			PLY6 G 5 A_GenericFreezeDeath
-			PLY6 G 1 A_FreezeDeathChunks
+			Q0DV G 5 A_GenericFreezeDeath
+			Q0DV G 1 A_FreezeDeathChunks
 		Wait
 	}
 }
 
 Actor TheBerserkerFrozen {
 	+CLIENTSIDEONLY
-	Translation Ice
 	States  {
 		Spawn:
-			BERP G 35
+			Q0AT G 35
 			TNT1 A 0 A_Die("Ice")
-			BERP G 1 A_IceGuyDie
-			BERP G -1
+			Q0AT G 1 A_IceGuyDie
+			Q0AT G -1
 		Stop
 		Ice:
-			BERP G 5 A_GenericFreezeDeath
-			BERP G 1 A_FreezeDeathChunks
+			Q0AT G 5 A_GenericFreezeDeath
+			Q0AT G 1 A_FreezeDeathChunks
 		Wait
 	}
 }

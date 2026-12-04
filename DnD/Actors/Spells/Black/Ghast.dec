@@ -88,11 +88,10 @@ Actor Spell_Ghast_ShiftFX : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.8
 	Scale 0.6
-	Translation "0:255=%[0.00,0.00,0.00]:[0.65,0.70,0.95]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 2 Bright
+			Q0BK GHIJKL 2 Bright
 		Stop
 	}
 }

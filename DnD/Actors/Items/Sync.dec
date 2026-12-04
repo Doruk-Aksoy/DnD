@@ -142,6 +142,15 @@ Actor P_RetributionStacks : Ammo {
 	+IGNORESKILL
 }
 
+// Sixteenths of Retribution's next stack still to come, the dark share of its hotbar fan (0 while full).
+Actor P_RetributionFan : Ammo {
+	inventory.amount 1
+	inventory.maxamount 0x7FFFFFFF
+	ammo.backpackamount 0
+	ammo.backpackmaxamount 0
+	+IGNORESKILL
+}
+
 // Crackling Lance's intensity stacks, for the hotbar to draw on its icon.
 Actor P_LanceStacks : Ammo {
 	inventory.amount 1

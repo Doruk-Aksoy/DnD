@@ -61,11 +61,11 @@ object VaajBigBall {
 }
 
 object VaajBigBall_ExplodeFX {
-	frame BFOGA { light VaajLight2 }
-	frame BFOGB { light VaajLight3 }
-	frame BFOGC { light VaajLight4 }
-	frame BFOGD { light VaajLight5 }
-	frame BFOGE { light VaajLight6 }
+	frame Q0AUA { light VaajLight2 }
+	frame Q0AUB { light VaajLight3 }
+	frame Q0AUC { light VaajLight4 }
+	frame Q0AUD { light VaajLight5 }
+	frame Q0AUE { light VaajLight6 }
 }
 
 flickerlight ELECSHINE1
@@ -149,15 +149,15 @@ object OmniLightning {
 }
 
 Object OmniBall {
-	Frame UP06A { Light HadesBall1 }
-	Frame UP06B { Light HadesBall1 }
-	Frame UP06C { Light HadesBall1 }
-	Frame UP06D { Light HadesBall2 }
-	Frame UP06E { Light HadesBall3 }
-	Frame UP06F { Light HadesBall4 }
-	Frame UP06G { Light HadesBall5 }
-	Frame UP06H { Light HadesBall6 }
-	Frame UP06I { Light HadesBall7 }
+	Frame Q0GCA { Light HadesBall1 }
+	Frame Q0GCB { Light HadesBall1 }
+	Frame Q0GCC { Light HadesBall1 }
+	Frame Q0GCD { Light HadesBall2 }
+	Frame Q0GCE { Light HadesBall3 }
+	Frame Q0GCF { Light HadesBall4 }
+	Frame Q0GCG { Light HadesBall5 }
+	Frame Q0GCH { Light HadesBall6 }
+	Frame Q0GCI { Light HadesBall7 }
 }
 
 Object HadesBall_Omni
@@ -388,7 +388,7 @@ object Krull {
 }
 
 object ThoraxMissile {
-	frame HMISA { light ROCKET }
+	frame Q0CXA { light ROCKET }
 	frame MACXA { light ROCKET_X1 }
 	frame MACXB { light ROCKET_X1 }
 	frame MACXC { light ROCKET_X1 }
@@ -402,7 +402,7 @@ object ThoraxMissile {
 }
 
 object ThoraxMissile_Homing {
-	frame HMISA { light ROCKET }
+	frame Q0CXA { light ROCKET }
 	frame MACXA { light ROCKET_X1 }
 	frame MACXB { light ROCKET_X1 }
 	frame MACXC { light ROCKET_X1 }
@@ -637,7 +637,7 @@ pointlight AbaxothBlueLight
 }
 
 object AbaxothThunderRetaliation {
-	frame HSPL { light AbaxothBlueLight }
+	frame Q0C2 { light AbaxothBlueLight }
 	frame HSP2 { light AbaxothBlueLight }
 }
 

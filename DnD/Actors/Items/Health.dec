@@ -143,11 +143,10 @@ Actor MaxHealthBonusPickup : CustomInventory
   +COUNTITEM
   inventory.pickupmessage "\ccHealth Bonus : \c[Y5]Health Capacity x 1\c-"
   inventory.pickupsound "items/pickup"
-  Translation "0:8=47:47", "198:206=173:188", "207:207=44:44", "240:243=44:47", "244:247=47:47"
   States
   {
   Spawn:
-    BON1 ABCDCB 6
+    Q0A2 ABCDCB 6
     Loop
 	Pickup:
 		TNT1 A 0 A_GiveInventory("MaxHealthBonusNew", 1)

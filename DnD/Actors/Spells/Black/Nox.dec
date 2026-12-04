@@ -50,7 +50,6 @@ Actor NoxAreaMarkerFX : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 0.5
-	Translation "80:111=%[0.00,0.00,0.00]:[1.17,0.10,1.87]"
 	+NOINTERACTION
 	+CLIENTSIDEONLY
 	+NOGRAVITY
@@ -58,7 +57,7 @@ Actor NoxAreaMarkerFX : DnD_SpecialFX {
 		Spawn:
 			TNT1 A 0
 			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
-			SPFX A 1 Bright A_FadeOut(0.04)
+			Q0FG A 1 Bright A_FadeOut(0.04)
 		Wait
 	}
 }

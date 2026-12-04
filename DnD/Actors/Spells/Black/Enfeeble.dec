@@ -13,5 +13,11 @@ Actor EnfeebleFXMarker : FlammabilityFXMarker {
 
 // The ring drawn where the curse lands, in sickly yellow-green sparks.
 Actor EnfeebleAreaMarkerFX : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[1.40,1.70,0.30]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FK A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }

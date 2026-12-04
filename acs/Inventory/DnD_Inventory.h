@@ -1846,6 +1846,8 @@ void TransferTradeItems(int from, int to) {
 	int bid;
 	int i, j, h, w;
 	auto item_move_list = GetItemMoveList(to);
+	GetStackTouched(to)[0] = 0;
+	GetStackTouched(to)[1] = 0;
 
 	// for every possible item in the trade list of this player, get free position
 	for(i = 0; i < MAXINVENTORYBLOCKS_HORIZ; ++i) {
@@ -1854,10 +1856,14 @@ void TransferTradeItems(int from, int to) {
 			// care about the items only once, so use topleftboxid == bid
 			if(GlobalItemStorage.TradeViewList[from][bid].topleftboxid - 1 == bid && item_move_list[bid].dest_pos != -1) {
 				//printbold(s:"carry item to ", d:ItemMoveList[to][bid].dest_pos, s: " from player ", d:from, s:"'s movelist to player ", d:to);
+				// several pieces landing on one stack sync it several times in this tic
+				if(IsStackedItem(GlobalItemStorage.TradeViewList[from][bid].item_type))
+					MarkStackTouched(to, item_move_list[bid].dest_pos);
 				CarryItemTo(bid, item_move_list[bid].dest_pos, DND_SYNC_ITEMSOURCE_TRADEVIEW, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY, from, to);
 			}
 		}
 	}
+	FlushStackTouched(to);
 	
 	for(i = 0; i < MAX_INVENTORY_BOXES; ++i) {
 		item_move_list[i].state = false;

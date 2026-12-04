@@ -18,5 +18,11 @@ Actor TemporalChainsFXMarker : FlammabilityFXMarker {
 
 // The ring drawn where the curse lands, in pale blue sparks.
 Actor TemporalChainsAreaMarkerFX : NoxAreaMarkerFX {
-	Translation "80:111=%[0.00,0.00,0.00]:[0.75,1.35,2.00]"
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			Q0FE A 1 Bright A_FadeOut(0.04)
+		Wait
+	}
 }

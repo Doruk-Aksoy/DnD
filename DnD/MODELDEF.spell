@@ -2093,3 +2093,288 @@ Model Spell_ArcaneTrap_Hole {
 	Scale 1.0 1.0 1.0
 	FrameIndex ATHL A 0 0
 }
+
+// Arcane Comet: the mark, the head and its meteorite, the thrown crags, the blast ring and the burning zone.
+Model Spell_ArcaneComet_Mark {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ACMARK.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex ACMK A 0 0
+}
+
+Model Spell_ArcaneComet_Head {
+	Path "Models/Proj"
+	Model 0 "ARCBOLT.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ACHEAD.png"
+	Scale 5.5 5.5 5.5
+	PITCHFROMMOMENTUM
+	FrameIndex SPFX A 0 0
+}
+
+Model Spell_ArcaneComet_Rocks {
+	Path "Models/Proj"
+	Model 0 "ACMETEOR.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ACROCK.png"
+	Scale 1.0 1.0 1.0
+	PITCHFROMMOMENTUM
+	ROTATING
+	rotation-vector 1.0 0.0 0.0
+	rotation-speed 0.15
+	FrameIndex ACMT A 0 0
+}
+
+Model Spell_ArcaneComet_Crag {
+	Path "Models/Proj"
+	Model 0 "ACCRAG.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ACROCK.png"
+	Scale 1.0 1.0 1.0
+	ROTATING
+	rotation-vector 1.0 0.3 0.6
+	rotation-speed 3.0
+	FrameIndex ACCG A 0 0
+}
+
+Model Spell_ArcaneComet_Shock {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ACSHOCK.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex ACSH A 0 0
+}
+
+Model Spell_ArcaneComet_Zone {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ACZONE.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex ACZN A 0 0
+}
+
+// Arcane Barrage: its missiles as slim bolts (Arcane Bolt's model and shader, stretched), and the burst's ring.
+Model Spell_ArcaneBarrage {
+	Path "Models/Proj"
+	Model 0 "ARCBOLT.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ARCBOLT.png"
+	Scale 1.9 0.45 0.45
+	ZOffset 4.0
+	PITCHFROMMOMENTUM
+	FrameIndex ABMS A 0 0
+}
+
+Model Spell_ArcaneBarrage_True {
+	Path "Models/Proj"
+	Model 0 "ARCBOLT.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ARCBOLT.png"
+	Scale 1.9 0.45 0.45
+	ZOffset 4.0
+	PITCHFROMMOMENTUM
+	FrameIndex ABMS A 0 0
+}
+
+Model Spell_ArcaneBarrage_Ring {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "ATSHOCK.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex ATSH A 0 0
+}
+
+// Temporal Rift's clock under the echo, and its flash as the caster lands.
+Model Spell_TemporalRift_Clock {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "RFCLOCK.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex RFCK A 0 0
+}
+
+Model Spell_TemporalRift_ClockOut {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "RFCLOCK.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex RFCK A 0 0
+}
+
+// Retribution's hammer: slot 0 steel, slot 1 the caster's own ghost; each sprite parks the other slot on frame 24, Y both.
+Model Spell_Retribution_Hammer {
+	Path "Models/Proj"
+	Model 0 "RETHAMR.md3"
+	Model 1 "RETHAMR.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "RTHAMR.png"
+	Skin 1 "RTHAMRG.png"
+	Scale 1.0 1.0 1.0
+	FrameIndex RTHM A 0 0
+	FrameIndex RTHM A 1 24
+	FrameIndex RTHO A 1 0
+	FrameIndex RTHO A 0 24
+	FrameIndex RTHM B 0 1
+	FrameIndex RTHM B 1 24
+	FrameIndex RTHO B 1 1
+	FrameIndex RTHO B 0 24
+	FrameIndex RTHM C 0 2
+	FrameIndex RTHM C 1 24
+	FrameIndex RTHO C 1 2
+	FrameIndex RTHO C 0 24
+	FrameIndex RTHM D 0 3
+	FrameIndex RTHM D 1 24
+	FrameIndex RTHO D 1 3
+	FrameIndex RTHO D 0 24
+	FrameIndex RTHM E 0 4
+	FrameIndex RTHM E 1 24
+	FrameIndex RTHO E 1 4
+	FrameIndex RTHO E 0 24
+	FrameIndex RTHM F 0 5
+	FrameIndex RTHM F 1 24
+	FrameIndex RTHO F 1 5
+	FrameIndex RTHO F 0 24
+	FrameIndex RTHM G 0 6
+	FrameIndex RTHM G 1 24
+	FrameIndex RTHO G 1 6
+	FrameIndex RTHO G 0 24
+	FrameIndex RTHM H 0 7
+	FrameIndex RTHM H 1 24
+	FrameIndex RTHO H 1 7
+	FrameIndex RTHO H 0 24
+	FrameIndex RTHM I 0 8
+	FrameIndex RTHM I 1 24
+	FrameIndex RTHO I 1 8
+	FrameIndex RTHO I 0 24
+	FrameIndex RTHM J 0 9
+	FrameIndex RTHM J 1 24
+	FrameIndex RTHO J 1 9
+	FrameIndex RTHO J 0 24
+	FrameIndex RTHM K 0 10
+	FrameIndex RTHM K 1 24
+	FrameIndex RTHO K 1 10
+	FrameIndex RTHO K 0 24
+	FrameIndex RTHM L 0 11
+	FrameIndex RTHM L 1 24
+	FrameIndex RTHO L 1 11
+	FrameIndex RTHO L 0 24
+	FrameIndex RTHM M 0 12
+	FrameIndex RTHM M 1 24
+	FrameIndex RTHO M 1 12
+	FrameIndex RTHO M 0 24
+	FrameIndex RTHM N 0 13
+	FrameIndex RTHM N 1 24
+	FrameIndex RTHO N 1 13
+	FrameIndex RTHO N 0 24
+	FrameIndex RTHM O 0 14
+	FrameIndex RTHM O 1 24
+	FrameIndex RTHO O 1 14
+	FrameIndex RTHO O 0 24
+	FrameIndex RTHM P 0 15
+	FrameIndex RTHM P 1 24
+	FrameIndex RTHO P 1 15
+	FrameIndex RTHO P 0 24
+	FrameIndex RTHM Q 0 16
+	FrameIndex RTHM Q 1 24
+	FrameIndex RTHO Q 1 16
+	FrameIndex RTHO Q 0 24
+	FrameIndex RTHM R 0 17
+	FrameIndex RTHM R 1 24
+	FrameIndex RTHO R 1 17
+	FrameIndex RTHO R 0 24
+	FrameIndex RTHM S 0 18
+	FrameIndex RTHM S 1 24
+	FrameIndex RTHO S 1 18
+	FrameIndex RTHO S 0 24
+	FrameIndex RTHM T 0 19
+	FrameIndex RTHM T 1 24
+	FrameIndex RTHO T 1 19
+	FrameIndex RTHO T 0 24
+	FrameIndex RTHM U 0 20
+	FrameIndex RTHM U 1 24
+	FrameIndex RTHO U 1 20
+	FrameIndex RTHO U 0 24
+	FrameIndex RTHM V 0 21
+	FrameIndex RTHM V 1 24
+	FrameIndex RTHO V 1 21
+	FrameIndex RTHO V 0 24
+	FrameIndex RTHM W 0 22
+	FrameIndex RTHM W 1 24
+	FrameIndex RTHO W 1 22
+	FrameIndex RTHO W 0 24
+	FrameIndex RTHM X 0 23
+	FrameIndex RTHM X 1 24
+	FrameIndex RTHO X 1 23
+	FrameIndex RTHO X 0 24
+	FrameIndex RTHM Y 0 24
+	FrameIndex RTHM Y 1 24
+	FrameIndex RTHO Y 0 24
+	FrameIndex RTHO Y 1 24
+}
+
+// Shadow Split's pool (ShadowPool.fp), its taunt ripple and rank 10 shockwave, and Shadow Twin's sigil: flat2 floor planes.
+Model Spell_ShadowSplit_Pool {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "SDPOOL.png"
+	Scale 1.0 1.0 1.0
+	Zoffset 0.6
+	FrameIndex SDPL A 0 0
+}
+
+Model Spell_ShadowSplit_Ring {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "SDRING.png"
+	Scale 1.0 1.0 1.0
+	Zoffset 0.9
+	FrameIndex SDRG A 0 0
+}
+
+Model Spell_ShadowSplit_BurstRing {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "SDRING.png"
+	Scale 1.0 1.0 1.0
+	Zoffset 1.0
+	FrameIndex SDRG A 0 0
+}
+
+Model Spell_ShadowTwin_Glyph {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "SDGLYF.png"
+	Scale 1.0 1.0 1.0
+	Zoffset 0.8
+	FrameIndex SDGL A 0 0
+}
+
+Model Spell_Avenger_Spear {
+	Path "Models/Proj"
+	Model 0 "AVSPEAR.md3"
+	Skin 0 "AVSPEAR.png"
+	Scale 1.0 1.0 1.0
+	INHERITACTORPITCH
+	FrameIndex AVSP A 0 0
+}
+
+Model Spell_Angel_Ring {
+	Path "Models/Auras"
+	Model 0 "flat2.md3"
+	Path "Graphics/ShaderTex"
+	Skin 0 "AGRING.png"
+	Scale 1.0 1.0 1.0
+	Zoffset 1.0
+	FrameIndex AGRG A 0 0
+}

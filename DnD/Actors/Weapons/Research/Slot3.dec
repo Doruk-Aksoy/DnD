@@ -479,24 +479,22 @@ ACTOR CryoPrimarySmoke {
 	+CLIENTSIDEONLY
     +FORCEXYBILLBOARD
     RenderStyle Add
-	Translation "0:255=%[0, 0, 0]:[0.5, 1.0, 1.859375]"
     Alpha 1.0
     Scale 0.4
     States {
 		Spawn:
-			SMOK A 2 NoDelay A_FadeOut (0.05)
+			Q0EW A 2 NoDelay A_FadeOut (0.05)
         Loop
     }
 }
 
 Actor CryoPrimarySmoke2 : CryoPrimarySmoke { 
-	Translation "0:255=%[0, 0, 0]:[0.0, 1.0, 1.859375]"
 	Scale 0.7 
 	Alpha 0.5 
 	VSpeed 2.5
 	States {
 		Spawn:
-			SMOK A 6 NoDelay A_FadeOut(0.04)
+			Q0EU A 6 NoDelay A_FadeOut(0.04)
 		Loop
 	}
 }

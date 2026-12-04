@@ -25,11 +25,10 @@ Actor Spell_Banish_Poof : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 0.9
-	Translation "0:255=%[0.00,0.00,0.00]:[0.30,0.50,1.90]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 3 Bright
+			Q0BG GHIJKL 3 Bright
 		Stop
 	}
 }

@@ -78,3 +78,6 @@ Actor Spell_EtherealFX {
 		Stop
 	}
 }
+
+// On a player: the end of Ethereal Body.
+Actor DnD_EtherealUntil : DnD_Info {}

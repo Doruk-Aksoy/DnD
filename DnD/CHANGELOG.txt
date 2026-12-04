@@ -19,18 +19,28 @@
 	- The Inventory is redesigned: the grid sits on a steel panel with clean flat cells; each item sits on one plate spanning its cells (red when you cannot use it yet), and hovered or picked up items get a thin cyan edge, as does the spot a held item would land on. There is a Sort button, and how much space is used. The same grid opens over the Equipment page. The tabs at the top stay clickable while the inventory is open.
 	- The Stash is redesigned: the stash and your inventory now sit side by side, each on its own panel with the same clean cells, its own Sort button, page buttons under the stash (with Orbs), and how much inventory space is used. The click areas now line up exactly with the cells; the old ones drifted a little towards the right and bottom edges.
 	- Trading is redesigned: the player list shows who wants to trade with you, who you asked, who is busy and who is muted, with an explanation beside it. The trade itself lays their offer, your offer and your inventory side by side, each offer showing whether that side has confirmed, with Confirm and Cancel under your offer and a large countdown once both confirm.
+		- You can offer part of a stack. Right click a stack in your inventory to pick an exact amount: -10, -1, +1, +10, Half and All buttons (or the forward and back keys, ten at a time with the run key held), then Offer. Offering more from the same stack adds to the same piece.
+		- A stack you pick up can be spread into your offer as in the inventory: hold right click and sweep to put one in each box, or hold left click to split it evenly.
+		- If the trade is cancelled, every piece goes back onto the stack it came from.
+		- Any change to an offer takes back both players' confirmations, so nobody can confirm a trade that changed after they last looked at it.
+		- Both offers now sit under an "Offerings" title and your inventory under its own "Inventory" title, each with a rule beneath, and a divider runs between the two sections.
 	- Dungeons now live under the World tab, redesigned: a key socket with an Activate button, and a pane that explains how dungeons work or reads out the dungeon you have selected. Clicking outside the inventory while picking a key puts it away.
 	- The page the menu opens on is now a Home page on the new frame: Bobby in his frame, his welcome, and a short note on getting around. The home button at the top right brings you back to it.
 	- In the menu, the item details card that appears when you hover an item has the new frame's look: a dark card with a steel edge (red when an orb cannot be used on the item, gold when it would affect the whole item). Items on the ground show the same card, and a tall one is lifted so it ends above your level and health. Its text is larger and uses a clearer font.
 	- Comparing items: hovering an item that fits a slot you have filled says which key compares it (the walk / run key). Holding it shows the equipped item's card beside it, and each line of the hovered item is marked: NEW, or a green up or red down triangle with how much higher or lower it is than the equipped one, and LOST lines for the equipped item's mods it does not have. With several of that kind equipped (small charms, flasks), forward and back switch which one it compares with; picking a slot on the Equipment page first compares with that slot.
 	- Moving items in the inventory, stash and trade grids now works like Diablo II and Path of Exile: the item you hold sits centred on the cursor and lands on the cells under it, wherever you grabbed it. The highlighted landing spot always matches the item, and an item dropped near an edge is kept inside the grid instead of refusing to move.
+	- Stacks (orbs, tokens, chest keys) spread like in Minecraft in the inventory and the stash. Pick a stack up, then hold right click and sweep over boxes to drop one in each, or hold left click and sweep to split it evenly between them. Empty boxes and stacks of the same kind both count, the boxes light up and show what they will get, and what stays in your hand is shown beside the cursor. A drag stays in the grid it started in.
+		- While holding a stack, a right click drops one into the box under the cursor; it no longer halves the stack into a free box. With nothing held, a right click on a stack still takes one off it.
+		- Collecting works the other way round: press on a stack with nothing in your hand, keep the button down and sweep over other stacks of the same kind; they join it, up to its limit, and this sweep may cross between the stash and your inventory. Double clicking a stack gathers every stack of its kind in your inventory at once, and on the open stash page too when you are in the stash.
 	- The left and right keys in the menu now work wherever the cursor rests; before, they were ignored while it sat over a side button.
 	- Every scrolling list and text on the new frame has a scroll bar you can drag with the mouse, or click anywhere on to jump there; the forward and back keys still scroll too.
 	- Crafting is redesigned, with Weapons, Items and Transmute buttons along the top; the Crafting tab opens weapon crafting directly.
 		- Your weapons are a scrolling list with their quality, and your items sit in your inventory grid (items crafting cannot touch are dimmed). The selected one's details card sits in the middle.
-		- Materials sit in a scrolling panel on the right with their counts, Orbs / Tokens / All filters, and the hovered or picked one's name and description below (long ones scroll with the forward and back keys).
-		- Click a material to pick it, then Apply; click it again, or an empty spot on the panel, to drop it. Right clicking a material still applies it at once. While a material is picked, the item's card marks the lines it would change, and a line above the buttons says what it will be used on, or that it cannot be; for Orb of Enhancement it shows the quality range.
-		- Items have a Salvage button next to Apply (right clicking an item still salvages it). It asks first in a popup that shows the cost and the chance.
+		- Materials sit in a scrolling panel on the right with their counts, Orbs / Tokens / All filters, and the hovered or held one's name and description below (long ones scroll with the forward and back keys).
+		- Right click a material to hold it on your cursor, then click a weapon or an item to use it there; the item needs no selecting first. The material goes back after one use: hold the run key (Shift by default) while clicking to keep it and craft again, until the stack runs out or you let go of the key. Right click anywhere, click the held material, or click an empty spot on the panel to put it back.
+		- Materials that need no item ("Orb of Repentance", "Orb of Affluence", "Orb of Calamity", "Orb of Order", "Orb of Destiny" and "Orb of Reverence") are still used at once by a right click. For "Assimilation Orb", hold it, click the item to take from, then the item to merge it into.
+		- While a material is held, the item's card marks the lines it would change, and a line under the card says what it will be used on, or that it cannot be; for "Orb of Enhancement" it shows the quality range.
+		- Clicking an item shows its details card; items have a Salvage button under it (right clicking an item still salvages it). It asks first in a popup that shows the cost and the chance.
 		- Transmuting has a recipe book: every orb made by transmuting, with its ingredients once you have found the recipe. Clicking a found recipe fills the chamber. Clicking a material puts it in the first empty socket, clicking a socket takes it out, and Empty clears the chamber. The result and the cost show beside the sockets.
 	- The character select screen is redesigned on the same frame: the class stands large in the middle with its neighbours either side, and the left and right keys (or the arrows, or a click on a neighbour) slide the whole line along, easing into place. Under it are the class's background and its five perks as cards: the focused card widens to show its full text while the others fold to their level and name. Hover a card or use the up and down keys to read another. Use, the Select button or a click on the class in the middle picks it (the floor under it turns gold when the cursor is on it, and a gently pulsing "Click to select" appears under it); a click anywhere else does nothing. Alt fire or Close leaves, as before.
 	- The character load screen on database servers has the same look: your five save slots stand in a line you can slide through with the left and right keys, the arrows or the dots up top, and the middle one shows its class, level, experience, health, credits, budget and perks (perks above its level are dimmed). Click a slot to pick it, right click to mark it to be replaced by a new character, then press Load. The picked slot glows green, a slot to be replaced red. Loading, creating and replacing work as before, and the load timer and the players still loading show under the slot.
@@ -154,6 +164,7 @@
 	- The borders of the slot under the cursor light up.
 * "Oakheart" no longer forbids body armor. Instead it requires 100-200 Strength to equip, and while you wear it only the Strength past that requirement has any effect.
 	- If your Strength drops below the requirement (unequipping Strength gear, refunding Strength), it moves back to your inventory. With no room there it stays equipped but does nothing, and its slot turns red, until your Strength meets the requirement again.
+* New helm base "Seer's Circlet", from item level 30: 85-100% increased energy shield and 2.9-3.2% spell crit chance at item level 30, both rising with item level (spell crit up to 5%), and it can roll spell modifiers.
 
 ==== BUG FIXES / TWEAKS ====
 * Spell tree lines redrawn so they no longer suggest requirements that do not exist:
@@ -174,7 +185,12 @@
 	- Monster level no longer changes how many items drop. It still raises their item level and orb stacks.
 	- An Elite's drops are always well rolled.
 	- The Stats page shows how much a kill pays on this map compared with an average map.
-	- Loot chests, research and spell points from kills still scale with how many monsters a map has, more per kill on smaller maps. Your drop chance, item quantity, unique item odds, chest contents, soul and ammo drops do not change with map size.
+	- Loot chests and spell points from kills still scale with how many monsters a map has, more per kill on smaller maps. Your drop chance, item quantity, unique item odds, chest contents, soul and ammo drops do not change with map size.
+* Research discoveries from kills reworked:
+	- A discovery now always finds a research you have not found yet. Before, most finds landed on research you already had and were lost without a word. Online it picks from what anyone in the game is missing, and every player who lacks it gets it.
+	- Discoveries now follow the map's loot like item drops do, by each monster's loot value instead of its level: about one every two maps on an average map, a little more on big maps and early on while your starting luck lasts. Before, a level 46 character could clear eleven Hell Revealed maps without one.
+	- "dnd_researchdroprate" is now how many discoveries an average map pays (default 0.5). It used to be a chance per kill.
+	- The research page's discovery chance now shows your real share of a discovery: an even split of what you have not found, or what your investment adds.
 * Increased drop chance now always counts for item drops from kills: +100% drop chance means twice the item drops. Before, the first +50% did nothing once your starting luck ran out, and at that drop chance stronger monsters dropped items no more often than weaker ones.
 * New highlight drops:
 	- Every kill fills a hidden meter of your own, saved with your character, by the monster's loot value. Monsters far below your level fill it much more slowly.
@@ -222,6 +238,11 @@
 * Help menu: "Blackout", the poison, chill, ignite and overload properties and ammo theft now say they work with the monster's spells too, as they always have.
 * Fixed pets writing their icon data into memory used by other systems, which could cause hard to trace problems while pets were out.
 * Fixed the pet limit being ignored in multiplayer after dying: pets that outlived you no longer counted towards it, so every death let you summon more.
+* Fixed armor from megaspheres and uberspheres rolling a wild item level (often 83, the item level cap) after a survival map restart, ignoring the players' levels.
+* Fixed the first map of a new game rolling item level 0 armor and scaling its monsters as if it were a level 0 dungeon, instead of from the players' levels.
+* Fixed softcore characters losing every stat from their gear, perks and charms after running out of lives in survival: no life, mana or energy shield regeneration, no auras and similar, until they reconnected.
+* Fixed survival map restarts carrying the previous round's monster count over, so each early wipe left monster ids used up and the next round's monsters numbered after them.
+* Fixed a script error ("Divide by zero") when every player died in survival during the first seconds of a map.
 	- Pets now die when their summoner dies or leaves the game.
 	- Summoning at a full limit no longer sends home two pets to make room for one.
 	- A summon that cannot make room, such as when raised minions fill your limit, is no longer cast, and costs nothing.
@@ -289,6 +310,7 @@
 * Fully refunding a summon skill now sends its minions home.
 * Damage taken shared with your pets (unique property): you and each of your living pets now take an equal part of the hit, up to 1/9 each, and the pets really take their part, in full.
 * The pet limit now checks the minions actually standing before every summon, so it can no longer be gone past if its count falls behind.
+* Summoned minions now appear in front of you as intended ("Summon: Ice Golem", "Summon: Rock Golem", "Summon: Ghast", "Summon: Doomguard", "Summon: Dark Portal", and "Summon: Zombie", "Summon: Knight", "Summon: Slayer Knight" and "Summon: Death Knight" when there is no corpse to rise from); they used to appear on top of you.
 * Minions now wander up to 768 units from you (was 512) before being brought back.
 	- New option "Minions return to you" in "DnD Options": turn it off and minions are never brought back; turn it on again and they return.
 * Jumping is always allowed on DnD's own maps (Void Keep, Boreas Grotto, Trials of Chaos and the dungeons); other maps keep their own jump setting.
@@ -302,6 +324,8 @@
 * "Heavy Super Shotgun": "Sleight of Hand" now speeds up its reload as intended.
 * "Erasus": with "Sleight of Hand", reloading after a shot now checks for ammo and a full chamber like a normal reload.
 * The console's "kill monsters" with a minion out no longer leaves your held weapon misbehaving (its special ammo, accuracy and on-attack effects reading the wrong weapon) until you switch weapons.
+* Custom monsters that maps and map patches add now flinch from hits at their own pain chance, keep the properties map events and dungeons give monsters (ghost, no pain, haste, fortified and the like), and show their monster type (and the type's weaknesses) correctly in single player. A map pack's general damage reduction on its monsters (such as multiplayer bosses taking a third of the damage) now works with DnD's damage, players' pets and damage over time.
+* Map packs with their own palette (such as Eviternity II) no longer change DnD's colours: recoloured monsters, items and effects, and DnD's small text font, now look the same under any map pack.
 
 ==== MONSTER CHANGES ====
 

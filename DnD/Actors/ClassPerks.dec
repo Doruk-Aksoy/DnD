@@ -884,6 +884,19 @@ Actor Berserker_ThunderSpark : WhiteMagicSpark {
 	Scale 0.125
 }
 
+Actor Berserker_ThunderSpark_Q0GP : Berserker_ThunderSpark {
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			TNT1 A 1
+		SpawnLoop:
+			Q0GP F 2 Bright A_FadeOut(0.08)
+		Loop
+	}
+}
+
+
 Actor Berserker_Perk80_Extension : PowerProtection {
 	damagefactor "normal", 1.0
 	powerup.duration -30
@@ -892,16 +905,15 @@ Actor Berserker_Perk80_Extension : PowerProtection {
 Actor Berserker_ThunderFX {
 	+NOINTERACTION
 	+CLIENTSIDEONLY
-	translation "80:111=192:207"
 	Renderstyle Add
 	Alpha 0.2
 	Scale 1.25
 	states {
 		Spawn:
 			TNT1 A 0 NoDelay A_PlaySound("Berserker/Thunder")
-			TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 0 A_SpawnItemEx("Berserker_ThunderSpark", 0, 0, 0, random(1,10), 0, random(1,10), random(0,359), 129)
-			THND AAAA 1 Bright A_FadeIn(0.2)
-			THND AAAA 2 Bright A_FadeOut(0.2)
+			TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 0 A_SpawnItemEx("Berserker_ThunderSpark_Q0GP", 0, 0, 0, random(1,10), 0, random(1,10), random(0,359), 129)
+			Q0F9 AAAA 1 Bright A_FadeIn(0.2)
+			Q0F9 AAAA 2 Bright A_FadeOut(0.2)
 			TNT1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA 1  Bright A_SpawnItemEx("RocketSmoke", 0, 0, 0, random(0,3), 0, random(2,3), random(0,359), 128)
 		Stop
 	}     	

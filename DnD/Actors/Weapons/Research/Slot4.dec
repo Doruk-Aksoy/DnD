@@ -980,11 +980,77 @@ Actor RiotGunCasing {
 }
 
 Actor RiotgunCasing_Nitro : RiotGunCasing {
-	Translation "160:167=%[0.00,0.00,0.00]:[0.00,1.06,1.45]", "64:79=%[0.00,0.00,0.00]:[0.00,1.06,1.45]", "236:239=%[0.00,0.00,0.00]:[0.00,1.06,1.45]", "47:47=%[0.00,0.00,0.00]:[0.00,1.06,1.45]", "168:191=%[0.00,0.00,0.00]:[1.43,1.43,1.43]", "224:235=%[0.00,0.00,0.00]:[0.00,1.06,1.45]"
+	States {
+	Spawn:
+		Q0DB A 0 NoDelay A_Jump(256,1,2,3,4,5,6,7)
+		Q0DB ABCDEFGH 2
+	Goto Spawn+2
+	Death:
+		Q0DB A 0 A_Playsound("Weapons/ShellCasing")
+		Q0DB A 0 A_Jump(256, "Death1", "Death2", "Death3", "Death4","Death5","Death6","Death7","Death8")
+	stop
+	Death1:
+		Q0DB A 600
+	Stop
+	Death2:
+		Q0DB B 600
+	Stop
+	Death3:
+		Q0DB C 600
+	Stop
+	Death4:
+		Q0DB D 600
+	Stop
+	Death5:
+		Q0DB E 600
+	Stop
+	Death6:
+		Q0DB F 600
+	Stop
+	Death7:
+		Q0DB G 600
+	Stop
+	Death8:
+		Q0DB H 600
+	Stop
+	}
 }
 
 Actor RiotgunCasing_Explo : RiotgunCasing {
-	Translation "0:255=%[0.00,0.00,0.00]:[1.14,1.14,1.14]"
+	States {
+	Spawn:
+		Q0DA A 0 NoDelay A_Jump(256,1,2,3,4,5,6,7)
+		Q0DA ABCDEFGH 2
+	Goto Spawn+2
+	Death:
+		Q0DA A 0 A_Playsound("Weapons/ShellCasing")
+		Q0DA A 0 A_Jump(256, "Death1", "Death2", "Death3", "Death4","Death5","Death6","Death7","Death8")
+	stop
+	Death1:
+		Q0DA A 600
+	Stop
+	Death2:
+		Q0DA B 600
+	Stop
+	Death3:
+		Q0DA C 600
+	Stop
+	Death4:
+		Q0DA D 600
+	Stop
+	Death5:
+		Q0DA E 600
+	Stop
+	Death6:
+		Q0DA F 600
+	Stop
+	Death7:
+		Q0DA G 600
+	Stop
+	Death8:
+		Q0DA H 600
+	Stop
+	}
 }
 
 Actor ExplodingShellPuff : DnD_BasePuff {

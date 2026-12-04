@@ -7227,6 +7227,22 @@ bool IsDamageEventException(str dt) {
 			dt == "ForcedPainBypass" || dt == "IgniteNoPain";
 }
 
+// DoT ticks and other precomputed hits pass the event through; kill-type damage is not among them.
+bool IsPrecomputedDamage(str dt) {
+	return dt == "Special_NoPain" || dt == "SkipHandle" || dt == "ForcedPainBypass" || dt == "IgniteNoPain";
+}
+
+// A map-pack monster's DamageFactor "Normal", carried as a percent token since the engine factor scrambles DnD's damage.
+int ScaleDamageTaken(int victim, int dmg) {
+	if(!victim)
+		return dmg;
+	int pct = CheckActorInventory(victim, "DnD_DamageTakenPct");
+	if(!pct)
+		return dmg;
+	// split so million-sized hits cannot overflow the multiply
+	return Max(dmg > 0, (dmg / 100) * pct + ((dmg % 100) * pct + 50) / 100);
+}
+
 Script "DnD Cold Immunity Ticker" (int pnum) {
 	int tid = pnum + P_TIDSTART;
 	while(CheckActorInventory(tid, "DnD_ColdImmuneTimer") && IsActorAlive(tid)) {
@@ -7863,6 +7879,10 @@ Script "DnD Event Handler" (int type, int arg1, int arg2) EVENT {
 						arg1 *= 2;
 				}
 			}
+			else if(IsPrecomputedDamage(arg2)) {
+				SetActivator(0, AAPTR_DAMAGE_TARGET);
+				arg1 = ScaleDamageTaken(ActivatorTID(), arg1);
+			}
 			SetResultValue(arg1);
 			Terminate;
 		}
@@ -8332,6 +8352,7 @@ Script "DnD Event Handler" (int type, int arg1, int arg2) EVENT {
 			// 25% less damage taken
 			if(CheckActorInventory(victim, "WarmasterProtect"))
 				dmg = 3 * dmg / 4;
+			dmg = ScaleDamageTaken(victim, dmg);
 
 			if(isRipper)
 				dmg = ApplyPlayerRipperHit(pnum, shooter, victim, dmg);
@@ -8374,7 +8395,7 @@ Script "DnD Event Handler" (int type, int arg1, int arg2) EVENT {
 			if(IsPlayer(temp) && IsMonster(victim) && !(dmg_data & DND_DAMAGETYPEFLAG_IGNORERESISTS))
 				dmg = FactorMinionResists(temp - P_TIDSTART, GetPetSummonSpell(PetMonsterProperties[shooter - DND_PETTID_BEGIN].id), victim, dmg, factor);
 
-			dmg = AmplifyPainHit(victim, dmg);
+			dmg = ScaleDamageTaken(victim, AmplifyPainHit(victim, dmg));
 			if(IsMonster(victim))
 				dmg = HandleMinionHitGems(shooter, victim, dmg, pet_raw, factor, !(dmg_data & DND_DAMAGETYPEFLAG_IGNORERESISTS));
 			dmg = HandleVampirismHit(GetActorProperty(shooter, APROP_MASTERTID) - P_TIDSTART, shooter, dmg);

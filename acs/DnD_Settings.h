@@ -219,7 +219,7 @@ int GetDnDSettingAcceptedValue(int id) {
 		24,
 		5,
 		0.175,
-		0.005,
+		0.5,
 		
 		0
 	};

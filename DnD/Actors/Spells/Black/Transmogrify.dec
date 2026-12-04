@@ -21,11 +21,10 @@ Actor Spell_Transmogrify_Poof : DnD_SpecialFX {
 	RenderStyle Add
 	Alpha 0.9
 	Scale 0.8
-	Translation "0:255=%[0.00,0.00,0.00]:[1.40,1.80,0.30]"
 	States {
 		Spawn:
 			TNT1 A 0
-			D4FX GHIJKL 3 Bright
+			Q0BP GHIJKL 3 Bright
 		Stop
 	}
 }

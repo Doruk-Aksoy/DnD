@@ -11,7 +11,6 @@ ACTOR FlemoidBernabe : DnD_BaseHybridMonster {
 	Painsound "qbaron/pain"
 	Deathsound "qbaron/death"
 	Activesound "qbaron/active"
-	Translation "112:127=%[0.00,0.00,0.00]:[1.23,0.90,0.39]"
 	Minmissilechance 32
 	Species "Chex"
 	XScale 0.75
@@ -32,56 +31,56 @@ ACTOR FlemoidBernabe : DnD_BaseHybridMonster {
 		Goto SpawnSetup
 
 		SeeState:
-			C009 A 3 A_Chase
-			C009 A 0 A_PlaySound("gibbage/bslide")
-			C009 A 3 A_Chase
-			C009 BBC 3 A_Chase
-			C009 C 0 A_PlaySound("gibbage/bslide")
-			C009 C 3 A_Chase
-			C009 DD 3 A_Chase
+			Q0A8 A 3 A_Chase
+			Q0A8 A 0 A_PlaySound("gibbage/bslide")
+			Q0A8 A 3 A_Chase
+			Q0A8 BBC 3 A_Chase
+			Q0A8 C 0 A_PlaySound("gibbage/bslide")
+			Q0A8 C 3 A_Chase
+			Q0A8 DD 3 A_Chase
 		loop
 		IdleState:
-			C009 AABB 3 A_Look
+			Q0A8 AABB 3 A_Look
 		loop
 		MeleeState:
 		MissileState:
-			C009 E 0 A_Jump(96, "Spammy")
+			Q0A8 E 0 A_Jump(96, "Spammy")
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			C009 EF 6 A_FaceTarget
-			C009 G 7 A_CustomMissile ("BernabeBall", 52, 0, 0)
-			C009 FF 3 A_FaceTarget
-			C009 G 7 A_CustomMissile ("BernabeBall", 52, 0, 0)
-			C009 FF 3 A_FaceTarget
-			C009 G 7 A_CustomMissile ("BernabeBall", 52, 0, 0)
+			Q0A8 EF 6 A_FaceTarget
+			Q0A8 G 7 A_CustomMissile ("BernabeBall", 52, 0, 0)
+			Q0A8 FF 3 A_FaceTarget
+			Q0A8 G 7 A_CustomMissile ("BernabeBall", 52, 0, 0)
+			Q0A8 FF 3 A_FaceTarget
+			Q0A8 G 7 A_CustomMissile ("BernabeBall", 52, 0, 0)
 		goto See
 		Spammy:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			C009 EF 6 A_FaceTarget
-			C009 GGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-5.25, 5.25))
-			C009 G 1 A_CustomMissile ("BernabeBall", 52, 0, 0)
-			C009 FF 3 A_FaceTarget
-			C009 GGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-5.25, 5.25))
-			C009 G 1 A_CustomMissile ("BernabeBall", 52, 0, 0)
-			C009 FF 3 A_FaceTarget
-			C009 GGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-5.25, 5.25))
-			C009 G 1 A_CustomMissile ("BernabeBall", 52, 0, 0)
-			C009 FF 3 A_FaceTarget
-			C009 GGGGGGGGGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-9.25, 9.25))
+			Q0A8 EF 6 A_FaceTarget
+			Q0A8 GGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-5.25, 5.25))
+			Q0A8 G 1 A_CustomMissile ("BernabeBall", 52, 0, 0)
+			Q0A8 FF 3 A_FaceTarget
+			Q0A8 GGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-5.25, 5.25))
+			Q0A8 G 1 A_CustomMissile ("BernabeBall", 52, 0, 0)
+			Q0A8 FF 3 A_FaceTarget
+			Q0A8 GGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-5.25, 5.25))
+			Q0A8 G 1 A_CustomMissile ("BernabeBall", 52, 0, 0)
+			Q0A8 FF 3 A_FaceTarget
+			Q0A8 GGGGGGGGGG 2 A_CustomMissile ("BernabeBall2", 52, 0, frandom(-9.25, 9.25))
 		Goto See
 		PainState:
-			C009 H 2
-			C009 H 2 A_Pain
+			Q0A8 H 2
+			Q0A8 H 2 A_Pain
 		goto See
 		XDeathState:
 		DeathState:
-			C009 I 1 A_Scream
-			C009 I 3 A_SpawnItemEx("GenericGibber_Medium_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			C009 JKL 4
+			Q0A8 I 1 A_Scream
+			Q0A8 I 3 A_SpawnItemEx("GenericGibber_Medium_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
+			Q0A8 JKL 4
 			TNT1 A 0 A_NoBlocking
-			C009 MN 5
-			C009 O 5 A_KillMaster
+			Q0A8 MN 5
+			Q0A8 O 5 A_KillMaster
 		stop
 		Death.MagicSealing:
 			"####" "#" 0 A_KillMaster
@@ -100,11 +99,29 @@ ACTOR FlemoidBernabe : DnD_BaseHybridMonster {
 }
 
 Actor BernabeBall : MaximusBall {
-	Translation "112:127=%[0.00,0.00,0.00]:[1.23,0.90,0.39]"
+	States {
+		Spawn:
+			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
+		SpawnLoop:
+			Q0BB A 1
+		loop
+		Death:
+			Q0BB CDE 6
+		stop
+	}
 }
 
 Actor BernabeBall2 : QuadrumpusBall {
-	Translation "112:127=%[0.00,0.00,0.00]:[1.23,0.90,0.39]"
+	States {
+		Spawn:
+			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
+		SpawnLoop:
+			Q0BA AB 4
+		loop
+		Death:
+			Q0BA CDE 6
+		stop
+	}
 }
 
 ACTOR FlemoidBernabe_Elite : FlemoidBernabe { 

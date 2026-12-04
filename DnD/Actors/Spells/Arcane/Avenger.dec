@@ -1,0 +1,209 @@
+// On the Avenger while its anger lasts: quicker swings and throws.
+Actor DnD_AvengerEnraged : DnD_Boolean {}
+
+// Summon: Avenger (the Paladin's frames in gold): a melee blow, a ripping spear ("DnD Avenger Spear"), a shield ACS keeps.
+ACTOR Spell_Avenger : PetMonsterBase {
+	Health 1000
+	GibHealth -1000
+	Radius 24
+	Height 60
+	Speed 10
+	PainChance 30
+	Mass 1000
+	Scale 0.9
+	Stamina 1
+	MeleeRange 88
+	SeeSound "Paladin/Sight"
+	PainSound "Paladin/Pain"
+	DeathSound "Paladin/Death"
+	ActiveSound "Paladin/Active"
+	Obituary "%o was smitten by an avenger."
+	Tag "Avenger"
+	var int user_shield;
+	var int user_shieldback;
+	var int user_enrage;
+	var int user_enragecd;
+	var int user_speed;
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Monster Scale", 0, DND_PET_AVENGERID, -1, -1)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Minion Life", 0, DND_PET_AVENGERID)
+			TNT1 A 0 ACS_NamedExecuteAlways("DnD Pet Distance Move", 0)
+		SpawnLoop:
+			Q0CY AB 10 A_Look
+		Goto See
+		See:
+			Q0CY AABBCCDD 3 A_Chase
+		Loop
+		Melee:
+			TNT1 A 0 A_AlertMonsters(0, AMF_TARGETNONPLAYER)
+			TNT1 A 0 A_JumpIfInventory("DnD_AvengerEnraged", 1, "MeleeFast")
+			Q0CY MN 6 A_FaceTarget
+			Q0CY O 6 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("DnD Spell Minion Hit", MINIONHIT_AVENGERMELEE, 0), "weapons/vblhit", "weapons/vblswg", "Magic")
+		Goto See
+		MeleeFast:
+			Q0CY MN 4 A_FaceTarget
+			Q0CY O 4 A_CustomMeleeAttack(ACS_NamedExecuteWithResult("DnD Spell Minion Hit", MINIONHIT_AVENGERMELEE, 0), "weapons/vblhit", "weapons/vblswg", "Magic")
+		Goto See
+		Missile:
+			TNT1 A 0 A_AlertMonsters(0, AMF_TARGETNONPLAYER)
+			TNT1 A 0 A_Jump(160, "See")
+			TNT1 A 0 A_JumpIfInventory("DnD_AvengerEnraged", 1, "MissileFast")
+			Q0CY I 8 A_FaceTarget
+			Q0CY J 6 Bright ACS_NamedExecuteWithResult("DnD Avenger Spear")
+			Q0CY I 6
+		Goto See
+		MissileFast:
+			Q0CY I 5 A_FaceTarget
+			Q0CY J 4 Bright ACS_NamedExecuteWithResult("DnD Avenger Spear")
+			Q0CY I 4
+		Goto See
+		Pain:
+			Q0CY P 3
+			Q0CY P 3 A_Pain
+		Goto See
+		Death:
+			"####" "#" 0 ACS_NamedExecuteAlways("DnD On Summon Death Check", 0, DND_PET_AVENGERID)
+			Q0CY Q 7 A_Scream
+			Q0CY RS 7
+			Q0CY T 7 A_NoBlocking
+			Q0CY UV 7
+			Q0CY W 35
+			Q0CY W 1 A_FadeOut(0.05)
+		Wait
+	}
+}
+
+// The spear of light (AVSPEAR.md3): through bodies to a wall; ACS strikes for it, sets its pitch and drops its tid at
+// its end. Its glow and wake ride it a tic (glued), then the wake stays behind.
+Actor Spell_Avenger_Spear {
+	PROJECTILE
+	+THRUACTORS
+	Speed 25
+	Radius 6
+	Height 8
+	Damage 0
+	RenderStyle Add
+	Alpha 1.0
+	States {
+		Spawn:
+			AVSP A 0 A_SpawnItemEx("Spell_Avenger_Glow", velx * -0.9200, vely * -0.9200, velz * -0.9200, velx, vely, velz, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEPOSITION | SXF_ABSOLUTEVELOCITY)
+			AVSP A 0 A_SpawnItemEx("Spell_Avenger_Mote", velx * -2.8400 + frandom(-1.5, 1.5), vely * -2.8400 + frandom(-1.5, 1.5), velz * -2.8400 + frandom(-1.5, 1.5), velx, vely, velz, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEPOSITION | SXF_ABSOLUTEVELOCITY)
+			AVSP A 0 A_SpawnItemEx("Spell_Avenger_Mote", velx * -3.0900 + frandom(-1.5, 1.5), vely * -3.0900 + frandom(-1.5, 1.5), velz * -3.0900 + frandom(-1.5, 1.5), velx, vely, velz, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEPOSITION | SXF_ABSOLUTEVELOCITY)
+			AVSP A 0 A_SpawnItemEx("Spell_Avenger_Mote", velx * -3.3400 + frandom(-1.5, 1.5), vely * -3.3400 + frandom(-1.5, 1.5), velz * -3.3400 + frandom(-1.5, 1.5), velx, vely, velz, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEPOSITION | SXF_ABSOLUTEVELOCITY)
+			AVSP A 0 A_SpawnItemEx("Spell_Avenger_Mote", velx * -3.5900 + frandom(-1.5, 1.5), vely * -3.5900 + frandom(-1.5, 1.5), velz * -3.5900 + frandom(-1.5, 1.5), velx, vely, velz, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION | SXF_ABSOLUTEPOSITION | SXF_ABSOLUTEVELOCITY)
+			AVSP A 1 Bright
+		Loop
+		Death:
+			TNT1 A 0 Thing_ChangeTID(0, 0)
+			TNT1 A 0 A_Stop
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_End", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION)
+			AVSP A 1 Bright A_FadeOut(0.25)
+		Wait
+	}
+}
+
+// A glow on the head: it moves with the spear and the next tic's replaces it.
+Actor Spell_Avenger_Glow {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.55
+	States {
+		Spawn:
+			AVSG A 2 Bright
+		Stop
+	}
+}
+
+// Gold motes: they move with the spear for their first tic, then stay behind, rising a little as they fade.
+Actor Spell_Avenger_Mote {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.85
+	Scale 0.45
+	States {
+		Spawn:
+			AVMT A 1 Bright
+			AVMT A 1 Bright A_ChangeVelocity(0, 0, frandom(0.1, 0.4), CVF_REPLACE)
+		Fade:
+			AVMT A 1 Bright A_SetScale(scalex * 0.94)
+			TNT1 A 0 A_FadeOut(0.06)
+		Loop
+	}
+}
+
+// The spear's end: a flash, and its light thrown apart.
+Actor Spell_Avenger_End {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 1.0
+	Scale 0.5
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.5, 4.5), 0, frandom(-1.5, 3.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+		Flash:
+			AVFL A 1 Bright A_SetScale(scalex * 1.1)
+			TNT1 A 0 A_FadeOut(0.14)
+		Loop
+	}
+}
+
+Actor Spell_Avenger_Shard {
+	+NOINTERACTION
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 1.0
+	Scale 0.4
+	States {
+		Spawn:
+			AVMT A 1 Bright A_ChangeVelocity(velx * 0.9, vely * 0.9, velz - 0.2, CVF_REPLACE)
+			TNT1 A 0 A_FadeOut(0.05)
+		Loop
+	}
+}
+
+// A struck enemy ("DnD Avenger Spear Hit FX"): a small flash, a few sparks.
+Actor Spell_Avenger_Hit {
+	+NOINTERACTION
+	+NOGRAVITY
+	+CLIENTSIDEONLY
+	RenderStyle Add
+	Alpha 0.9
+	Scale 0.28
+	States {
+		Spawn:
+			TNT1 A 0
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.0, 3.0), 0, frandom(-1.0, 2.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.0, 3.0), 0, frandom(-1.0, 2.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.0, 3.0), 0, frandom(-1.0, 2.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.0, 3.0), 0, frandom(-1.0, 2.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.0, 3.0), 0, frandom(-1.0, 2.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+			TNT1 A 0 A_SpawnItemEx("Spell_Avenger_Shard", 0, 0, 0, frandom(1.0, 3.0), 0, frandom(-1.0, 2.0), random(0, 359), SXF_NOCHECKPOSITION | SXF_ABSOLUTEANGLE)
+		Flash:
+			AVFL A 1 Bright A_SetScale(scalex * 1.12)
+			TNT1 A 0 A_FadeOut(0.18)
+		Loop
+	}
+}

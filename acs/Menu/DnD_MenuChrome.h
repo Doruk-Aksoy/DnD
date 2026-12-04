@@ -818,35 +818,40 @@ void ProcessTrade (int pnum, int posy, int low, int high, int tradeflag, bool gi
 	}
 }
 
-void DrawFrequentRedrawItems(int curopt, int pnum) {
-	// generally used for drawing things right under cursor that are messages and such, and not dragged items
-	// check if we have used an assimilation orb, if we did draw text under cursor
-	if(curopt == MENU_LOAD_CRAFTING_INVENTORY) {
-		int i = CheckInventory("DnD_UsedTwoItemRequirementMaterial") - 1;
-		bool doDraw = false;
-		str text = "";
-		if(i != -1) {
-			// player used an assimilation orb, figure out if they made a choice or not
-			if(GlobalItemStorage.PlayerInventoryList[pnum][i].item_type == DND_ITEM_ORB && GlobalItemStorage.PlayerInventoryList[pnum][i].item_subtype == DND_ORB_ASSIMILATION) {
-				doDraw = true;
-				if(!CheckInventory("DnD_SelectedInventoryBox"))
-					text = StrParam(s:"\c[Q2]", l:"DND_MENU_ASSIMORB1");
-				else
-					text = StrParam(s:"\c[Q2]", l:"DND_MENU_ASSIMORB2");
-			}
-		}
-
-		// draw right under crosshair
-		if(doDraw) {
-			int x = HUDMAX_XF - (PlayerCursorData.posx & MMASK) + 16.0;
-			int y = HUDMAX_YF - (PlayerCursorData.posy & MMASK) + 24.0;
-			MenuHudSize(HUDMAX_X, HUDMAX_Y);
-			SetFont("NMENUFNT");
-			MenuClipRect((x >> 16) - 8, (y >> 16) - 8, 96, 64, 96);
-			HudMessage(s:text; HUDMSG_PLAIN, RPGMENUCURSORID + 1, -1, MenuX(x + 0.1), MenuY(y + 0.1), 0.0);
-			MenuClipRect(0, 0, 0, 0, 0);
-		}
+// The held crafting material on the cursor, and which item a two item material wants next.
+void MchCraftDrawHeld(int pnum, int page) {
+	mch_craft_T module& c = GetMchCraft();
+	bool show = (page == MENU_LOAD_CRAFTING_WEAPON || page == MENU_LOAD_CRAFTING_INVENTORY) && c.page == page;
+	// kept by the run key: letting go of it drops the material
+	if(c.kept && !IsButtonHeld(GetPlayerInput(-1, INPUT_BUTTONS), BT_SPEED))
+		MchCraftHold(pnum, -1);
+	if(show) {
+		MchCraftCheckHeld(pnum);
+		show = c.pick != -1;
 	}
+	if(!show) {
+		if(c.held_drawn)
+			DeleteTextRange(MCH_ID_HELDICON, MCH_ID_HELDHINT);
+		c.held_drawn = false;
+		return;
+	}
+	c.held_drawn = true;
+	int x = HUDMAX_XF - (PlayerCursorData.posx & MMASK), y = HUDMAX_YF - (PlayerCursorData.posy & MMASK);
+	// half size, on a canvas twice as big, so it marks the cursor without covering the item under it
+	MenuHudSize(HUDMAX_X * 2, HUDMAX_Y * 2);
+	SetFont(GetItemImage(GlobalItemStorage.PlayerInventoryList[pnum][c.pick].item_image));
+	HudMessage(s:"A"; HUDMSG_PLAIN, MCH_ID_HELDICON, CR_WHITE, MenuX(2 * x + 0.4), MenuY(2 * y), 0.0, 0.0);
+	MenuHudSize(HUDMAX_X, HUDMAX_Y);
+	if(page != MENU_LOAD_CRAFTING_INVENTORY || !IsTwoSelectionItem(pnum, c.pick)) {
+		DeleteText(MCH_ID_HELDHINT);
+		return;
+	}
+	x += 16.0;
+	y += 24.0;
+	SetFont("NMENUFNT");
+	MenuClipRect((x >> 16) - 8, (y >> 16) - 8, 96, 64, 96);
+	HudMessage(s:"\c[Q2]", l:(c.first == -1) ? "DND_MENU_ASSIMORB1" : "DND_MENU_ASSIMORB2"; HUDMSG_PLAIN, MCH_ID_HELDHINT, -1, MenuX(x + 0.1), MenuY(y + 0.1), 0.0);
+	MenuClipRect(0, 0, 0, 0, 0);
 }
 
 void HandleAmmoPurchase(int pnum, int slot, int itemid, int shop_index, bool givefull, bool isSpecialAmmo) {
@@ -2160,28 +2165,37 @@ str GetInventoryCellPic(int pnum, int bid, int boff, int source) {
 void DrawInventoryBlock(int idx, int idy, int bid, bool hasItem, int basex, int basey, int skip, int idbase, int source, int pnum, int boff, int itemskipx, int itemskipy) {
 	int temp;
 	int img = GetItemSyncValue(pnum, DND_SYNC_ITEMIMAGE, bid, -1, source);
+	int add = GetSpreadPreview(pnum, bid + boff), take = GetCollectTake(bid + boff);
 	// inventory icon
 	if(hasItem && (PlayerCursorData.itemDragInfo.topboxid != bid || PlayerCursorData.itemDragInfo.source != source)) {
 		// shift down tall items height - 1 times
 		temp = (GetItemSyncValue(pnum, DND_SYNC_ITEMHEIGHT, bid, -1, source) - 1) * ITEMOFFSETSCALE;
 		SetFont(GetItemImage(img, true));
+		// a stack a collect sweep takes whole fades out
 		HudMessage(
 			s:"A"; 
-			HUDMSG_PLAIN, idbase - bid - boff - MAX_INVENTORY_BOXES - 2, 
+			HUDMSG_PLAIN | HUDMSG_ALPHA, idbase - bid - boff - MAX_INVENTORY_BOXES - 2, 
 			CR_WHITE, 
 			MenuX(basex - (MAXINVENTORYBLOCKS_VERT - idy - 1) * itemskipx + (GetItemSyncValue(pnum, DND_SYNC_ITEMWIDTH, bid, -1, source) - 1) * ITEMOFFSETSCALE), 
 			MenuY(basey - (MAXINVENTORYBLOCKS_HORIZ - idx - 1) * itemskipy + temp), 
 			0.0, 
-			0.0
+			(take && take == GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, bid, -1, source)) ? 0.35 : 1.0
 		);
 	
-		temp = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, bid, -1, source);
+		temp = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, bid, -1, source) + add - take;
 		if(temp) {
 			SetFont("NMENUFNT");
-			HudMessage(d:temp; HUDMSG_PLAIN, idbase - bid - boff - 2 * MAX_INVENTORY_BOXES - 2, CR_WHITE, MenuX(basex - (MAXINVENTORYBLOCKS_VERT - idy - 1) * itemskipx + 14.2), MenuY(basey - (MAXINVENTORYBLOCKS_HORIZ - idx - 1) * itemskipy + 8.0), 0.0, 0.0);
+			HudMessage(d:temp; HUDMSG_PLAIN, idbase - bid - boff - 2 * MAX_INVENTORY_BOXES - 2, (add || take) ? CR_GOLD : CR_WHITE, MenuX(basex - (MAXINVENTORYBLOCKS_VERT - idy - 1) * itemskipx + 14.2), MenuY(basey - (MAXINVENTORYBLOCKS_HORIZ - idx - 1) * itemskipy + 8.0), 0.0, 0.0);
 		}
 		else
 			DeleteText(idbase - bid - boff - 2 * MAX_INVENTORY_BOXES - 2);
+	}
+	else if(add) {
+		// an empty box a held stack is being spread over shows, faded, what it will get
+		SetFont(GetItemImage(GetSpread().himg, true));
+		HudMessage(s:"A"; HUDMSG_PLAIN | HUDMSG_ALPHA, idbase - bid - boff - MAX_INVENTORY_BOXES - 2, CR_WHITE, MenuX(basex - (MAXINVENTORYBLOCKS_VERT - idy - 1) * itemskipx), MenuY(basey - (MAXINVENTORYBLOCKS_HORIZ - idx - 1) * itemskipy), 0.0, 0.5);
+		SetFont("NMENUFNT");
+		HudMessage(d:add; HUDMSG_PLAIN, idbase - bid - boff - 2 * MAX_INVENTORY_BOXES - 2, CR_GOLD, MenuX(basex - (MAXINVENTORYBLOCKS_VERT - idy - 1) * itemskipx + 14.2), MenuY(basey - (MAXINVENTORYBLOCKS_HORIZ - idx - 1) * itemskipy + 8.0), 0.0, 0.0);
 	}
 	else { // refresh picture if swapped
 		DeleteText(idbase - bid - boff - MAX_INVENTORY_BOXES - 2);
@@ -2395,7 +2409,8 @@ void DoInventoryBoxDraw(int boxid, int prevclick, int bh, int bw, int basex, int
 	if(boxid - 1 == bid + offset) {
 		// highlight the current box we hovered on
 		InventoryBoxLit[boxid - 1] = BOXLIT_STATE_CURSORON;
-		if(topboxid != -1)
+		// no item card while a stack is being spread: it would cover the boxes being swept
+		if(topboxid != -1 && !GetSpread().button && !GetTradeAmount().open)
 			UpdateCursorHoverData(topboxid, source, 0, pnum, offset, dimx, dimy);
 		else {
 			if(PlayerCursorData.itemHovered != -1)
@@ -2435,6 +2450,7 @@ void HandleInventoryView(int boxid) {
 	//CleanInventoryInfo();
 	int pnum = PlayerNumber();
 	UpdateDraggedItemLitBoxes(boxid, 0, MAX_INVENTORY_BOXES, pnum, DND_LITVIEW_INVENTORY);
+	MarkSpreadLitBoxes(DND_LITVIEW_INVENTORY);
 
 	// The sort button's id is one past the grid, and the box drawer reads boxid - 1 straight into
 	// the item array -- handing it that would index off the end. It is not a grid box, so as far as
@@ -2449,6 +2465,467 @@ void HandleInventoryView(int boxid) {
 
 	MchInventorySort(boxid == INVSORT_BOXID, RPGMENUINVENTORYID - 3 * MAX_INVENTORY_BOXES - 20);
 	SetFont("NMENUFNT");
+}
+
+// ---------------------------------------------------------------- stack spreading (Minecraft style)
+// A held 1x1 stack swept over boxes spreads (right one each, left evenly); an empty handed sweep or double click collects.
+#define SPREAD_GRIDBIT 14
+#define SPREAD_EVENBIT 15
+#define SPREAD_ALLBIT 16
+#define SPREAD_DBLTICS 10
+
+enum {
+	SPREAD_MODE_SPREAD,
+	SPREAD_MODE_COLLECT
+};
+
+typedef struct {
+	int button;
+	int mode;
+	int view;
+	int grid;
+	int press;
+	int count;
+	int lo;
+	int hi;
+	int lo2;
+	int hi2;
+	int hsrc;
+	int hidx;
+	int htype;
+	int hsub;
+	int himg;
+	int n;
+	int cap;
+	int taken;
+	int dbl_box;
+	int dbl_tic;
+	bool send;
+	int send_input;
+	int send_box;
+	int send_extra;
+	bool send2;
+	int send_box2;
+	int send_extra2;
+	bool count_drawn;
+} spread_T;
+
+// what a collect sweep takes from each box of the view, worked out once a tic while it is dragged
+int[] module& GetCollectTakes() {
+	static int takes[2 * MAX_INVENTORY_BOXES];
+	return takes;
+}
+
+spread_T module& GetSpread() {
+	static spread_T s;
+	return s;
+}
+
+// the server's scratch copy: single player runs both sides in one module
+spread_T module& GetSpreadServer() {
+	static spread_T s;
+	return s;
+}
+
+// the view spreading works in, or -1; in a trade it only ever lands in our own offer (GetSpreadRoom)
+int GetSpreadView() {
+	if(CheckInventory("InTradeView"))
+		return DND_LITVIEW_TRADE;
+	if(CheckInventory("DnD_StashView"))
+		return DND_LITVIEW_STASH;
+	if(CheckInventory("DnD_InventoryView"))
+		return DND_LITVIEW_INVENTORY;
+	return -1;
+}
+
+// Fills the held stack's source, box, kind and count into s; false when nothing spreadable is held.
+bool GetSpreadHeld(int pnum, int view, spread_T module& s) {
+	int sel = CheckInventory("DnD_SelectedInventoryBox");
+	if(!sel || view == -1)
+		return false;
+	s.hsrc = DND_SYNC_ITEMSOURCE_PLAYERINVENTORY;
+	s.hidx = sel - 1;
+	if(view == DND_LITVIEW_STASH) {
+		if(sel > MAX_INVENTORY_BOXES)
+			s.hidx -= MAX_INVENTORY_BOXES;
+		else
+			s.hsrc = DND_SYNC_ITEMSOURCE_STASH | ((CheckInventory("DnD_PlayerPreviousPage") - 1) << 16);
+	}
+	else if(view == DND_LITVIEW_TRADE) {
+		if(sel <= MAX_INVENTORY_BOXES)
+			return false;
+		s.hidx -= (sel > 2 * MAX_INVENTORY_BOXES) ? 2 * MAX_INVENTORY_BOXES : MAX_INVENTORY_BOXES;
+		if(sel <= 2 * MAX_INVENTORY_BOXES)
+			s.hsrc = DND_SYNC_ITEMSOURCE_TRADEVIEW;
+	}
+	if(s.hidx < 0 || s.hidx >= MAX_INVENTORY_BOXES)
+		return false;
+	s.htype = GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, s.hidx, -1, s.hsrc);
+	s.hsub = GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, s.hidx, -1, s.hsrc);
+	s.himg = GetItemSyncValue(pnum, DND_SYNC_ITEMIMAGE, s.hidx, -1, s.hsrc);
+	s.n = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, s.hidx, -1, s.hsrc);
+	return IsStackedItem(s.htype) && s.n > 0 && GetItemSyncValue(pnum, DND_SYNC_ITEMWIDTH, s.hidx, -1, s.hsrc) == 1 && GetItemSyncValue(pnum, DND_SYNC_ITEMHEIGHT, s.hidx, -1, s.hsrc) == 1;
+}
+
+// how many of the held stack box b (0 based, across the view's grids) can still take
+int GetSpreadRoom(int pnum, int view, int b, spread_T module& s) {
+	int grid = b / MAX_INVENTORY_BOXES, l = b % MAX_INVENTORY_BOXES, src = GetLitBoxSource(view, grid);
+	if(src == s.hsrc && l == s.hidx)
+		return 0;
+	if(view == DND_LITVIEW_TRADE && (grid != 1 || CheckInventory("DnD_Trade_Confirmed") || CheckInventory("DnD_Trade_CancelButtonPress")))
+		return 0;
+	if((src & 0xFFFF) == DND_SYNC_ITEMSOURCE_STASH && (src >> 16) == PAGEID_STASHTAB_ORBS && s.htype != DND_ITEM_ORB)
+		return 0;
+	int top = GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, l, -1, src) - 1;
+	if(top == -1)
+		return GetStackValue(s.htype, src);
+	if(top != l || GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, l, -1, src) != s.htype || GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, l, -1, src) != s.hsub)
+		return 0;
+	return Max(GetStackValue(s.htype, src) - GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, l, -1, src), 0);
+}
+
+bool IsSpreadBox(spread_T module& s, int l) {
+	if(l < 31)
+		return (s.lo >> l) & 1;
+	return (s.hi >> (l - 31)) & 1;
+}
+
+// serverside -- lo holds boxes 0-30 of one grid, extra boxes 31-44, the grid and whether the stack splits evenly
+void HandleStackSpread(int pnum, int lo, int extra) {
+	spread_T module& s = GetSpreadServer();
+	int view = GetSpreadView(), grid = (extra >> SPREAD_GRIDBIT) & 1, i, k = 0, per, give, room, src;
+	if(!GetSpreadHeld(pnum, view, s) || ((view == DND_LITVIEW_TRADE) ? grid != 1 : (grid && view != DND_LITVIEW_STASH)))
+		return;
+	src = GetLitBoxSource(view, grid);
+	// an offer piece remembers the inventory box its stack came from, so a trade that falls through can hand it back
+	int origin = (s.hsrc == DND_SYNC_ITEMSOURCE_TRADEVIEW) ? GetTradeItemOrigin(pnum, s.hidx) : s.hidx;
+	if((src & 0xFFFF) == DND_SYNC_ITEMSOURCE_STASH && (src >> 16) == PAGEID_STASHTAB_ORBS && s.htype != DND_ITEM_ORB) {
+		ShowPopup(POPUP_ORBSONLY, false, 0);
+		return;
+	}
+	s.lo = lo;
+	s.hi = extra & ((1 << SPREAD_GRIDBIT) - 1);
+	for(i = 0; i < MAX_INVENTORY_BOXES; ++i)
+		if(IsSpreadBox(s, i) && GetSpreadRoom(pnum, view, i + grid * MAX_INVENTORY_BOXES, s))
+			++k;
+	if(!k)
+		return;
+	per = ((extra >> SPREAD_EVENBIT) & 1) ? Max(s.n / k, 1) : 1;
+	for(i = 0; i < MAX_INVENTORY_BOXES && s.n; ++i) {
+		if(!IsSpreadBox(s, i) || !(room = GetSpreadRoom(pnum, view, i + grid * MAX_INVENTORY_BOXES, s)))
+			continue;
+		give = Min(Min(per, room), s.n);
+		if(GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, i, -1, src)) {
+			SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, src) + give, src);
+			SyncItemStack(pnum, i, src);
+		}
+		else {
+			CloneItemToSpot(pnum, s.hidx, s.hsrc, i, true, src);
+			SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, give, src);
+			SyncItemData(pnum, i, src, -1, -1);
+			if(IsPlayerTradeGrid(pnum, src))
+				SetTradeItemOrigin(pnum, i, origin);
+		}
+		s.n -= give;
+	}
+	if(s.n) {
+		SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, s.hidx, -1, s.n, s.hsrc);
+		SyncItemStack(pnum, s.hidx, s.hsrc);
+	}
+	else {
+		if(IsPlayerTradeGrid(pnum, s.hsrc))
+			SetTradeItemOrigin(pnum, s.hidx, -1);
+		FreeItem(pnum, s.hidx, s.hsrc, false);
+		SetInventory("DnD_SelectedInventoryBox", 0);
+	}
+	if(view == DND_LITVIEW_TRADE) {
+		TradeOfferChanged(pnum);
+		SendOwnerScript("DnD Refresh Request", pnum, pnum, 1);
+		SendOwnerScript("DnD Refresh Request", GetTradee(), GetTradee(), 1);
+	}
+	LocalAmbientSound("RPG/MenuChoose", 127);
+}
+
+void AddSpreadBox(spread_T module& s, int l) {
+	if(l < 31)
+		s.lo |= 1 << l;
+	else
+		s.hi |= 1 << (l - 31);
+	++s.count;
+}
+
+// the collect mask spans both grids: grid 0 in lo/hi, grid 1 in lo2/hi2
+bool IsCollectBox(spread_T module& s, int b) {
+	int l = b % MAX_INVENTORY_BOXES;
+	if(b < MAX_INVENTORY_BOXES)
+		return IsSpreadBox(s, l);
+	if(l < 31)
+		return (s.lo2 >> l) & 1;
+	return (s.hi2 >> (l - 31)) & 1;
+}
+
+void AddCollectBox(spread_T module& s, int b) {
+	int l = b % MAX_INVENTORY_BOXES;
+	if(b < MAX_INVENTORY_BOXES) {
+		AddSpreadBox(s, l);
+		return;
+	}
+	if(l < 31)
+		s.lo2 |= 1 << l;
+	else
+		s.hi2 |= 1 << (l - 31);
+	++s.count;
+}
+
+// the stack in box b (0 based, across the view's grids) when the held kind can collect it, else 0
+int GetCollectStack(int pnum, int view, int b, spread_T module& s) {
+	int l = b % MAX_INVENTORY_BOXES, src = GetLitBoxSource(view, b / MAX_INVENTORY_BOXES);
+	if((src == s.hsrc && l == s.hidx) || GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, l, -1, src) != l + 1)
+		return 0;
+	if(GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, l, -1, src) != s.htype || GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, l, -1, src) != s.hsub)
+		return 0;
+	return GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, l, -1, src);
+}
+
+void QueueSpreadSend(spread_T module& s, int input, int box, int extra) {
+	if(s.send) {
+		s.send2 = true;
+		s.send_box2 = box;
+		s.send_extra2 = extra;
+		return;
+	}
+	s.send = true;
+	s.send_input = input;
+	s.send_box = box;
+	s.send_extra = extra;
+}
+
+// the send block took the queued message: the next one waits its turn
+void NextSpreadSend() {
+	spread_T module& s = GetSpread();
+	s.send = s.send2;
+	s.send_box = s.send_box2;
+	s.send_extra = s.send_extra2;
+	s.send2 = false;
+}
+
+// An empty handed press on a 1x1 stack: the pick up goes out as always, and the sweep collects into that stack.
+bool StartCollect(int pnum, int view, int b, spread_T module& s) {
+	int l = b % MAX_INVENTORY_BOXES, bpress = GetPlayerInput(-1, INPUT_BUTTONS);
+	if(CheckInventory("DnD_SelectedCharmBox") || IsButtonHeld(bpress, BT_CROUCH) || IsButtonHeld(bpress, BT_JUMP))
+		return false;
+	s.hsrc = GetLitBoxSource(view, b / MAX_INVENTORY_BOXES);
+	s.hidx = l;
+	if(GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, l, -1, s.hsrc) != l + 1)
+		return false;
+	s.htype = GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, l, -1, s.hsrc);
+	s.hsub = GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, l, -1, s.hsrc);
+	s.himg = GetItemSyncValue(pnum, DND_SYNC_ITEMIMAGE, l, -1, s.hsrc);
+	s.n = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, l, -1, s.hsrc);
+	if(!IsStackedItem(s.htype) || s.n < 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMWIDTH, l, -1, s.hsrc) != 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMHEIGHT, l, -1, s.hsrc) != 1)
+		return false;
+	s.cap = GetStackValue(s.htype, s.hsrc);
+	s.button = BT_ATTACK;
+	s.mode = SPREAD_MODE_COLLECT;
+	s.view = view;
+	s.count = 0;
+	s.taken = 0;
+	s.lo = 0;
+	s.hi = 0;
+	s.lo2 = 0;
+	s.hi2 = 0;
+	return true;
+}
+
+// what each swept box gives, in box order (grid 0 first) as the server takes them, until the stack is full
+void UpdateCollectTakes(int pnum, spread_T module& s) {
+	int[] module& t = GetCollectTakes();
+	int room = s.cap - s.n;
+	s.taken = 0;
+	for(int b = 0; b < 2 * MAX_INVENTORY_BOXES; ++b) {
+		t[b] = 0;
+		if(room > 0 && IsCollectBox(s, b)) {
+			t[b] = Min(GetCollectStack(pnum, s.view, b, s), room);
+			room -= t[b];
+			s.taken += t[b];
+		}
+	}
+}
+
+int HandleCollectGesture(int pnum, int view, int b, bool ingrid, bool can_send, spread_T module& s) {
+	// the stack collected into went away (dropped, sorted, moved): forget the sweep
+	if(view != s.view || GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, s.hidx, -1, s.hsrc) != s.htype || GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, s.hidx, -1, s.hsrc) != s.hsub) {
+		s.button = 0;
+		return 0;
+	}
+	s.n = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, s.hidx, -1, s.hsrc);
+	if(IsButtonHeld(GetPlayerInput(-1, INPUT_BUTTONS), BT_ATTACK)) {
+		if(ingrid && !IsCollectBox(s, b) && s.n + s.taken < s.cap && GetCollectStack(pnum, view, b, s)) {
+			AddCollectBox(s, b);
+			LocalAmbientSound("RPG/MenuMove", 127);
+		}
+		UpdateCollectTakes(pnum, s);
+		return 0;
+	}
+	s.button = 0;
+	if(s.lo | s.hi)
+		QueueSpreadSend(s, DND_MENUINPUT_COLLECT, s.lo, s.hi);
+	if(s.lo2 | s.hi2)
+		QueueSpreadSend(s, DND_MENUINPUT_COLLECT, s.lo2, s.hi2 | (1 << SPREAD_GRIDBIT));
+	return (s.send && can_send) ? s.send_input : 0;
+}
+
+// A press on a box that can take the held stack starts a spread, boxes swept while the button stays down join it,
+// and the release sends it; a left press that touched one box only is the plain click. Right clicks never split now.
+int HandleStackSpreadInput(int pnum, int input, int mainboxid, int boxid, bool can_send) {
+	spread_T module& s = GetSpread();
+	int view = GetSpreadView(), b = boxid - 1, grids = (view == DND_LITVIEW_STASH) ? 2 : (view == DND_LITVIEW_TRADE) ? 3 : 1;
+	bool ingrid = view != -1 && mainboxid == MAINBOX_NONE && boxid != MAINBOX_NONE && b < grids * MAX_INVENTORY_BOXES;
+	if(s.send) {
+		if(view == -1) {
+			s.send = false;
+			s.send2 = false;
+			return input;
+		}
+		return can_send ? s.send_input : 0;
+	}
+	if(view == -1) {
+		s.button = 0;
+		return input;
+	}
+	// a quick second click on the stack just picked up collects every stack of its kind in sight
+	if(!s.button && input == DND_MENUINPUT_LCLICK && ingrid && view != DND_LITVIEW_TRADE && boxid == s.dbl_box && Timer() - s.dbl_tic <= SPREAD_DBLTICS) {
+		s.dbl_box = 0;
+		QueueSpreadSend(s, DND_MENUINPUT_COLLECT, 0, 1 << SPREAD_ALLBIT);
+		return can_send ? s.send_input : 0;
+	}
+	if(s.button && s.mode == SPREAD_MODE_COLLECT)
+		return HandleCollectGesture(pnum, view, b, ingrid, can_send, s);
+	if(!s.button && input == DND_MENUINPUT_LCLICK && ingrid && view != DND_LITVIEW_TRADE && !CheckInventory("DnD_SelectedInventoryBox") && StartCollect(pnum, view, b, s)) {
+		s.dbl_box = boxid;
+		s.dbl_tic = Timer();
+		return input;
+	}
+	if(!GetSpreadHeld(pnum, view, s)) {
+		s.button = 0;
+		return input;
+	}
+	if(!s.button) {
+		if(input != DND_MENUINPUT_LCLICK && input != DND_MENUINPUT_RCLICK)
+			return input;
+		if(!ingrid || !GetSpreadRoom(pnum, view, b, s))
+			return (input == DND_MENUINPUT_RCLICK) ? 0 : input;
+		s.button = (input == DND_MENUINPUT_LCLICK) ? BT_ATTACK : BT_ALTATTACK;
+		s.mode = SPREAD_MODE_SPREAD;
+		s.view = view;
+		s.grid = b / MAX_INVENTORY_BOXES;
+		s.press = boxid;
+		s.count = 0;
+		s.lo = 0;
+		s.hi = 0;
+		AddSpreadBox(s, b % MAX_INVENTORY_BOXES);
+		return 0;
+	}
+	if(IsButtonHeld(GetPlayerInput(-1, INPUT_BUTTONS), s.button)) {
+		if(ingrid && b / MAX_INVENTORY_BOXES == s.grid && s.count < s.n && !IsSpreadBox(s, b % MAX_INVENTORY_BOXES) && GetSpreadRoom(pnum, view, b, s)) {
+			AddSpreadBox(s, b % MAX_INVENTORY_BOXES);
+			LocalAmbientSound("RPG/MenuMove", 127);
+		}
+		return 0;
+	}
+	if(s.count == 1 && s.button == BT_ATTACK)
+		QueueSpreadSend(s, DND_MENUINPUT_LCLICK, s.press, 0);
+	else
+		QueueSpreadSend(s, DND_MENUINPUT_SPREAD, s.lo, s.hi | (s.grid << SPREAD_GRIDBIT) | ((s.button == BT_ATTACK) << SPREAD_EVENBIT));
+	s.button = 0;
+	return can_send ? s.send_input : 0;
+}
+
+// what box b (0 based, across the view's grids) gains from the spread being dragged, 0 when it is not in it
+int GetSpreadPreview(int pnum, int b) {
+	spread_T module& s = GetSpread();
+	if(!s.button || s.mode != SPREAD_MODE_SPREAD || b / MAX_INVENTORY_BOXES != s.grid || !IsSpreadBox(s, b % MAX_INVENTORY_BOXES))
+		return 0;
+	if(s.button == BT_ALTATTACK)
+		return 1;
+	return Min(s.n / s.count, GetSpreadRoom(pnum, s.view, b, s));
+}
+
+// what box b gives up to the collect sweep being dragged
+int GetCollectTake(int b) {
+	spread_T module& s = GetSpread();
+	if(!s.button || s.mode != SPREAD_MODE_COLLECT || b < 0 || b >= 2 * MAX_INVENTORY_BOXES)
+		return 0;
+	return GetCollectTakes()[b];
+}
+
+// the swept boxes light up as the hovered one does
+void MarkSpreadLitBoxes(int view) {
+	spread_T module& s = GetSpread();
+	if(!s.button || s.view != view)
+		return;
+	for(int b = 0; b < 2 * MAX_INVENTORY_BOXES; ++b)
+		if((s.mode == SPREAD_MODE_COLLECT) ? IsCollectBox(s, b) : (b / MAX_INVENTORY_BOXES == s.grid && IsSpreadBox(s, b % MAX_INVENTORY_BOXES)))
+			InventoryBoxLit[b] = BOXLIT_STATE_CURSORON;
+}
+
+// what the hand holds while a spread or collect is dragged, beside the cursor
+void DrawSpreadCount(int pnum) {
+	spread_T module& s = GetSpread();
+	if(!s.button) {
+		if(s.count_drawn)
+			DeleteText(MCH_ID_SPREADCOUNT);
+		s.count_drawn = false;
+		return;
+	}
+	int left = s.n + s.taken;
+	if(s.mode == SPREAD_MODE_SPREAD) {
+		left = s.n;
+		for(int l = 0; l < MAX_INVENTORY_BOXES; ++l)
+			left -= GetSpreadPreview(pnum, l + s.grid * MAX_INVENTORY_BOXES);
+	}
+	s.count_drawn = true;
+	MenuHudSize(HUDMAX_X, HUDMAX_Y);
+	SetFont("NMENUFNT");
+	HudMessage(d:left; HUDMSG_PLAIN, MCH_ID_SPREADCOUNT, CR_GOLD, MenuX(HUDMAX_XF - (PlayerCursorData.posx & MMASK) + 10.1), MenuY(HUDMAX_YF - (PlayerCursorData.posy & MMASK) - 15.9), 0.0);
+}
+
+// serverside -- stacks of the held kind join it from the boxes in lo / extra's low bits of one grid, or from every
+// box of the view's grids with SPREAD_ALLBIT; the held stack's own grid goes first, and it stops once full
+void HandleStackCollect(int pnum, int lo, int extra) {
+	spread_T module& s = GetSpreadServer();
+	int view = GetSpreadView(), grid = (extra >> SPREAD_GRIDBIT) & 1, grids = (view == DND_LITVIEW_STASH) ? 2 : 1, k, g, i, b, st, take, src;
+	bool all = (extra >> SPREAD_ALLBIT) & 1, got = false;
+	if(!GetSpreadHeld(pnum, view, s) || grid >= grids)
+		return;
+	int cap = GetStackValue(s.htype, s.hsrc), first = (view == DND_LITVIEW_STASH && s.hsrc == DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) ? 1 : 0;
+	s.lo = lo;
+	s.hi = extra & ((1 << SPREAD_GRIDBIT) - 1);
+	for(k = 0; k < grids && s.n < cap; ++k) {
+		g = k ? 1 - first : first;
+		if(!all && g != grid)
+			continue;
+		src = GetLitBoxSource(view, g);
+		for(i = 0; i < MAX_INVENTORY_BOXES && s.n < cap; ++i) {
+			b = i + g * MAX_INVENTORY_BOXES;
+			if((!all && !IsSpreadBox(s, i)) || !(st = GetCollectStack(pnum, view, b, s)))
+				continue;
+			take = Min(st, cap - s.n);
+			s.n += take;
+			got = true;
+			if(take == st)
+				FreeItem(pnum, i, src, false);
+			else {
+				SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, st - take, src);
+				SyncItemStack(pnum, i, src);
+			}
+		}
+	}
+	if(!got)
+		return;
+	SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, s.hidx, -1, s.n, s.hsrc);
+	SyncItemStack(pnum, s.hidx, s.hsrc);
+	LocalAmbientSound("RPG/MenuChoose", 127);
 }
 
 // This is mainly used for stack editing
@@ -2843,6 +3320,7 @@ void HandleTradeBoxDraw(int boxid, int dimx, int dimy) {
 	// draw other player offering up top
 	ResetInventoryLitState(0, 3 * MAX_INVENTORY_BOXES);
 	UpdateDraggedItemLitBoxes(boxid, 0, 3 * MAX_INVENTORY_BOXES, pnum, DND_LITVIEW_TRADE);
+	MarkSpreadLitBoxes(DND_LITVIEW_TRADE);
 	for(i = 0; i < MAXINVENTORYBLOCKS_HORIZ; ++i) {
 		for(j = 0; j < MAXINVENTORYBLOCKS_VERT; ++j) {
 			DoInventoryBoxDraw(boxid, prevclick, i, j, TRADEVIEW_THEIRS_BASEX, TRADEVIEW_BASEY, 32.0, RPGMENUINVENTORYID - 4, 0, DND_SYNC_ITEMSOURCE_TRADEVIEW, GetTradee(), dimx, dimy);
@@ -2899,6 +3377,8 @@ void CancelTradeRoutine(int tradee) {
 void ReturnTradeItems(int pnum) {
 	// from trade view of this player, move items back to the boxes they were staked from
 	int bid;
+	GetStackTouched(pnum)[0] = 0;
+	GetStackTouched(pnum)[1] = 0;
 	for(int i = 0; i < MAXINVENTORYBLOCKS_HORIZ; ++i) {
 		for(int j = 0; j < MAXINVENTORYBLOCKS_VERT; ++j) {
 			bid = j + i * MAXINVENTORYBLOCKS_VERT;
@@ -2911,20 +3391,149 @@ void ReturnTradeItems(int pnum) {
 			}
 		}
 	}
+	FlushStackTouched(pnum);
 	ClearTradeItemOrigins(pnum);
 }
 
-// Hand a staked item back to the box it was staked from. The trade rules keep that box free for as
-// long as the item is offered -- see TradeItemOrigin -- so this normally cannot fail. The free spot
-// search is only a backstop for an item that reached the grid without a note.
+// Inventory boxes whose stack several returns topped up in one tic: those sends reach the client newest first (see
+// the sync notes), so "DnD Stack Resync" sends them once more a tic later.
+int[] module& GetStackTouched(int pnum) {
+	static int touched[MAXPLAYERS][2];
+	return touched[pnum];
+}
+
+void MarkStackTouched(int pnum, int box) {
+	int[] module& t = GetStackTouched(pnum);
+	if(box < 31)
+		t[0] |= 1 << box;
+	else
+		t[1] |= 1 << (box - 31);
+}
+
+void FlushStackTouched(int pnum) {
+	int[] module& t = GetStackTouched(pnum);
+	if(t[0] | t[1])
+		ACS_NamedExecuteAlways("DnD Stack Resync", 0, pnum, t[0], t[1]);
+	t[0] = 0;
+	t[1] = 0;
+}
+
+Script "DnD Stack Resync" (int pnum, int lo, int hi) {
+	Delay(const:1);
+	for(int i = 0; i < MAX_INVENTORY_BOXES; ++i)
+		if((((i < 31) ? (lo >> i) : (hi >> (i - 31))) & 1) && GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, i, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) == i + 1)
+			SyncItemStack(pnum, i, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+}
+
+// Tops up inventory stack pos (every stack of its kind when pos is -2) from offer piece tb; true once tb is used up.
+bool ReturnTradeStackHome(int pnum, int tb, int pos) {
+	int type = GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, tb, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW), sub = GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, tb, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+	int n = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, tb, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW), i, st, add;
+	if(!IsStackedItem(type) || pos == -1 || n < 1)
+		return false;
+	for(i = Max(pos, 0); i < MAX_INVENTORY_BOXES && n; ++i) {
+		if(GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, i, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) == i + 1 && GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, i, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) == type && GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, i, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) == sub) {
+			st = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+			add = Min(n, GetStackValue(type, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) - st);
+			if(add > 0) {
+				SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, st + add, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+				SyncItemStack(pnum, i, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+				MarkStackTouched(pnum, i);
+				n -= add;
+			}
+		}
+		if(pos >= 0)
+			break;
+	}
+	if(n) {
+		if(n != GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, tb, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW)) {
+			SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, tb, -1, n, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+			SyncItemStack(pnum, tb, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+		}
+		return false;
+	}
+	SetTradeItemOrigin(pnum, tb, -1);
+	FreeItem(pnum, tb, DND_SYNC_ITEMSOURCE_TRADEVIEW, false);
+	return true;
+}
+
+// serverside -- amount of the inventory stack at box joins our offer: onto a piece from that box with room, else its own box
+void HandleTradeAmount(int pnum, int payload) {
+	int box = payload & 0xFF, amount = payload >> 8, spot = -1, i, n, type, sub;
+	if(!CheckInventory("InTradeView") || CheckInventory("DnD_Trade_Confirmed") || CheckInventory("DnD_Trade_CancelButtonPress") || box >= MAX_INVENTORY_BOXES)
+		return;
+	if(GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, box, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) != box + 1)
+		return;
+	type = GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, box, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+	sub = GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, box, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+	n = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, box, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+	if(!IsStackedItem(type) || amount < 1 || amount > n || GetItemSyncValue(pnum, DND_SYNC_ITEMWIDTH, box, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) != 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMHEIGHT, box, -1, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY) != 1)
+		return;
+	for(i = 0; i < MAX_INVENTORY_BOXES && spot == -1; ++i)
+		if(GetTradeItemOrigin(pnum, i) == box && GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, i, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW) == i + 1 && GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, i, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW) == type
+			&& GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, i, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW) == sub && GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, i, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW) + amount <= GetStackValue(type, DND_SYNC_ITEMSOURCE_TRADEVIEW))
+			spot = i;
+	if(spot != -1) {
+		SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, spot, -1, GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, spot, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW) + amount, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+		SyncItemStack(pnum, spot, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+	}
+	else if(amount == n) {
+		if(!StakeTradeItem(pnum, box, -1)) {
+			ShowPopup(POPUP_NOTENOUGHSPACE, false, 0);
+			return;
+		}
+	}
+	else {
+		spot = GetFreeSpotForItem(box, pnum, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+		if(spot == -1) {
+			ShowPopup(POPUP_NOTENOUGHSPACE, false, 0);
+			return;
+		}
+		CloneItemToSpot(pnum, box, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY, spot, true, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+		SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, spot, -1, amount, DND_SYNC_ITEMSOURCE_TRADEVIEW);
+		SyncItemData(pnum, spot, DND_SYNC_ITEMSOURCE_TRADEVIEW, -1, -1);
+		SetTradeItemOrigin(pnum, spot, box);
+	}
+	// what is left of the stack stays home; all of it gone, the box stays empty for the piece's return
+	if(amount < n) {
+		SetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, box, -1, n - amount, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+		SyncItemStack(pnum, box, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+	}
+	else if(spot != -1)
+		FreeItem(pnum, box, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY, false);
+	TradeOfferChanged(pnum);
+	SendOwnerScript("DnD Refresh Request", pnum, pnum, 1);
+	SendOwnerScript("DnD Refresh Request", GetTradee(), GetTradee(), 1);
+	LocalAmbientSound("RPG/MenuChoose", 127);
+}
+
+// serverside -- an offer that changes takes back both confirmations, so nobody accepts what they did not see
+void TradeOfferChanged(int pnum) {
+	int bid = GetTradee();
+	TakeInventory("DnD_Trade_Confirmed", 1);
+	TakeInventory("DnD_TradeSpaceFit", 1);
+	if(bid >= 0) {
+		TakeActorInventory(bid + P_TIDSTART, "DnD_Trade_Confirmed", 1);
+		TakeActorInventory(bid + P_TIDSTART, "DnD_TradeSpaceFit", 1);
+	}
+}
+
+// Hand a staked item back to the box it was staked from (see TradeItemOrigin): onto what stayed of its stack,
+// else into the box; a free spot, then stacks of its kind, only back up an item that lost its note.
 bool UnstakeTradeItem(int pnum, int itempos) {
 	int tb = GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, itempos, -1, DND_SYNC_ITEMSOURCE_TRADEVIEW) - 1;
 	if(tb < 0)
 		return false;
 
 	int pos = GetTradeItemOrigin(pnum, tb);
+	// part of a stack goes back onto what stayed behind in its box
+	if(ReturnTradeStackHome(pnum, tb, pos))
+		return true;
 	if(pos == -1 || !IsFreeSpot(pnum, tb, pos, DND_SYNC_ITEMSOURCE_TRADEVIEW, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY))
 		pos = GetFreeSpotForItem(tb, pnum, DND_SYNC_ITEMSOURCE_TRADEVIEW, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY);
+	// no box left: stacks of its kind still have room for what was taken from them
+	if(pos == -1 && ReturnTradeStackHome(pnum, tb, -2))
+		return true;
 
 	if(pos == -1)
 		return false;
@@ -3066,15 +3675,15 @@ void HandleTradeViewButtonClicks(int pnum, int boxid) {
 
 						// jump click is to auto-dump hovered item to stash or vice versa
 						if(GetPlayerInput(-1, INPUT_BUTTONS) & BT_CROUCH) {
-							if(isource == DND_SYNC_ITEMSOURCE_TRADEVIEW)
+							if(isource == DND_SYNC_ITEMSOURCE_TRADEVIEW && GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, boxid - 1 - ioffset, -1, isource) != DND_ITEM_NULL) {
 								SetTradeItemOrigin(pnum, GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, boxid - 1 - ioffset, -1, isource) - 1, -1);
+								TradeOfferChanged(pnum);
+							}
 							HandleMenuItemDrop(pnum, boxid - ioffset, isource);
 						}
 						else if((GetPlayerInput(-1, INPUT_BUTTONS) & BT_JUMP) && !CheckInventory("DnD_AutoDumpCooldown")) {
-							// auto move code -- returns success if it could move
-							// deliberately not AutoMoveItem: that one merges and splits stacks, and a
-							// split leaves half the stack sitting in the box the other half has to
-							// come home to. stakes stay whole for as long as a trade is open.
+							// whole items only, never AutoMoveItem's splits: partial stakes go through HandleTradeAmount and spreading,
+							// which note where each piece came from
 							if(GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, boxid - 1 - ioffset, -1, isource) != DND_ITEM_NULL) {
 								bool moved;
 								if(isource == DND_SYNC_ITEMSOURCE_PLAYERINVENTORY)
@@ -3082,8 +3691,10 @@ void HandleTradeViewButtonClicks(int pnum, int boxid) {
 								else
 									moved = UnstakeTradeItem(pnum, boxid - ioffset - 1);
 
-								if(moved)
+								if(moved) {
 									GiveInventory("DnD_AutoDumpCooldown", 1);
+									TradeOfferChanged(pnum);
+								}
 							}
 						}
 						// an empty box has nothing to pick up -- same rule as HandleInventoryViewClicks
@@ -3127,11 +3738,14 @@ void HandleTradeViewButtonClicks(int pnum, int boxid) {
 								// trade falls through -- see TradeItemOrigin. Letting the player fill
 								// the hole an offered item left is exactly what breaks that.
 							}
-							else if(from_inv)
-								StakeTradeItem(pnum, frompos, topos);
+							else if(from_inv) {
+								if(StakeTradeItem(pnum, frompos, topos))
+									TradeOfferChanged(pnum);
+							}
 							else if(to_inv) {
-								// the aimed at box is ignored: an offer only ever comes back home
+								// the aimed at box is ignored: an offer only ever comes back home; a partial return still changed it
 								UnstakeTradeItem(pnum, frompos);
+								TradeOfferChanged(pnum);
 							}
 							else if(boxidon && prevselecton) {
 								// both inside the offer, so this is just rearranging what's on show
@@ -3164,8 +3778,10 @@ void HandleTradeViewButtonClicks(int pnum, int boxid) {
 					
 					if(GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, CheckInventory("DnD_SelectedInventoryBox") - 1 - soffset, -1, ssource) != DND_ITEM_NULL) {
 						// drop selected item -- an offer thrown on the floor has no home to keep
-						if(ssource == DND_SYNC_ITEMSOURCE_TRADEVIEW)
+						if(ssource == DND_SYNC_ITEMSOURCE_TRADEVIEW) {
 							SetTradeItemOrigin(pnum, GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, CheckInventory("DnD_SelectedInventoryBox") - 1 - soffset, -1, ssource) - 1, -1);
+							TradeOfferChanged(pnum);
+						}
 						HandleMenuItemDrop(pnum, CheckInventory("DnD_SelectedInventoryBox") - soffset, ssource);
 						//DropItemToField(pnum, CheckInventory("DnD_SelectedInventoryBox") - 1 - soffset, true, ssource);
 						
@@ -3222,6 +3838,7 @@ void HandleStashView(int boxid) {
 	
 	ResetInventoryLitState(0, 2 * MAX_INVENTORY_BOXES);
 	UpdateDraggedItemLitBoxes(boxid, 0, 2 * MAX_INVENTORY_BOXES, pnum, DND_LITVIEW_STASH);
+	MarkSpreadLitBoxes(DND_LITVIEW_STASH);
 	// draw stash at top
 	for(i = 0; i < MAXINVENTORYBLOCKS_HORIZ; ++i) {
 		for(j = 0; j < MAXINVENTORYBLOCKS_VERT; ++j) {
@@ -3762,8 +4379,10 @@ void HandleCraftingInputs(int boxid, int curopt) {
 		boxid = (boxid & DND_MENU_ITEMSAVEBITS1_MASK);
 		if(boxid != MAINBOX_NONE && (CheckInventory("DnD_SellConfirm") || boxid != CheckInventory("DnD_SelectedInventoryBox"))) {
 			if(HasLeftClicked(pnum)) {
+				if(boxid == CRAFTING_HELDAPPLY_BOXID && !CheckInventory("DnD_SellConfirm"))
+					HandleHeldMaterialUse(pnum, curopt, curitemeindex, previtemindex & 0xFF, previtemindex >> (DND_MENU_HELDSECONDBITS - DND_MENU_ITEMSAVEBITS2));
 				// arrows in material part, left and right respectively
-				if(boxid == MATERIALARROW_ID) {
+				else if(boxid == MATERIALARROW_ID) {
 					TakeInventory("DnD_Crafting_MaterialPage", 1);
 					GiveInventory("DnD_RefreshPane", 1);
 					GiveInventory("DnD_CleanCraftingRequest", 1);
@@ -4135,11 +4754,34 @@ bool HandleMaterialUse(int pnum, int itemindex, int targetindex, bool isWeapon =
 	return res;
 }
 
-bool HandleTwoRequirementMaterialUse(int pnum, int item_index1, int item_index2) {
+// serverside -- the material held on the cursor dropped on target (a two item material: on target, then second - 1)
+void HandleHeldMaterialUse(int pnum, int curopt, int mat, int target, int second) {
+	bool weapon = curopt == MENU_LOAD_CRAFTING_WEAPON, ok = false;
+	if(mat >= MAX_INVENTORY_BOXES || target >= (weapon ? MAXWEPS : MAX_INVENTORY_BOXES) || !IsCraftingItem(GlobalItemStorage.PlayerInventoryList[pnum][mat].item_type))
+		return;
+	if(IsTwoSelectionItem(pnum, mat))
+		ok = !weapon && second > 0 && second <= MAX_INVENTORY_BOXES && second - 1 != target && HandleTwoRequirementMaterialUse(pnum, target, second - 1, mat);
+	else if(!IsSelfUsableItem(GlobalItemStorage.PlayerInventoryList[pnum][mat].item_type, GlobalItemStorage.PlayerInventoryList[pnum][mat].item_subtype)) {
+		if(weapon)
+			ok = IsCraftingWeapon(target) && HandleMaterialUse(pnum, mat, target, true);
+		else
+			ok = IsCraftableItem(GlobalItemStorage.PlayerInventoryList[pnum][target].item_type) && HandleMaterialUse(pnum, mat, target);
+	}
+	if(!ok) {
+		ShowPopup(POPUP_MATERIALCANTUSE, false, 0);
+		return;
+	}
+	UsePlayerItem(pnum, mat, weapon);
+	// the item worked on stays selected, as a click on it would leave it
+	SetInventory("DnD_SelectedInventoryBox", 1);
+}
+
+bool HandleTwoRequirementMaterialUse(int pnum, int item_index1, int item_index2, int mat_index = -1) {
 	// preliminary check to see if these are items that can indeed be crafted on
 	if(!IsCraftableItem(GlobalItemStorage.PlayerInventoryList[pnum][item_index1].item_type) || !IsCraftableItem(GlobalItemStorage.PlayerInventoryList[pnum][item_index2].item_type))
 		return false;
-	int mat_index = CheckInventory("DnD_UsedTwoItemRequirementMaterial") - 1;
+	if(mat_index == -1)
+		mat_index = CheckInventory("DnD_UsedTwoItemRequirementMaterial") - 1;
 	int type = GlobalItemStorage.PlayerInventoryList[pnum][mat_index].item_type;
 	int subtype = GlobalItemStorage.PlayerInventoryList[pnum][mat_index].item_subtype;
 	
@@ -7520,12 +8162,13 @@ int MchShopListCount(int page) {
 int MchShopListHit(int page) {
 	mch_state_T module& s = GetMchState();
 	int cx = MchCursorX(), cy = MchCursorY() - MCH_ROW_Y;
-	if(s.page != page || cx < MCH_ROW_X || cx >= MCH_ROW_X + MCH_ROW_W || cy < 0 || cy % MCH_ROW_STEP >= MCH_ROW_H)
+	if(cx < MCH_ROW_X || cx >= MCH_ROW_X + MCH_ROW_W || cy < 0 || cy % MCH_ROW_STEP >= MCH_ROW_H)
 		return MAINBOX_NONE;
-	int i = cy / MCH_ROW_STEP;
-	if(i >= MCH_LIST_ROWS || s.scroll + i >= MchShopListCount(page))
+	// a page not drawn yet opens at the top, so the first draw already shows the hovered row
+	int i = cy / MCH_ROW_STEP, first = (s.page == page) ? s.scroll : 0;
+	if(i >= MCH_LIST_ROWS || first + i >= MchShopListCount(page))
 		return MAINBOX_NONE;
-	return s.scroll + i + 1;
+	return first + i + 1;
 }
 
 // The shop item of row r on a page, -1 for rows that are navigation.
@@ -8380,7 +9023,7 @@ void DrawChromeResearchList(int pnum, int page, int boxid, int mainboxid) {
 			MCH_ID_PANETXT + 1, MCH_PANE_TX, MCH_PANE_Y + 78, 3);
 	MchText("MENUBDYS", sline, MCH_ID_PANETXT + 2, MCH_PANE_TX, MCH_PANE_Y + 112, 3);
 	if(status == RES_NA && !nodrop)
-		MchText("MENUBDYS", StrParam(s:"\c[UIGrey]", l:"DND_MENU_DISCOVERYCHANCE", s:" \c[UIWhite]", s:GetFixedRepresentation(GetResearchDropRate(pnum, e.res_id, true), false), s:"%",
+		MchText("MENUBDYS", StrParam(s:"\c[UIGrey]", l:"DND_MENU_DISCOVERYCHANCE", s:" \c[UIWhite]", s:GetFixedRepresentation(GetResearchDiscoveryChance(pnum, e.res_id), false), s:"%",
 			s:"      \c[UIGrey]", l:"DND_MCH_RES_INVESTED", s:" \c[UIWhite]", d:ResearchInvestments[pnum][e.res_id]), MCH_ID_PANETXT + 3, MCH_PANE_TX, MCH_PANE_Y + 146, 3);
 
 	str desc = "";
@@ -9048,8 +9691,9 @@ void DrawChromeGearEquip(int pnum, int boxid) {
 #define MCH_TRADE_X0 -160
 #define MCH_TRADE_X1 432
 #define MCH_TRADE_X2 1024
-#define MCH_TRADE_Y 333
-#define MCH_TRADE_BTNY 714
+// item images draw from TRADEVIEW_BASEY on the 720x480 canvas: one unit there is 2.25 px here, move both together
+#define MCH_TRADE_Y 378
+#define MCH_TRADE_BTNY 759
 #define MCH_TRADE_ROWSTEP 38
 
 void MchInventoryPanel(int id) {
@@ -9280,12 +9924,26 @@ void MchTradeControls(int pnum, int box) {
 	int base = RPGMENUINVENTORYID - 8 * MAX_INVENTORY_BOXES, tradee = GetTradee();
 	bool theirs = CheckActorInventory(tradee + P_TIDSTART, "DnD_Trade_Confirmed"), ours = CheckInventory("DnD_Trade_Confirmed");
 	MenuHudSize(MCH_W, MCH_H);
-	// each offer's heading carries whether that side has confirmed
-	MchText("MENUTAB", StrParam(s:"\c[UICyan]", n:tradee + 1, s:"\c[UICyan]", l:"DND_MENU_THEIROFFER", s:theirs ? "   \c[UIGreen]" : "   \c[UIDim]",
-		l:theirs ? "DND_MCH_TR_CONFIRMED" : "DND_MCH_TR_NOTCONFIRMED"), base - 4, MCH_TRADE_X0, MCH_TRADE_Y - 26, 1);
-	MchText("MENUTAB", StrParam(s:"\c[UICyan]", l:"DND_MENU_YOUROFFERING", s:ours ? "   \c[UIGreen]" : "   \c[UIDim]",
-		l:ours ? "DND_MCH_TR_CONFIRMED" : "DND_MCH_TR_NOTCONFIRMED"), base - 5, MCH_TRADE_X1, MCH_TRADE_Y - 26, 1);
-	MchText("MENUTAB", StrParam(s:"\c[UICyan]", l:"DND_MENU_YOURINV"), base - 6, MCH_TRADE_X2, MCH_TRADE_Y - 26, 1);
+	// two sections, each titled and ruled: both offers on the left, our inventory on the right
+	MchText("MENUHEAD", StrParam(s:"\c[UIGold]", l:"DND_MCH_TR_OFFERINGS"), base - 1, MCH_TRADE_X0, MCH_TRADE_Y - 88, 1);
+	MchText("MENUHEAD", StrParam(s:"\c[UIGold]", l:"DND_MENU_INVENTORY"), base - 6, MCH_TRADE_X2, MCH_TRADE_Y - 88, 1);
+	MenuClipRect(MCH_TRADE_X0, MCH_TRADE_Y - 69, MCH_TRADE_X1 + 576 - MCH_TRADE_X0, 4);
+	MchPic("MCDIV", base - 2, MCH_TRADE_X0, MCH_TRADE_Y - 67);
+	MenuClipRect(MCH_TRADE_X2, MCH_TRADE_Y - 69, 576, 4);
+	MchPic("MCDIV", base - 3, MCH_TRADE_X2, MCH_TRADE_Y - 67);
+	// the divider runs from the titles to under the buttons, its tail a second clipped copy
+	MenuClipRect(MCH_TRADE_X2 - 9, MCH_TRADE_Y - 103 + 524, 2, 18);
+	MchPic("MCVDIV", base + 2, MCH_TRADE_X2 - 9, MCH_TRADE_Y - 103 + 18);
+	MenuClipRect(0, 0, 0, 0, 0);
+	MchPic("MCVDIV", base - 7, MCH_TRADE_X2 - 9, MCH_TRADE_Y - 103);
+	// each offer's heading, clipped to its grid so a long name stays in its column, with its confirmation under it
+	MenuClipRect(MCH_TRADE_X0, MCH_TRADE_Y - 60, 576, 32);
+	MchText("MENUTAB", StrParam(s:"\c[UICyan]", n:tradee + 1, s:"\c[UICyan]", l:"DND_MENU_THEIROFFER"), base - 4, MCH_TRADE_X0, MCH_TRADE_Y - 44, 1);
+	MenuClipRect(MCH_TRADE_X1, MCH_TRADE_Y - 60, 576, 32);
+	MchText("MENUTAB", StrParam(s:"\c[UICyan]", l:"DND_MENU_YOUROFFERING"), base - 5, MCH_TRADE_X1, MCH_TRADE_Y - 44, 1);
+	MenuClipRect(0, 0, 0, 0, 0);
+	MchText("MENUTAB", StrParam(s:theirs ? "\c[UIGreen]" : "\c[UIDim]", l:theirs ? "DND_MCH_TR_CONFIRMED" : "DND_MCH_TR_NOTCONFIRMED"), base, MCH_TRADE_X0, MCH_TRADE_Y - 21, 1);
+	MchText("MENUTAB", StrParam(s:ours ? "\c[UIGreen]" : "\c[UIDim]", l:ours ? "DND_MCH_TR_CONFIRMED" : "DND_MCH_TR_NOTCONFIRMED"), base + 1, MCH_TRADE_X1, MCH_TRADE_Y - 21, 1);
 	MchText("MENUBDYS", StrParam(s:"\c[UIGrey]", l:"DND_MCH_CELLSUSED", s:"  \c[UIGold]", d:MchInventoryCellsUsed(pnum), s:" / ", d:MAX_INVENTORY_BOXES),
 		498, MCH_TRADE_X2, MCH_TRADE_BTNY + 26, 1);
 	// confirm, then cancel: pressed, confirmed (confirm only), hovered, plain
@@ -9583,6 +10241,11 @@ void DrawChromeGearAcc(int pnum, int page, int boxid, int mainboxid, int count) 
 typedef struct {
 	int page;
 	int pick;
+	int pick_type;
+	int pick_sub;
+	int first;
+	bool kept;
+	bool held_drawn;
 	int sel;
 	int pend;
 	int filter;
@@ -9611,6 +10274,7 @@ mch_craft_T module& MchCraft(int page) {
 	if(c.page != page) {
 		c.page = page;
 		c.pick = -1;
+		c.first = -1;
 		c.sel = -1;
 		c.pend = 0;
 		c.filter = 0;
@@ -9720,8 +10384,6 @@ int MchCraftHit(int pnum, int page) {
 		return MAINBOX_NONE;
 	}
 	if(page == MENU_LOAD_CRAFTING_WEAPON) {
-		if(MchIn(cx, cy, MCH_CR_MCX - 100, MCH_CR_BTNY, MCH_TAB_W, MCH_TAB_H))
-			return MCH_CR_APPLY;
 		n = GetWeaponCount();
 		for(i = 0; i < MCH_CR_ROWS && i + c.lscroll < n; ++i)
 			if(MchIn(cx, cy, MCH_CR_LX, MCH_CR_LY + 62 * i, MCH_CR_LW, 54))
@@ -9729,9 +10391,7 @@ int MchCraftHit(int pnum, int page) {
 		return MAINBOX_NONE;
 	}
 	// inventory crafting: a craftable item answers by its top left box
-	if(MchIn(cx, cy, MCH_CR_IMCX - 212, MCH_CR_BTNY, MCH_TAB_W, MCH_TAB_H))
-		return MCH_CR_APPLY;
-	if(MchIn(cx, cy, MCH_CR_IMCX + 12, MCH_CR_BTNY, MCH_TAB_W, MCH_TAB_H))
+	if(MchIn(cx, cy, MCH_CR_IMCX - MCH_TAB_W / 2, MCH_CR_BTNY, MCH_TAB_W, MCH_TAB_H))
 		return MCH_CR_SALVAGE;
 	if(MchIn(cx, cy, MCH_CR_LX, MCH_CR_GRIDY, 64 * MAXINVENTORYBLOCKS_VERT, 72 * MAXINVENTORYBLOCKS_HORIZ)) {
 		i = ((cy - MCH_CR_GRIDY) / 72) * MAXINVENTORYBLOCKS_VERT + (cx - MCH_CR_LX) / 64;
@@ -9749,8 +10409,48 @@ int MchCraftApply(int pnum, int mat) {
 	return DND_MENUINPUT_RCLICK;
 }
 
+// puts material idx on the cursor, or takes it off (-1)
+void MchCraftHold(int pnum, int idx) {
+	mch_craft_T module& c = GetMchCraft();
+	c.pick = idx;
+	c.first = -1;
+	c.kept = false;
+	if(idx == -1)
+		return;
+	c.pick_type = GlobalItemStorage.PlayerInventoryList[pnum][idx].item_type;
+	c.pick_sub = GlobalItemStorage.PlayerInventoryList[pnum][idx].item_subtype;
+}
+
+// another stack of the held material, or -1
+int MchCraftFindHeld(int pnum) {
+	mch_craft_T module& c = GetMchCraft();
+	for(int i = 0; i < MAX_INVENTORY_BOXES; ++i)
+		if(GlobalItemStorage.PlayerInventoryList[pnum][i].topleftboxid == i + 1 && GlobalItemStorage.PlayerInventoryList[pnum][i].item_type == c.pick_type && GlobalItemStorage.PlayerInventoryList[pnum][i].item_subtype == c.pick_sub)
+			return i;
+	return -1;
+}
+
+// The held material dropped on item it (on the first item marked, for a two item material); the run key keeps holding it.
+int MchCraftHeldApply(int pnum, int it) {
+	mch_craft_T module& c = GetMchCraft();
+	int a = it, b = 0;
+	if(c.first != -1) {
+		a = c.first;
+		b = it + 1;
+	}
+	c.send_box = CRAFTING_HELDAPPLY_BOXID;
+	MenuInputData[pnum][DND_MENUINPUT_PLAYERCRAFTCLICK] = (c.pick << DND_MENU_ITEMSAVEBITS1) | (a << DND_MENU_ITEMSAVEBITS2) | (b << DND_MENU_HELDSECONDBITS);
+	c.sel = it;
+	c.pend = 35;
+	c.first = -1;
+	c.kept = IsButtonHeld(GetPlayerInput(-1, INPUT_BUTTONS), BT_SPEED);
+	if(!c.kept)
+		c.pick = -1;
+	return DND_MENUINPUT_LCLICK;
+}
+
 // A click on a crafting page becomes what the server reads, or is answered here and not sent (0).
-int MchCraftInput(int pnum, int page, int input, int boxid) {
+int MchCraftInput(int pnum, int page, int input, int boxid, bool can_send) {
 	mch_craft_T module& c = MchCraft(page);
 	int selbox = CheckInventory("DnD_SelectedInventoryBox"), other = (selbox == 1) ? 2 : 1, it;
 	bool l = input == DND_MENUINPUT_LCLICK;
@@ -9766,12 +10466,18 @@ int MchCraftInput(int pnum, int page, int input, int boxid) {
 		c.send_box = 1;
 		return input;
 	}
-	// a left click into nothing lets the server drop its selection, as it always did; on the panel it drops the pick
+	// a right click anywhere but on a material lets go of the held one, and does nothing else
+	if(!l && c.pick != -1 && (boxid < MCH_CR_MAT || boxid >= MCH_CR_RECIPE)) {
+		MchCraftHold(pnum, -1);
+		LocalAmbientSound("RPG/MenuChoose", 127);
+		return 0;
+	}
+	// a left click into nothing lets the server drop its selection, as it always did; on the panel it drops the held material
 	if(boxid == MAINBOX_NONE)
 		return input;
 	if(boxid == MCH_CR_PANEL) {
 		if(l && c.pick != -1) {
-			c.pick = -1;
+			MchCraftHold(pnum, -1);
 			LocalAmbientSound("RPG/MenuChoose", 127);
 		}
 		return 0;
@@ -9819,18 +10525,12 @@ int MchCraftInput(int pnum, int page, int input, int boxid) {
 		it = MchCraftMatAt(pnum, page, boxid - MCH_CR_MAT);
 		if(it == -1)
 			return 0;
-		// left picks (or drops) the material, right applies it straight away as before
-		if(l) {
-			c.pick = (c.pick == it) ? -1 : it;
-			LocalAmbientSound("RPG/MenuChoose", 127);
-			return 0;
-		}
-		return MchCraftApply(pnum, it);
-	}
-	if(boxid == MCH_CR_APPLY) {
-		if(!l || c.pick == -1)
-			return 0;
-		return MchCraftApply(pnum, c.pick);
+		// one that needs no item is used by a right click; any other goes onto the cursor, a left click on the held one lets go
+		if(IsSelfUsableItem(GlobalItemStorage.PlayerInventoryList[pnum][it].item_type, GlobalItemStorage.PlayerInventoryList[pnum][it].item_subtype) && !IsTwoSelectionItem(pnum, it))
+			return l ? 0 : MchCraftApply(pnum, it);
+		MchCraftHold(pnum, (l && c.pick == it) ? -1 : it);
+		LocalAmbientSound("RPG/MenuChoose", 127);
+		return 0;
 	}
 	if(boxid == MCH_CR_SALVAGE) {
 		if(!l || c.sel == -1)
@@ -9843,6 +10543,12 @@ int MchCraftInput(int pnum, int page, int input, int boxid) {
 		it = (page == MENU_LOAD_CRAFTING_WEAPON) ? MchCraftWeaponAt(boxid - MCH_CR_ITEM) : boxid - MCH_CR_ITEM;
 		if(it == -1 || (!l && page == MENU_LOAD_CRAFTING_WEAPON))
 			return 0;
+		if(l && c.pick != -1) {
+			if(!IsTwoSelectionItem(pnum, c.pick) || page == MENU_LOAD_CRAFTING_WEAPON || (c.first != -1 && c.first != it))
+				return can_send ? MchCraftHeldApply(pnum, it) : 0;
+			// a two item material marks its first item, which is selected as by a plain click
+			c.first = (c.first == it) ? -1 : it;
+		}
 		// a box other than the selected one, which the server would ignore; a left click on the selection keeps it
 		c.send_box = (l && it == c.sel && selbox) ? selbox : other;
 		MenuInputData[pnum][DND_MENUINPUT_PLAYERCRAFTCLICK] = (it << DND_MENU_ITEMSAVEBITS1) | (Max(c.sel, 0) << DND_MENU_ITEMSAVEBITS2);
@@ -9865,11 +10571,19 @@ int MchCraftPreview(int hovered) {
 	return c.hov_mat;
 }
 
+// a used up stack hands the held material on to another stack of it
+void MchCraftCheckHeld(int pnum) {
+	mch_craft_T module& c = GetMchCraft();
+	if(c.pick != -1 && (GlobalItemStorage.PlayerInventoryList[pnum][c.pick].item_type != c.pick_type || GlobalItemStorage.PlayerInventoryList[pnum][c.pick].item_subtype != c.pick_sub))
+		c.pick = MchCraftFindHeld(pnum);
+	if(c.first != -1 && (c.pick == -1 || !MchIsCraftableAt(pnum, c.first)))
+		c.first = -1;
+}
+
 // the selection follows the server's: dropped once it dropped it (a click having had time to land), or the item is gone
 void MchCraftSyncSelection(int pnum, int page) {
 	mch_craft_T module& c = GetMchCraft();
-	if(c.pick != -1 && GlobalItemStorage.PlayerInventoryList[pnum][c.pick].item_type == DND_ITEM_NULL)
-		c.pick = -1;
+	MchCraftCheckHeld(pnum);
 	if(c.sel == -1 || c.pend)
 		return;
 	if(!CheckInventory("DnD_SelectedInventoryBox") && !CheckInventory("DnD_UsedTwoItemRequirementMaterial"))
@@ -9958,26 +10672,30 @@ void MchCraftMaterials(int pnum, int page, int boxid) {
 }
 
 // The selected item's card, which the menu draws every tic at the card spot in the middle column.
-void MchCraftCard(int pnum, int page) {
+void MchCraftCard(int pnum, int page, int boxid) {
 	mch_craft_T module& c = GetMchCraft();
 	// the card's panel sits 16 units right of and below the cursor point it is given
 	int cx = HUDMAX_XF - FixedDiv(((page == MENU_LOAD_CRAFTING_INVENTORY) ? MCH_CR_IMCX - 318 : MCH_CR_MCX - 318) << 16, MCH_SCALE_X) + 16.0, cy = HUDMAX_YF - FixedDiv(MCH_CR_LY << 16, MCH_SCALE_Y) + 16.0;
+	// the held material speaks of the item under the cursor, else of the selected one
+	int target = c.sel;
+	if(c.pick != -1 && boxid >= MCH_CR_ITEM && boxid < MCH_CR_MAT)
+		target = (page == MENU_LOAD_CRAFTING_WEAPON) ? MchCraftWeaponAt(boxid - MCH_CR_ITEM) : boxid - MCH_CR_ITEM;
 	if(c.sel == -1) {
 		if(PlayerCursorData.itemClicked != -1)
 			ResetCursorClickData();
 		MchText("MENUBODY", StrParam(s:"\c[UIDim]", l:(page == MENU_LOAD_CRAFTING_WEAPON) ? "DND_MCH_CR_PICKW" : "DND_MCH_CR_PICKI"),
 			MCH_ID_CRAFT_FIRST + 182, (page == MENU_LOAD_CRAFTING_INVENTORY) ? MCH_CR_IMCX : MCH_CR_MCX, 420, 0);
-		return;
 	}
-	if(page == MENU_LOAD_CRAFTING_WEAPON)
+	else if(page == MENU_LOAD_CRAFTING_WEAPON)
 		UpdateCursorClickData(c.sel, 0, DND_ITEM_WEAPON, cx, cy);
 	else
 		UpdateCursorClickData(c.sel, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY, GlobalItemStorage.PlayerInventoryList[pnum][c.sel].item_type, cx, cy);
-	MchCraftUseLine(pnum, page);
+	if(target != -1)
+		MchCraftUseLine(pnum, page, target);
 }
 
-// Over the buttons: what the picked material will be used on, or that it cannot be; Enhancement's quality range.
-void MchCraftUseLine(int pnum, int page) {
+// Over the buttons: what the held material will be used on, or that it cannot be; Enhancement's quality range.
+void MchCraftUseLine(int pnum, int page, int target) {
 	mch_craft_T module& c = GetMchCraft();
 	if(c.pick == -1)
 		return;
@@ -9985,21 +10703,21 @@ void MchCraftUseLine(int pnum, int page) {
 	int x = (page == MENU_LOAD_CRAFTING_INVENTORY) ? MCH_CR_IMCX : MCH_CR_MCX, itype = DND_ITEM_WEAPON, q;
 	bool ok = true;
 	if(page == MENU_LOAD_CRAFTING_INVENTORY)
-		itype = GlobalItemStorage.PlayerInventoryList[pnum][c.sel].item_type;
+		itype = GlobalItemStorage.PlayerInventoryList[pnum][target].item_type;
 	if(ty == DND_ITEM_ORB)
-		ok = CanUseOrb(sub, c.sel, itype);
+		ok = CanUseOrb(sub, target, itype);
 	else if(ty == DND_ITEM_TOKEN && page == MENU_LOAD_CRAFTING_INVENTORY)
-		ok = CanUseToken(sub, c.sel, itype);
+		ok = CanUseToken(sub, target, itype);
 	str mat = StrParam(l:GetInventoryTag(sub + GetInventoryInfoOffset(ty, sub)));
 	if(!ok) {
 		MchText("MENUBDYS", StrParam(s:"\c[UIRed]", s:mat, s:" ", l:"DND_MCH_CR_CANT"), MCH_ID_CRAFT_FIRST + 181, x, MCH_CR_BTNY - 36, 0);
 		return;
 	}
-	str on = (page == MENU_LOAD_CRAFTING_WEAPON) ? StrParam(l:GetWeaponTag(c.sel)) : StrParam(l:"DND_MCH_CR_THEITEM");
+	str on = (page == MENU_LOAD_CRAFTING_WEAPON) ? StrParam(l:GetWeaponTag(target)) : StrParam(l:(target == c.sel) ? "DND_MCH_CR_THEITEM" : "DND_MCH_CR_HOVITEM");
 	MchText("MENUBDYS", StrParam(s:"\c[UICyan]", s:mat, s:" \c[UIGrey]", l:"DND_MCH_CR_ON", s:" \c[UIWhite]", s:on), MCH_ID_CRAFT_FIRST + 181, x, MCH_CR_BTNY - 36, 0);
 	if(ty != DND_ITEM_ORB || sub != DND_ORB_ENHANCE || page != MENU_LOAD_CRAFTING_WEAPON)
 		return;
-	q = GetPlayerWeaponQuality(pnum, c.sel);
+	q = GetPlayerWeaponQuality(pnum, target);
 	MchText("MENUBDYS", StrParam(s:"\c[UIGrey]", l:"DND_MCH_CR_QUALITY", s:" \c[UIWhite]+", d:q, s:"%  \c[UIGrey]>  \c[UIGold]+", d:Min(q + QUALITY_ITEM_ADD_MIN * GetAffluenceBonus(), ENHANCEORB_MAX),
 		s:"% \c[UIGrey]", l:"DND_MCH_CR_TO", s:" \c[UIGold]+", d:Min(q + QUALITY_ITEM_ADD_MAX * GetAffluenceBonus(), ENHANCEORB_MAX), s:"%"), MCH_ID_CRAFT_FIRST + 180, x, MCH_CR_BTNY - 70, 0);
 }
@@ -10021,7 +10739,6 @@ void MchCraftWeapons(int pnum, int boxid) {
 			UpdateCursorHoverData(w, 0, DND_ITEM_WEAPON, pnum, 0);
 	}
 	MchCraftScrollBar(0, B + 186, MCH_CR_LX + MCH_CR_LW + 10, MCH_CR_LY, 62 * MCH_CR_ROWS - 8, c.lscroll, MCH_CR_ROWS, n);
-	MchCraftButton(B + 161, MCH_CR_MCX - 100, MCH_CR_BTNY, "DND_MCH_CR_APPLY", boxid == MCH_CR_APPLY, c.pick != -1 && c.sel != -1, 0);
 }
 
 // a cell's plate: S the hovered item, C the selected one, O any other item, "" empty
@@ -10072,8 +10789,7 @@ void MchCraftInventory(int pnum, int boxid) {
 		if(craftable && boxid == MCH_CR_ITEM + box && box != c.sel)
 			UpdateCursorHoverData(box, DND_SYNC_ITEMSOURCE_PLAYERINVENTORY, GlobalItemStorage.PlayerInventoryList[pnum][box].item_type, pnum, 0);
 	}
-	MchCraftButton(B + 161, MCH_CR_IMCX - 212, MCH_CR_BTNY, "DND_MCH_CR_APPLY", boxid == MCH_CR_APPLY, c.pick != -1 && c.sel != -1, 0);
-	MchCraftButton(B + 163, MCH_CR_IMCX + 12, MCH_CR_BTNY, "DND_MCH_CR_SALVAGE", boxid == MCH_CR_SALVAGE, c.sel != -1, 2);
+	MchCraftButton(B + 163, MCH_CR_IMCX - MCH_TAB_W / 2, MCH_CR_BTNY, "DND_MCH_CR_SALVAGE", boxid == MCH_CR_SALVAGE, c.sel != -1, 2);
 }
 
 // a chamber socket's picture: an orb, a gem still in its box, or the empty mark once that gem is gone
@@ -10164,13 +10880,14 @@ void DrawChromeCraft(int pnum, int page, int boxid) {
 	else
 		MchCraftTransmute(pnum, boxid);
 	if(page != MENU_LOAD_CRAFTING_TRANSMUTING)
-		MchCraftCard(pnum, page);
-	str hint = "DND_MCH_HINT_CRT";
-	if(page == MENU_LOAD_CRAFTING_WEAPON)
-		hint = "DND_MCH_HINT_CRW";
-	else if(page == MENU_LOAD_CRAFTING_INVENTORY)
-		hint = "DND_MCH_HINT_CRI";
-	MchText("MENUSUB", StrParam(s:"\c[UIDim]", l:hint), MCH_ID_PAGETXT + 2, MCH_ROW_X, MCH_PANE_FOOT + 54, 1);
+		MchCraftCard(pnum, page, boxid);
+	str hint = StrParam(l:"DND_MCH_HINT_CRT");
+	if(page != MENU_LOAD_CRAFTING_TRANSMUTING) {
+		hint = StrParam(l:(page == MENU_LOAD_CRAFTING_WEAPON) ? "DND_MCH_HINT_CRW" : "DND_MCH_HINT_CRI", s:" ", s:BindKeysText("+speed", "\c[UIGrey]", "\c[UIDim]"), s:"\c[UIDim] ", l:"DND_MCH_HINT_CRHOLD");
+		if(page == MENU_LOAD_CRAFTING_INVENTORY)
+			hint = StrParam(s:hint, s:"    ", l:"DND_MCH_HINT_CRSALV");
+	}
+	MchText("MENUSUB", StrParam(s:"\c[UIDim]", s:hint), MCH_ID_PAGETXT + 2, MCH_ROW_X, MCH_PANE_FOOT + 54, 1);
 }
 
 // Forward / back scroll whichever part the cursor is on: the list, the materials grid or the description.
@@ -10822,6 +11539,199 @@ void ClearCharLoad() {
 	UpdateMenuZoom(false);
 }
 
+// ---------------------------------------------------------------- trade: how many of a stack to offer
+// A right click on a stack in our own inventory while trading opens it; only Offer reaches the server.
+enum {
+	TA_NONE,
+	TA_MINUS10,
+	TA_MINUS1,
+	TA_PLUS1,
+	TA_PLUS10,
+	TA_HALF,
+	TA_ALL,
+	TA_OFFER,
+	TA_CANCEL
+};
+
+typedef struct {
+	bool open;
+	bool dirty;
+	int box;
+	int type;
+	int sub;
+	int max;
+	int amount;
+	int hov;
+} trade_amount_T;
+
+trade_amount_T module& GetTradeAmount() {
+	static trade_amount_T a;
+	return a;
+}
+
+// a button's centre on the card: the stepper row in the middle, Half / All beside Offer and Cancel at the bottom
+int GetTradeAmountBtnX(int k) {
+	switch(k) {
+		case TA_MINUS10:
+		return MCH_POP_X + 110;
+		case TA_MINUS1:
+		return MCH_POP_X + 225;
+		case TA_PLUS1:
+		return MCH_POP_X + 495;
+		case TA_PLUS10:
+		return MCH_POP_X + 610;
+		case TA_HALF:
+		return MCH_POP_X + 90;
+		case TA_ALL:
+		return MCH_POP_X + 200;
+		case TA_OFFER:
+		return MCH_POP_YESX + MCH_TAB_W / 2;
+	}
+	return MCH_POP_NOX + MCH_TAB_W / 2;
+}
+
+int GetTradeAmountBtnY(int k) {
+	if(k <= TA_PLUS10)
+		return MCH_POP_Y + 150;
+	return MCH_POP_BTNY + 26;
+}
+
+int GetTradeAmountHit() {
+	int cx = MchCursorX(), cy = MchCursorY(), w;
+	for(int k = TA_MINUS10; k <= TA_CANCEL; ++k) {
+		w = (k >= TA_OFFER) ? MCH_TAB_W : 100;
+		if(MchIn(cx, cy, GetTradeAmountBtnX(k) - w / 2, GetTradeAmountBtnY(k) - 26, w, 52))
+			return k;
+	}
+	return TA_NONE;
+}
+
+bool OpenTradeAmount(int pnum, int box) {
+	trade_amount_T module& a = GetTradeAmount();
+	int src = DND_SYNC_ITEMSOURCE_PLAYERINVENTORY;
+	if(GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, box, -1, src) != box + 1 || !IsStackedItem(GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, box, -1, src)))
+		return false;
+	if(GetItemSyncValue(pnum, DND_SYNC_ITEMWIDTH, box, -1, src) != 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMHEIGHT, box, -1, src) != 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, box, -1, src) < 1)
+		return false;
+	a.open = true;
+	a.dirty = true;
+	a.box = box;
+	a.type = GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, box, -1, src);
+	a.sub = GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, box, -1, src);
+	a.max = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, box, -1, src);
+	a.amount = 1;
+	a.hov = TA_NONE;
+	ResetCursorHoverData();
+	LocalAmbientSound("RPG/MenuChoose", 127);
+	return true;
+}
+
+void CloseTradeAmount() {
+	trade_amount_T module& a = GetTradeAmount();
+	if(a.open)
+		DeleteTextRange(MCH_ID_AMT_FIRST, MCH_ID_AMT_LAST);
+	a.open = false;
+}
+
+// While it is up every click and the forward / back keys are its own: they step the amount, Offer sends it.
+int HandleTradeAmountInput(int pnum, int input, int mainboxid, int boxid) {
+	trade_amount_T module& a = GetTradeAmount();
+	int src = DND_SYNC_ITEMSOURCE_PLAYERINVENTORY;
+	bool trading = CheckInventory("InTradeView") && !CheckInventory("DnD_Trade_Confirmed") && !CheckInventory("DnD_Trade_CancelButtonPress");
+	if(!a.open) {
+		if(trading && input == DND_MENUINPUT_RCLICK && mainboxid == MAINBOX_NONE && boxid > 2 * MAX_INVENTORY_BOXES && boxid <= 3 * MAX_INVENTORY_BOXES
+			&& !CheckInventory("DnD_SelectedInventoryBox") && OpenTradeAmount(pnum, boxid - 1 - 2 * MAX_INVENTORY_BOXES))
+			return 0;
+		return input;
+	}
+	int n = GetItemSyncValue(pnum, DND_SYNC_ITEMSTACK, a.box, -1, src);
+	// the stack changed under it (sorted, dropped, the trade ended): the question no longer stands
+	if(!trading || n < 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMTOPLEFTBOX, a.box, -1, src) != a.box + 1 || GetItemSyncValue(pnum, DND_SYNC_ITEMTYPE, a.box, -1, src) != a.type || GetItemSyncValue(pnum, DND_SYNC_ITEMSUBTYPE, a.box, -1, src) != a.sub) {
+		CloseTradeAmount();
+		return 0;
+	}
+	int old = a.amount, k = GetTradeAmountHit(), bpress = GetPlayerInput(-1, INPUT_BUTTONS), obpress = GetPlayerInput(-1, INPUT_OLDBUTTONS);
+	int step = IsButtonHeld(bpress, BT_SPEED) ? 10 : 1;
+	if(IsButtonPressed(bpress, obpress, BT_FORWARD))
+		a.amount += step;
+	else if(IsButtonPressed(bpress, obpress, BT_BACK))
+		a.amount -= step;
+	if(input == DND_MENUINPUT_LCLICK) {
+		if(k == TA_OFFER) {
+			QueueSpreadSend(GetSpread(), DND_MENUINPUT_TRADEAMOUNT, a.box | (Clamp_Between(a.amount, 1, n) << 8), 0);
+			CloseTradeAmount();
+			return 0;
+		}
+		// Cancel, or a click off the card
+		if(k == TA_CANCEL || (k == TA_NONE && !MchIn(MchCursorX(), MchCursorY(), MCH_POP_X, MCH_POP_Y, MCH_POP_W, 300))) {
+			CloseTradeAmount();
+			LocalAmbientSound("RPG/MenuChoose", 127);
+			return 0;
+		}
+		if(k == TA_MINUS10)
+			a.amount -= 10;
+		else if(k == TA_MINUS1)
+			--a.amount;
+		else if(k == TA_PLUS1)
+			++a.amount;
+		else if(k == TA_PLUS10)
+			a.amount += 10;
+		else if(k == TA_HALF)
+			a.amount = Max(n / 2, 1);
+		else if(k == TA_ALL)
+			a.amount = n;
+	}
+	else if(input == DND_MENUINPUT_RCLICK) {
+		CloseTradeAmount();
+		return 0;
+	}
+	a.amount = Clamp_Between(a.amount, 1, n);
+	if(a.amount != old)
+		LocalAmbientSound("RPG/MenuMove", 127);
+	a.dirty |= a.amount != old || k != a.hov || n != a.max;
+	a.hov = k;
+	a.max = n;
+	return 0;
+}
+
+// The terminal card, redrawn only when something on it changed.
+void DrawTradeAmount() {
+	trade_amount_T module& a = GetTradeAmount();
+	if(!a.open || !a.dirty)
+		return;
+	a.dirty = false;
+	int B = MCH_ID_AMT_FIRST, x = MCH_POP_X, y = MCH_POP_Y, k;
+	MenuHudSize(MCH_W, MCH_H);
+	MchPicScaled("MCDIM", MCH_ID_AMT_LAST, MCH_W / 2, MCH_H / 2, 120.0);
+	MchPic("MCTERMC", MCH_ID_AMT_LAST - 1, x - MCH_TERM_M, y - MCH_TERM_M);
+	MchText("MENUSUB", StrParam(s:"\c[UITermInk]UAC // ", l:"DND_MCH_TA_TITLE"), B, x + 18, y + 21, 1);
+	MchText("MENUSUB", StrParam(s:"\c[UITermInk]T-", d:a.max), B + 1, x + MCH_POP_W - 18, y + 21, 2);
+	MchText("MENUBODY", StrParam(s:"\c[UIGold]> ", l:"DND_MCH_TA_ASK", s:" \c[UIWhite]", l:GetInventoryTag(a.sub + GetInventoryInfoOffset(a.type, a.sub)),
+		s:"\c[UIGold]?  ", l:"DND_MCH_TA_HAVE", s:" \c[UIGreen]", d:a.max), B + 2, x + 28, y + 70, 1);
+	for(k = TA_MINUS10; k <= TA_ALL; ++k) {
+		str lab = "+10";
+		if(k == TA_MINUS10)
+			lab = "-10";
+		else if(k == TA_MINUS1)
+			lab = "-1";
+		else if(k == TA_PLUS1)
+			lab = "+1";
+		else if(k == TA_HALF)
+			lab = StrParam(l:"DND_MCH_TA_HALF");
+		else if(k == TA_ALL)
+			lab = StrParam(l:"DND_MCH_TA_ALL");
+		MchText("MENUTAB", StrParam(s:(a.hov == k) ? "\c[UIWhite]" : "\c[UIGold]", s:"[ ", s:lab, s:" ]"), B + 2 + k, GetTradeAmountBtnX(k), GetTradeAmountBtnY(k), 0);
+	}
+	MchText("MENUHEAD", StrParam(s:"\c[UIGreen]", d:a.amount), B + 9, x + MCH_POP_W / 2, y + 150, 0);
+	MchText("MENUSUB", StrParam(s:"\c[UIDim]", s:BindKeysText("+forward", "\c[UIGrey]", "\c[UIDim]"), s:"\c[UIDim] / ", s:BindKeysText("+back", "\c[UIGrey]", "\c[UIDim]"),
+		s:"\c[UIDim] ", l:"DND_MCH_TA_KEYS", s:" ", s:BindKeysText("+speed", "\c[UIGrey]", "\c[UIDim]"), s:"\c[UIDim] ", l:"DND_MCH_TA_KEYS2"), B + 10, x + MCH_POP_W / 2, y + 196, 0);
+	MchPic((a.hov == TA_OFFER) ? "MCTBTN1" : "MCTBTN0", MCH_ID_AMT_LAST - 2, MCH_POP_YESX, MCH_POP_BTNY);
+	MchText("MENUTAB", StrParam(s:(a.hov == TA_OFFER) ? "\c[UIWhite]" : "\c[UIGold]", s:"[ ", l:"DND_MCH_TA_OFFER", s:" ]"), B + 11, MCH_POP_YESX + MCH_TAB_W / 2, MCH_POP_BTNY + 26, 0);
+	MchPic((a.hov == TA_CANCEL) ? "MCTBTN1" : "MCTBTN0", MCH_ID_AMT_LAST - 3, MCH_POP_NOX, MCH_POP_BTNY);
+	MchText("MENUTAB", StrParam(s:(a.hov == TA_CANCEL) ? "\c[UIWhite]" : "\c[UIOrange]", s:"[ ", l:"DND_MCH_CANCEL", s:" ]"), B + 12, MCH_POP_NOX + MCH_TAB_W / 2, MCH_POP_BTNY + 26, 0);
+	MenuHudSize(HUDMAX_X, HUDMAX_Y);
+}
+
 // ---------------------------------------------------------------- the sell confirm popup
 
 int GetChromePopupBox() {
@@ -11351,6 +12261,7 @@ Script 900 (int opt, int showInv) NET {
 		}
 		else {
 			SetHudSize(800, 600, 1);
+			SetFont("DNDSMALL");
 			HudMessage(l:"DND_MENU_NOTINGAME"; HUDMSG_FADEINOUT, MENUUSEID, CR_GOLD, 400.4, 2.1, 4.0, 1.0, 1.0);
 		}
 	}
@@ -11739,7 +12650,7 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 			// a crafting page names its own box and selection, or answers the click itself
 			if(i && IsChromeCraftPage(curopt)) {
 				if(mainboxid == MAINBOX_NONE || CheckInventory("DnD_SellConfirm"))
-					i = MchCraftInput(pnum, curopt, i, boxid);
+					i = MchCraftInput(pnum, curopt, i, boxid, !op_cooldown);
 				else {
 					GetMchCraft().send_box = MAINBOX_NONE;
 					GetMchCraft().send_main = 0;
@@ -11748,6 +12659,10 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 			SetInventory("MenuInput", i);
 			redraw |= i != sent_input;
 		}
+		// the trade amount question takes every input while it is up; a held stack pressed onto a grid waits for the release
+		i = HandleTradeAmountInput(pnum, i, mainboxid, boxid);
+		i = HandleStackSpreadInput(pnum, i, mainboxid, boxid, !op_cooldown);
+		SetInventory("MenuInput", i);
 
 		// Straight after the input is produced and before the ack below can clear it. See
 		// HandlePerkPin: nothing may read MenuInput on a later iteration and expect to find it.
@@ -11777,7 +12692,13 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 			// player had already moved on from, which looks exactly like the click being eaten.
 			// Nothing here needs to survive a send -- each click names its own box, and the craft
 			// selection is read as it stands right now rather than as it stood one round trip ago.
-			int sendbox = IsChromeCraftPage(curopt) ? GetMchCraft().send_box : boxid;
+			int sendbox = IsChromeCraftPage(curopt) ? GetMchCraft().send_box : boxid, sendextra = 0;
+			bool spreadsend = GetSpread().send;
+			if(spreadsend) {
+				sendbox = GetSpread().send_box;
+				sendextra = GetSpread().send_extra;
+				NextSpreadSend();
+			}
 			MenuInputData[pnum][DND_MENUINPUT_PAYLOAD] = (sendbox | MenuInputData[pnum][DND_MENUINPUT_PLAYERCRAFTCLICK]);
 			i <<= 16;
 			i |= PlayerNumber();
@@ -11786,7 +12707,10 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 			if(IsChromeCraftPage(curopt) && GetMchCraft().send_main)
 				sendmain = GetMchCraft().send_main;
 			GetMchCraft().send_main = 0;
-			NamedRequestScriptPuke("DND Server Box Receive", i, MenuInputData[pnum][DND_MENUINPUT_PAYLOAD], sendmain | (CheckInventory("MenuPosX") << 16));
+			// a spread began on the grid, so where the button came up never names a tab
+			if(spreadsend)
+				sendmain = MAINBOX_NONE;
+			NamedRequestScriptPuke("DND Server Box Receive", i, MenuInputData[pnum][DND_MENUINPUT_PAYLOAD], sendmain | (CheckInventory("MenuPosX") << 16), sendextra);
 			redraw = true;
 		}
 		
@@ -11801,7 +12725,9 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 
 		MenuHudSize(HUDMAX_X, HUDMAX_Y);
 		DrawCursor();
-		
+		MchCraftDrawHeld(pnum, curopt);
+		DrawTradeAmount();
+
 		// hovered on or things that are otherwise redrawn over and over
 		if(PlayerCursorData.itemClicked != -1 && CheckInventory("DnD_UsedTwoItemRequirementMaterial") - 1 != PlayerCursorData.itemClicked) {
 			if(PlayerCursorData.clickNeedsReset || CheckInventory("DnD_CursorDataClearRequest"))
@@ -11858,6 +12784,7 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 			DrawDraggedItem(pnum);
 			redraw = true;
 		}
+		DrawSpreadCount(pnum);
 		
 		// other menu scripts may set their own canvas meanwhile, keep this one's offsets
 		temp_zx = GetMenuZoom().ox;
@@ -11881,9 +12808,6 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 		// the frame's buttons animate a press
 		if(CheckInventory(ButtonTimers[0]) || CheckInventory(ButtonTimers[1]) || CheckInventory(ButtonTimers[2]))
 			redraw = true;
-		
-		// draws items that need frequent redraw
-		DrawFrequentRedrawItems(curopt, pnum);
 		
 		// animation things
 		animcounter++;
@@ -12023,6 +12947,12 @@ Script "DnD Menu Input Loop" (void) CLIENTSIDE {
 	}
 	
 	ScrollPos.x = 0;
+	// a closed menu puts the held material back, and forgets a spread half dragged
+	MchCraftHold(pnum, -1);
+	GetSpread().button = 0;
+	GetSpread().send = false;
+	GetSpread().send2 = false;
+	GetTradeAmount().open = false;
 
 	// The spell pages draw outside every band ClearMenuDisplay sweeps, and their backdrop is an id of
 	// its own. A page CHANGE cleared them; closing the menu on one did not, so the whole tree stayed
@@ -12124,7 +13054,7 @@ Script "DnD Drag Payload Sync" (int pnum, int image, int packed, int dims) CLIEN
 	SetResultValue(0);
 }
 
-Script "DND Server Box Receive" (int pnum, int boxid, int mainboxid) NET {
+Script "DND Server Box Receive" (int pnum, int boxid, int mainboxid, int extra) NET {
 	// don't let garbage data slip in
 	if(!pnum)
 		Terminate;
@@ -12153,8 +13083,14 @@ Script "DND Server Box Receive" (int pnum, int boxid, int mainboxid) NET {
 		curopt = CheckInventory("MenuOption");
 		GiveInventory("DND_ACK", 1);
 
+		if(temp == DND_MENUINPUT_SPREAD)
+			HandleStackSpread(pnum, boxid, extra);
+		else if(temp == DND_MENUINPUT_COLLECT)
+			HandleStackCollect(pnum, boxid, extra);
+		else if(temp == DND_MENUINPUT_TRADEAMOUNT)
+			HandleTradeAmount(pnum, boxid);
 		// leftmost panel clicked
-		if(mainboxid != MAINBOX_NONE) {
+		else if(mainboxid != MAINBOX_NONE) {
 			if(HasLeftClicked(pnum)) {
 				TakeInventory("DnD_InventoryView", 1);
 				TakeInventory("DnD_StashView", 1);

@@ -3955,13 +3955,12 @@ Actor PlasmaBolterProj2 : PlasmaBolterProj {
 Actor PlasmaBolterShockFX  {
 	RenderStyle add
 	Alpha 0.9
-	Translation "0:255=%[0.00,0.00,0.00]:[0.29,1.34,1.97]"
 	Scale 1.33
 	+CLIENTSIDEONLY
 	+NOINTERACTION
 	States { 
 		Spawn: 
-			R075 ABCDEFFGGHHIIIJJJKKKLLMMNNOP 1 Bright A_FadeOut(0.045)
+			Q0D4 ABCDEFFGGHHIIIJJJKKKLLMMNNOP 1 Bright A_FadeOut(0.045)
 		Stop 
 	} 
 } 

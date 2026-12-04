@@ -240,7 +240,14 @@ enum {
 	// helpers below answer to: they reach the server like any other input and a page that does not
 	// want them ignores them, which is what stops a pin from also spending a perk point.
 	DND_MENUINPUT_JUMPCLICK,
-	DND_MENUINPUT_JUMPRCLICK
+	DND_MENUINPUT_JUMPRCLICK,
+
+	// a held stack dragged over grid boxes: the boxes ride as a mask, see HandleStackSpread
+	DND_MENUINPUT_SPREAD,
+	// same kind stacks swept over join the held one, see HandleStackCollect
+	DND_MENUINPUT_COLLECT,
+	// an exact amount of an inventory stack offered in a trade, see HandleTradeAmount
+	DND_MENUINPUT_TRADEAMOUNT
 };
 
 // What holding jump does to a click on the current page. The right button is only taken for REFUND:

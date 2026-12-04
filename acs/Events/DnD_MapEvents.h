@@ -59,6 +59,8 @@ void ClearMapEvent(int e) {
 }
 
 void ResetMapEvents() {
+    // A map reset skips UNLOADING, so the flag can still say the last round's events are rolled.
+    SetupUndo(SETUP_STATE1, SETUP_MAPEVENTS);
     MapData[DND_MAPDATA_MAPEVENTS1] = 0;
 
     for(int i = 0; i < DND_MAXMAPEVENTS; ++i)

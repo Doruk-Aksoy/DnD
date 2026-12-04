@@ -19,7 +19,11 @@ Actor Spell_Ascension_Column : DnD_SpecialFX {
 
 Actor Spell_Ascension_Flash : Spell_HolyLight_Flare {
 	Scale 0.8
-	Translation "0:255=%[0.00,0.00,0.00]:[1.40,1.00,2.00]"
+	States {
+		Spawn:
+			Q0CW ABCDEFGH 2 Bright
+		Stop
+	}
 }
 
 Actor Spell_Ascension_Mote : DnD_SpecialFX {
@@ -137,3 +141,6 @@ Actor Spell_Ascension_Ring {
 		Stop
 	}
 }
+
+// On a player: the end of Ascension.
+Actor DnD_AscendedUntil : DnD_Info {}

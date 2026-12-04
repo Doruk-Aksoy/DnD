@@ -187,7 +187,19 @@ BrightMap Sprite HEADA1
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSA1
+{
+	Map "graphics/brightmaps/BMENCDA1.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADA2A8
+{
+	Map "graphics/brightmaps/BMENCDA2.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSA2A8
 {
 	Map "graphics/brightmaps/BMENCDA2.png"
 	DisableFullBright
@@ -199,7 +211,19 @@ BrightMap Sprite HEADA3A7
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSA3A7
+{
+	Map "graphics/brightmaps/BMENCDA3.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADB1
+{
+	Map "graphics/brightmaps/BMENCDB1.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSB1
 {
 	Map "graphics/brightmaps/BMENCDB1.png"
 	DisableFullBright
@@ -211,7 +235,19 @@ BrightMap Sprite HEADB2B8
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSB2B8
+{
+	Map "graphics/brightmaps/BMENCDB2.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADB3B7
+{
+	Map "graphics/brightmaps/BMENCDB3.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSB3B7
 {
 	Map "graphics/brightmaps/BMENCDB3.png"
 	DisableFullBright
@@ -223,7 +259,19 @@ BrightMap Sprite HEADB4B6
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSB4B6
+{
+	Map "graphics/brightmaps/BMENCDB4.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADB5
+{
+	Map "graphics/brightmaps/BMENCDB5.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSB5
 {
 	Map "graphics/brightmaps/BMENCDB5.png"
 	DisableFullBright
@@ -235,7 +283,19 @@ BrightMap Sprite HEADC1
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSC1
+{
+	Map "graphics/brightmaps/BMENCDC1.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADC2C8
+{
+	Map "graphics/brightmaps/BMENCDC2.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSC2C8
 {
 	Map "graphics/brightmaps/BMENCDC2.png"
 	DisableFullBright
@@ -247,7 +307,19 @@ BrightMap Sprite HEADC3C7
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSC3C7
+{
+	Map "graphics/brightmaps/BMENCDC3.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADC4C6
+{
+	Map "graphics/brightmaps/BMENCDC4.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSC4C6
 {
 	Map "graphics/brightmaps/BMENCDC4.png"
 	DisableFullBright
@@ -259,7 +331,19 @@ BrightMap Sprite HEADC5
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSC5
+{
+	Map "graphics/brightmaps/BMENCDC5.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADD1
+{
+	Map "graphics/brightmaps/BMENCDD1.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSD1
 {
 	Map "graphics/brightmaps/BMENCDD1.png"
 	DisableFullBright
@@ -271,7 +355,19 @@ BrightMap Sprite HEADD2D8
 	DisableFullBright
 }
 
+BrightMap Sprite Q0CSD2D8
+{
+	Map "graphics/brightmaps/BMENCDD2.png"
+	DisableFullBright
+}
+
 BrightMap Sprite HEADD3D7
+{
+	Map "graphics/brightmaps/BMENCDD3.png"
+	DisableFullBright
+}
+
+BrightMap Sprite Q0CSD3D7
 {
 	Map "graphics/brightmaps/BMENCDD3.png"
 	DisableFullBright
@@ -1011,11 +1107,11 @@ Size 36
 
 Object DefilerShot
 {
-Frame BAL7A { Light DefilerShot }
-Frame BAL7B { Light DefilerShot }
-Frame BAL7C { Light DefilerShot2 }
-Frame BAL7D { Light DefilerShot3 }
-Frame BAL7E { Light DefilerShot4 }
+Frame Q0AKA { Light DefilerShot }
+Frame Q0AKB { Light DefilerShot }
+Frame Q0AKC { Light DefilerShot2 }
+Frame Q0AKD { Light DefilerShot3 }
+Frame Q0AKE { Light DefilerShot4 }
 }
 
 Pointlight DefilerBall
@@ -1062,14 +1158,14 @@ Size 30
 
 Object DefilerBall
 {
-Frame RVBAA { Light DefilerBall }
-Frame RVBAB { Light DefilerBall }
-Frame RVBAC { Light DefilerBall2 }
-Frame RVBAD { Light DefilerBall3 }
-Frame RVBAE { Light DefilerBall4 }
-Frame RVBAF { Light DefilerBall5 }
-Frame RVBAG { Light DefilerBall6 }
-Frame RVBAH { Light DefilerBall7 }
+Frame Q0EFA { Light DefilerBall }
+Frame Q0EFB { Light DefilerBall }
+Frame Q0EFC { Light DefilerBall2 }
+Frame Q0EFD { Light DefilerBall3 }
+Frame Q0EFE { Light DefilerBall4 }
+Frame Q0EFF { Light DefilerBall5 }
+Frame Q0EFG { Light DefilerBall6 }
+Frame Q0EFH { Light DefilerBall7 }
 }
 
 Pointlight DefilerDeath1

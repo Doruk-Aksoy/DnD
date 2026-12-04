@@ -1969,7 +1969,6 @@ Actor Phantasm : DnD_BaseHybridMonster_NoRes {
 	Tag "Phantasm"
 	Renderstyle Add
 	Alpha 0.01
-	Translation "236:239=%[0.00,0.00,0.00]:[1.52,1.52,1.52]", "48:79=%[0.00,0.00,0.00]:[1.88,1.88,1.88]", "128:151=%[0.00,0.00,0.00]:[1.10,1.10,1.10]"
 	+ISMONSTER
 	+NOCLIP
 	-SHOOTABLE
@@ -1995,36 +1994,36 @@ Actor Phantasm : DnD_BaseHybridMonster_NoRes {
 			TNT1 A 0 A_PlaySound("Phantasm/Rise", CHAN_VOICE)
 			TNT1 A 0 A_SpawnItemEx("DissipationEffect")
 			TNT1 A 0 ACS_NamedExecuteAlways("DnD Timed Monster", 0, 12, 0)
-			PHNT EEEEEEE 2 A_FadeIn(0.125)
+			Q0DL EEEEEEE 2 A_FadeIn(0.125)
 			TNT1 A 0 A_GiveInventory("DnD_Boolean", 1)
 		IdleLoop:
-			PHNT A 2 A_Look
+			Q0DL A 2 A_Look
 		Loop
 		
 		SeeState:
 			TNT1 A 0 A_SpawnItemEx("PhantasmTrail")
-			PHNT A 2 A_Chase
-			PHNT A 1 A_SpawnItemEx("PhantasmTrail")
+			Q0DL A 2 A_Chase
+			Q0DL A 1 A_SpawnItemEx("PhantasmTrail")
 		Goto See
 		MissileState:
-			PHNT B 4 A_FaceTarget
-			PHNT C 4 Bright A_FaceTarget
-			PHNT B 4 A_FaceTarget
-			PHNT C 4 Bright A_FaceTarget
-			PHNT B 4 A_FaceTarget
-			PHNT C 4 Bright A_FaceTarget
+			Q0DL B 4 A_FaceTarget
+			Q0DL C 4 Bright A_FaceTarget
+			Q0DL B 4 A_FaceTarget
+			Q0DL C 4 Bright A_FaceTarget
+			Q0DL B 4 A_FaceTarget
+			Q0DL C 4 Bright A_FaceTarget
 			TNT1 A 0 A_PlaySound("Phantasm/Attack")
-			PHNT D 7 Bright A_CustomMissile("PhantomMissile", 32)
+			Q0DL D 7 Bright A_CustomMissile("PhantomMissile", 32)
 		Goto See
 		MeleeState:
-			PHNT B 5 A_FaceTarget
-			PHNT C 4 Bright A_FaceTarget
+			Q0DL B 5 A_FaceTarget
+			Q0DL C 4 Bright A_FaceTarget
 			TNT1 A 0 A_PlaySound("WraithAttack")
-			PHNT D 4 Bright A_CustomMeleeAttack(random(8, 10) * 2, "", "")
+			Q0DL D 4 Bright A_CustomMeleeAttack(random(8, 10) * 2, "", "")
 		Goto See
 		
 		PainState:
-			PHNT E 3
+			Q0DL E 3
 		Goto See
 		
 		Remove:
@@ -2035,7 +2034,7 @@ Actor Phantasm : DnD_BaseHybridMonster_NoRes {
 			TNT1 A 0 A_GiveInventory("Mo_Died", 1)
 			TNT1 A 0 A_SpawnItemEx("DissipationEffect")
 			TNT1 A 0 A_Scream
-			PHNT EEEEEEE 2 A_FadeOut(0.125)
+			Q0DL EEEEEEE 2 A_FadeOut(0.125)
 		Stop
 	}
 }
@@ -2051,14 +2050,13 @@ Actor PhantomMissile {
 	Projectile
 	SeeSound "fatso/attack"
 	DeathSound "fatso/shotx"
-	Translation "0:255=%[0.00,0.00,0.00]:[1.91,1.91,1.91]"
 	+PIERCEARMOR
 	states {
 		Spawn:
-			PHNM ABCD 3 Bright A_SpawnItemEx("PhantasmMissileTrail", 0, 0, 12, frandom(-2, 0), frandom(-2, 2), frandom(-2, 2))
+			Q0DJ ABCD 3 Bright A_SpawnItemEx("PhantasmMissileTrail", 0, 0, 12, frandom(-2, 0), frandom(-2, 2), frandom(-2, 2))
 		loop
 		Death:
-			PHNM EFG 4 Bright
+			Q0DJ EFG 4 Bright
 		stop
 	}
 }
@@ -2066,13 +2064,12 @@ Actor PhantomMissile {
 Actor PhantasmMissileTrail {
 	Renderstyle Add
 	Alpha 1.0
-	Translation "0:255=%[0.00,0.00,0.00]:[1.91,1.91,1.91]"
 	Scale 0.5
 	+NOINTERACTION
 	+CLIENTSIDEONLY
 	States {
 		Spawn:
-			FX16 DEDEF 3
+			Q0CK DEDEF 3
 		Stop
 	}
 }
@@ -2080,12 +2077,11 @@ Actor PhantasmMissileTrail {
 Actor PhantasmTrail {
 	RenderStyle Add
 	Alpha 1.0
-	Translation "0:255=%[0.00,0.00,0.00]:[1.91,1.91,1.91]"
 	+CLIENTSIDEONLY
 	+NOINTERACTION
 	States {
 		Spawn:
-			PHNT AAAAA 1 A_FadeOut(0.18)
+			Q0DK AAAAA 1 A_FadeOut(0.18)
 		Stop
 	}
 }

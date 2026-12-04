@@ -360,52 +360,51 @@ actor IceFatso : DnD_BaseRangedMonster 21150 {
 	Species "Fatso"
 	+ISMONSTER
 	+DONTHURTSPECIES
-	Translation "1:2=109:110", "13:15=107:109", "17:18=87:88", "48:53=4:4", "53:79=80:106", "112:125=192:202", "128:143=90:111", "144:151=100:107", "209:213=81:89", "236:239=107:109"
 	states {
 		SetInfo:
 			TNT1 A 0 A_SetArg(4, DND_ICEFATSO)
 		Goto SpawnSetup
 	
 		IdleState:
-			FATT AB 15 A_Look
+			Q0CE AB 15 A_Look
 		Loop
 		SeeState:
-			FATT AABBCCDDEEFF 4 A_Chase
+			Q0CE AABBCCDDEEFF 4 A_Chase
 		Goto See
 		MissileState:
 			"####" "#" 0 A_JumpIfInventory("DnD_PacifyTimer", 1, "AttackReroll")
 			"####" "#" 0 A_TakeInventory("DnD_CastingSpell")
-			FATT G 20 Fast A_FatRaise
+			Q0CE G 20 Fast A_FatRaise
 			FATI H 0 bright A_CustomMissile("IceFatBall" ,20,20 ,-10,1,0)
-			FATT H 10 Fast bright A_CustomMissile("IceFatBall",20,-20,0  ,1,0)
-			FATT IG 5 Fast A_FaceTarget
+			Q0CE H 10 Fast bright A_CustomMissile("IceFatBall",20,-20,0  ,1,0)
+			Q0CE IG 5 Fast A_FaceTarget
 			TNT1 A 0 ACS_NamedExecuteAlways("DnD On Monster Attack", 0)
 			FATI H 0 bright A_CustomMissile("IceFatBall" ,20,20 ,0  ,1,0)
-			FATT H 10 Fast bright A_CustomMissile("IceFatBall",20,-20,10 ,1,0)
-			FATT IG 5 Fast A_FaceTarget
+			Q0CE H 10 Fast bright A_CustomMissile("IceFatBall",20,-20,10 ,1,0)
+			Q0CE IG 5 Fast A_FaceTarget
 			TNT1 A 0 ACS_NamedExecuteAlways("DnD On Monster Attack", 0)
 			FATI H 0 bright A_CustomMissile("IceFatBall" ,20 ,20,-10,1,0)
-			FATT H 10 Fast bright A_CustomMissile("IceFatBall",20,-20 ,10,1,0)
-			FATT IG 5 Fast A_FaceTarget
+			Q0CE H 10 Fast bright A_CustomMissile("IceFatBall",20,-20 ,10,1,0)
+			Q0CE IG 5 Fast A_FaceTarget
 		goto See
 		PainState:
-			FATT J 3
-			FATT J 3 A_Pain
+			Q0CE J 3
+			Q0CE J 3 A_Pain
 		Goto See
 		XDeathState:
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_High", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
 		DeathState:
-			FATT K 6
-			FATT L 6 A_Scream
-			FATT M 6 A_NoBlocking
-			FATT N 6
+			Q0CE K 6
+			Q0CE L 6 A_Scream
+			Q0CE M 6 A_NoBlocking
+			Q0CE N 6
 			TNT1 A 0 A_SpawnItemEx("GenericGibber_Medium_Delayed", 0, 0, 0, 0, 0, 0, 0, SXF_USEBLOODCOLOR)
-			FATT OPQRS 6
-			FATT T -1 A_KillMaster
+			Q0CE OPQRS 6
+			Q0CE T -1 A_KillMaster
 		Stop
 		RaiseState:
-			FATT R 5
-			FATT QPONMLK 5
+			Q0CE R 5
+			Q0CE QPONMLK 5
 		Goto See
 		Death.MagicSealing:
 			"####" "#" 0 A_KillMaster
@@ -1544,7 +1543,6 @@ Actor AbominationExp : BaseExplosionDamage {
 }
 
 Actor AbominationShot1 {
-	Translation "0:255=%[0.00,0.00,0.00]:[1.57,1.11,1.60]"
 	RenderStyle Add
 	PROJECTILE
 	Speed 28
@@ -1560,21 +1558,20 @@ Actor AbominationShot1 {
 		Spawn:
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			HIB1 AB 3 Bright
+			Q0CU AB 3 Bright
 		Loop
 		Death:
 			TNT1 A 0 A_SetTranslucent(0.75, 1)
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
 			TNT1 A 0 A_SpawnItemEx("PurpleParticleSpawner", 0, 0, 0, 0, 0, 0, 0, 128)
 			TNT1 A 0 A_SpawnItemEx ("SmallPurpleFlare", 0, 0, 0, 0, 0, 0, 0, SXF_CLIENTSIDE | SXF_NOCHECKPOSITION, 0)
-			HIB1 C 3 Bright A_SpawnItem("AbominationExp")
-			HIB1 DEFG 3 Bright
+			Q0CU C 3 Bright A_SpawnItem("AbominationExp")
+			Q0CU DEFG 3 Bright
 		stop
 	}
 }
 
 ACTOR AbominationShot2 {
-	Translation "0:255=%[0.00,0.00,0.00]:[1.57,1.11,1.60]"
 	Radius 5
 	Height 8
 	Speed 36
@@ -1593,11 +1590,11 @@ ACTOR AbominationShot2 {
 		Spawn: 
 			TNT1 A 0 NoDelay ACS_NamedExecuteWithResult("DnD Monster Projectile Setup")
 		SpawnLoop:
-			BMIS A -1 Bright 
+			Q0A1 A -1 Bright 
 		Stop
 		Death:
 			TNT1 AAA 0 A_CustomMissile("FireballSmoke", 0, 0, random(0,360), 2, random(0,360))
-			IMFX QRSTUVW 3 Bright
+			Q0C4 QRSTUVW 3 Bright
 		stop
 	}
 }

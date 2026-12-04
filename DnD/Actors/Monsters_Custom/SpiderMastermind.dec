@@ -1754,7 +1754,6 @@ Actor IronLichFireSky : VolcanoTBlast2 {
 
 actor LichHealFX
 {
-	translation "112:127=112:127"
 	+NoBlockMap +NoGravity +NoSector +NoInteraction +NoClip -Solid +CLIENTSIDEONLY
         states
         {

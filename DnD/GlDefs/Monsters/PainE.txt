@@ -142,7 +142,7 @@ object SentGmissile {
 
 Object GCSpawner
 {
-	frame SEF2 { light SentinelFire1 }
+	frame Q0EO { light SentinelFire1 }
 	
 	Frame FIREA { Light SentinelFire1 }
 	Frame FIREB { Light SentinelFire2 }

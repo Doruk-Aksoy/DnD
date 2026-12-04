@@ -34,7 +34,6 @@ Actor Spell_UnleashEarth_Pillar : DnD_SpecialFX {
 Actor Spell_UnleashEarth_Dust : VeryGraySmoke {
 	Scale 0.35
 	Alpha 0.7
-	Translation "0:255=%[0.0,0.0,0.0]:[1.25,1.0,0.72]"
 	States {
 		Spawn:
 			TNT1 A 0 NoDelay A_ChangeVelocity(frandom(1.5, 3.5), frandom(-0.6, 0.6), frandom(0.2, 1.0), CVF_REPLACE | CVF_RELATIVE)
@@ -43,6 +42,104 @@ Actor Spell_UnleashEarth_Dust : VeryGraySmoke {
 			TNT1 A 0 Thing_ChangeTID(0, SPECIAL_FX_TID)
 			TNT1 A 0 A_Jump(256, "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "s14", "s15", "s16", "s17", "s18", "s19", "s20", "s21", "s22", "s23", "s24")
 		Stop
+			TNT1 A 1 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			TNT1 A 0 A_Jump(255, "s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","s16","s17","s18","s19","s20","s21","s22","s23","s24")
+		s1:
+			Q0GK A 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s2:
+			Q0GK B 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s3:
+			Q0GK C 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s4:
+			Q0GK D 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s5:
+			Q0GK E 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s6:
+			Q0GK F 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s7:
+			Q0GK G 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s8:
+			Q0GK H 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s9:
+			Q0GK I 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s10:
+			Q0GK J 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s11:
+			Q0GK K 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s12:
+			Q0GK L 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s13:
+			Q0GK M 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s14:
+			Q0GK N 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s15:
+			Q0GK O 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s16:
+			Q0GK P 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s17:
+			Q0GK Q 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s18:
+			Q0GK R 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s19:
+			Q0GK S 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s20:
+			Q0GK T 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s21:
+			Q0GK U 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s22:
+			Q0GK V 4 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s23:
+			Q0GK W 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s24:
+			Q0GK X 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
 	}
 }
 
@@ -54,6 +151,104 @@ Actor Spell_UnleashEarth_Cloud : Spell_UnleashEarth_Dust {
 		Spawn:
 			TNT1 A 0 NoDelay A_ChangeVelocity(frandom(0.5, 1.5), frandom(-0.4, 0.4), frandom(0.4, 1.2), CVF_REPLACE | CVF_RELATIVE)
 		Goto Pick
+			TNT1 A 1 Thing_ChangeTID(0, SPECIAL_FX_TID)
+			TNT1 A 0 A_Jump(255, "s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","s16","s17","s18","s19","s20","s21","s22","s23","s24")
+		s1:
+			Q0GK A 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s2:
+			Q0GK B 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s3:
+			Q0GK C 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s4:
+			Q0GK D 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s5:
+			Q0GK E 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s6:
+			Q0GK F 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s7:
+			Q0GK G 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s8:
+			Q0GK H 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s9:
+			Q0GK I 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s10:
+			Q0GK J 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s11:
+			Q0GK K 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s12:
+			Q0GK L 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s13:
+			Q0GK M 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s14:
+			Q0GK N 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s15:
+			Q0GK O 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s16:
+			Q0GK P 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s17:
+			Q0GK Q 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s18:
+			Q0GK R 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s19:
+			Q0GK S 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s20:
+			Q0GK T 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s21:
+			Q0GK U 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s22:
+			Q0GK V 4 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s23:
+			Q0GK W 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
+		s24:
+			Q0GK X 3 A_ScaleVelocity(0.9)
+			TNT1 A 0 A_FadeOut(0.05)
+		loop
 	}
 }
 

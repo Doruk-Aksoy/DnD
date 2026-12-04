@@ -1024,6 +1024,12 @@ SoulSiphon/Drain            SOULSIPH
 GraveGrasp/Cast             GRAVGRAC
 GraveGrasp/Loop             GRAVGRAL
 
+/*
+***************************
+****** ARCANE SPELLS ******
+***************************
+*/
+
 // Arcane: borrowed takes until the tree has its own
 $alias ArcaneBolt/Cast       Spark/Cast
 $alias ArcaneBolt/Hit        ChargedBolt/Hit
